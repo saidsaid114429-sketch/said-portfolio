@@ -244,7 +244,7 @@ html[dir=rtl] .model .a::after{content:"←"} html[dir=ltr] .model .a::after{con
     <p class="note"><span class="ar">تصميم مختلط تفسيري متتابع على 18 شهرًا تبدأ في أبريل 2026.</span><span class="en">An explanatory sequential mixed-methods design over 18 months from April 2026.</span></p>
     <h3 style="font-size:20px;margin:34px 0 12px"><span class="ar">المنشورات العلمية</span><span class="en">Publications</span></h3>
     <p class="cite" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0;direction:ltr;text-align:left;font-family:Inter,sans-serif;font-size:15px">Al-kalbani, S., &amp; Elgeddawy, M. (2025). The impact of key performance indicators (KPI) in the employees of (Ejada): Conceptual document. In B. Awwad (Ed.), <i>AI and IoT: Driving business success and sustainability in the digital age</i> (Vol. 2, pp. 489–500). Studies in Systems, Decision and Control, 590. Springer. <a href="https://doi.org/10.1007/978-3-031-88874-8_43">https://doi.org/10.1007/978-3-031-88874-8_43</a></p>
-    <button class="btn" id="thOpen" type="button"><span class="ar">النسخة الأولى من المقترح — 2025 (27 صفحة)</span><span class="en">First version of the proposal — 2025 (27 pages)</span></button>
+    <div class="acts" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><button class="btn" id="thDeck" type="button" style="background:var(--gold);color:#13203a"><span class="ar">شرائح عرض المقترح (20 شريحة)</span><span class="en">Proposal presentation slides (20)</span></button><button class="btn" id="thOpen" type="button"><span class="ar">النسخة الأولى من المقترح — 2025 (27 صفحة)</span><span class="en">First version of the proposal — 2025 (27 pages)</span></button></div>
   </div>
 </section>
 
@@ -806,6 +806,7 @@ const decks=[
  ["d10",12,"أثر البيانات الضخمة على صحة واستدامة قرارات وزارة العمل","Big data and Ministry of Labour decisions","ورقة مفاهيمية — مقرر موضوعات في إدارة الأعمال 2025","Conceptual paper — Topics in Business Administration 2025"],
  ["d12",27,"الخطة التسويقية لوادي غول — جراند كانيون العرب","Wadi Ghul marketing plan — Grand Canyon of Arabia","مشروع مقرر إدارة التسويق — 2025","Marketing Management project — 2025"],
  ["d11",13,"ستاربكس: ريادة عالمية في صناعة القهوة","Starbucks: global leadership in coffee","دراسة حالة تسويقية — 2025","Marketing case study — 2025"],
+ ["d18",20,"عرض مقترح أطروحة الدكتوراه: أثر مواءمة البيانات الضخمة في استدامة التوظيف","Doctoral proposal presentation: aligning big data for employment sustainability","مقترح الأطروحة — 2026","Thesis proposal — 2026"],
  ["d13",25,"بناء قدرات قادة الأعمال في الذكاء الاصطناعي","Building business leaders' AI muscle","قراءة تحليلية — فبراير 2026","Analytical reading — February 2026"],
  ["d15",20,"الذكاء الاصطناعي ومنعطف القرار: هل مجالس الإدارة جاهزة؟","The AI reckoning: are boards ready?","قراءة تحليلية — فبراير 2026","Analytical reading — February 2026"],
  ["d16",24,"إدارة الأفراد في العصر الرقمي: تجربة أكثر إنسانية","People management in the digital era: more human","قراءة تحليلية — فبراير 2026","Analytical reading — February 2026"],
@@ -924,6 +925,7 @@ const hrPoints=[
  ["البحث المختلط وأدواته","Mixed-methods research","فلسفة البحث المختلط، ودراسة الحالة، والعينات، والتحليل الموضوعي، والمصداقية، وترميز البيانات النوعية في NVivo.","Its philosophy, case-study design, sampling, thematic analysis, trustworthiness, and qualitative coding in NVivo."]];
 $('hrPoints').innerHTML=hrPoints.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
 document.querySelectorAll('.hrDeck').forEach(b=>b.addEventListener('click',()=>show(decks.findIndex(d=>d[0]===b.dataset.d))));
+$('thDeck').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d18')));
 $('lrLead').addEventListener('click',()=>openV(t('واجب مقرر القيادة PUBA 8302','Leadership PUBA 8302 assignment'),Array.from({length:6},(_,k)=>`learn/lead-${k+1}.jpg`)));
 $('cg').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const c=certs[+b.dataset.g][2][+b.dataset.c];openV(t(c[0],c[1]),c[4].map(p=>`certs/${p}.jpg`))});
 $('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
