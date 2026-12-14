@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Said Alkalbani e-portfolio</title>
+<meta name="claude:search" content="A bilingual Arabic and English academic e-portfolio for a doctoral researcher in business administration who leads infrastructure projects and climbs mountains. Visitors read his profile, a summary of his doctoral thesis proposal with its research model and publications, a course-by-course learning journey, education, career timeline, courses, open scanned certificates, training presentations they can page through slide by slide, talks and community service with a video of one talk, summit achievements, his newspaper opinion columns, press coverage, TV and radio interviews and contact links. Deep maroon and gold page with an illustrated mountain range and summit flag. Also called a personal academic website, researcher CV page or professional portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1628);--ink:light-dark(#13203a,#eef2f8);--mute:light-dark(#55607a,#a7b3c9);--red:#1f3a68;--red2:light-dark(#1f3a68,#9db8e8);--gold:#d4ae3a;--card:light-dark(#ffffff,#15223c);--line:light-dark(#dce2ec,#2a3a58);--alt:light-dark(#e9eef6,#111d34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+a{color:inherit}img{max-width:100%}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.alt{background:var(--alt)}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 26px}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px)}
+nav b{font-size:17px;white-space:nowrap}
+nav .scroll{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;padding:10px;border-radius:8px;font-size:15px;opacity:.92}
+nav .scroll a:hover{background:rgba(255,255,255,.14);opacity:1}
+#lang{flex:none;min-height:44px;min-width:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--gold);background:transparent;color:#fff;font:600 15px "IBM Plex Sans Arabic","Inter",sans-serif;cursor:pointer}
+@media(max-width:700px){nav b{display:none}}
+</style>
+<nav aria-label="sections">
+  <b><span class="ar">سعيد الكلباني</span><span class="en">Said Al Kalbani</span></b>
+  <div class="scroll">
+    <a href="#about"><span class="ar">نبذة</span><span class="en">About</span></a>
+    <a href="#education"><span class="ar">المؤهلات</span><span class="en">Education</span></a>
+    <a href="#thesis"><span class="ar">الأطروحة</span><span class="en">Thesis</span></a>
+    <a href="#learning"><span class="ar">رحلة التعلم</span><span class="en">Learning journey</span></a>
+    <a href="#career"><span class="ar">الخبرات</span><span class="en">Career</span></a>
+    <a href="#events"><span class="ar">المشاركات والعروض</span><span class="en">Engagements and talks</span></a>
+    <a href="#courses"><span class="ar">الدورات</span><span class="en">Courses</span></a>
+    <a href="#certs"><span class="ar">الشهادات</span><span class="en">Certificates</span></a>
+    <a href="#summits"><span class="ar">القمم</span><span class="en">Summits</span></a>
+    <a href="#media"><span class="ar">المقالات</span><span class="en">Articles</span></a>
+    <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+  </div>
+  <button id="lang" type="button" aria-label="Switch language">EN</button>
+</nav>
+
+<style>
+.vlab{position:absolute;top:28px;left:clamp(10px,2vw,26px);writing-mode:vertical-rl;font:500 12px "Inter",sans-serif;letter-spacing:.42em;color:rgba(255,255,255,.55);border-left:1px solid rgba(255,255,255,.14);padding-left:10px;pointer-events:none;z-index:3}@media(max-width:700px){.vlab{display:none}}
+.uni{display:inline-flex;align-items:center;gap:10px;margin:4px 0 10px;padding:5px 14px 5px 5px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(212,174,58,.55);font-size:14.5px;color:#fff}
+html[dir=rtl] .uni{padding:5px 5px 5px 14px}
+.uni img{width:34px;height:34px;border-radius:50%;background:#fff}
+.hero::before{content:"";position:absolute;width:min(640px,80vw);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-62%);background:url(mcbs-logo.png) center/contain no-repeat;opacity:.05;filter:grayscale(.2);pointer-events:none;z-index:1}
+.seal{position:relative}
+.seal::after{content:"";position:absolute;width:clamp(180px,26vw,320px);aspect-ratio:1;inset-block-start:clamp(20px,4vw,50px);inset-inline-end:max(3vw,10px);background:url(mcbs-logo.png) center/contain no-repeat;opacity:.06;pointer-events:none;animation:spin 120s linear infinite}
+.seal>*{position:relative;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.seal::after{animation:none}}
+.inst{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--mute);font-weight:600}
+.inst img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--gold)}
+.course header{position:relative}
+.course header::after{content:"";width:34px;height:34px;flex:none;border-radius:50%;background:#fff url(mcbs-logo-160.png) center/cover;box-shadow:0 0 0 2px var(--gold);order:-1}
+.edu li.now .lg{float:inline-end;width:44px;height:44px;border-radius:50%;margin-inline-start:8px;box-shadow:0 0 0 2px var(--gold)}
+.ftlogo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ftlogo img{width:56px;height:56px;border-radius:50%;opacity:.9}
+.ftlogo small{font-size:12.5px;opacity:.85}
+.hero{position:relative;background:radial-gradient(ellipse 60% 70% at 50% 35%,rgba(150,180,230,.28),transparent 70%),linear-gradient(180deg,#132849,#1f3a68 70%);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-bottom:clamp(150px,22vw,250px)}
+.ph{width:clamp(130px,18vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(32px,5.2vw,52px);line-height:1.05;margin-bottom:12px}
+.role{font-size:clamp(17px,2vw,21px);color:#f6dfa0;margin:0 0 6px;font-weight:600}
+.where{margin:0;opacity:.88}
+.stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:22px}
+.stats div{display:flex;flex-direction:column}
+.stats strong{font:700 clamp(24px,3vw,32px)/1.1 "Inter",sans-serif}
+.stats span{font-size:14px;opacity:.82}
+.mtn{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(170px,26vw,310px);z-index:1}
+@media(max-width:560px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="home"><span class="vlab" aria-hidden="true">DOCTORAL E-PORTFOLIO · EXCELLENCE IN RESEARCH</span>
+  <div class="wrap">
+    <img class="ph" alt="Said Al Kalbani" src="avatar.jpg">
+    <div>
+      <h1><span class="ar">سعيد بن سالم بن سعيد الكلباني</span><span class="en">Said Salem Said Al Kalbani</span></h1>
+      <p class="role"><span class="ar">باحث دكتوراه الفلسفة في إدارة الأعمال (القيادة والإدارة)</span><span class="en">PhD researcher, Business Administration (Leadership &amp; Management)</span></p>
+      <span class="uni"><img src="mcbs-logo-160.png" alt=""><span class="ar">طالب دكتوراه — الكلية الحديثة للتجارة والعلوم، مسقط</span><span class="en">PhD candidate — Modern College of Business &amp; Science, Muscat</span></span>
+      <p class="where"><span class="ar">مدير عام المشاريع وعضو فريق الإدارة التنفيذية — الشركة العُمانية للأبراج · مسقط</span><span class="en">General Manager – Projects, Executive Management Team — Oman Tower Company · Muscat</span></p>
+      <div class="stats">
+        <div><strong>18+</strong><span class="ar">سنة خبرة قيادية</span><span class="en">years in leadership</span></div>
+        <div><strong>2,600+</strong><span class="ar">مشروع بنية أساسية خلال 3 سنوات</span><span class="en">infrastructure projects in 3 years</span></div>
+        <div><strong>5,756 m</strong><span class="ar">كليمنجارو — ستيلا بوينت</span><span class="en">Kilimanjaro, Stella Point</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="mtn" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9d9c9"/></linearGradient></defs>
+    <path d="M0 230 L140 150 L230 190 L360 90 L470 170 L560 120 L700 200 L820 110 L940 180 L1060 130 L1200 200 V320 H0Z" fill="#4a6aa0" opacity=".55"/>
+    <path d="M0 270 L120 210 L250 250 L420 120 L520 190 L600 160 L760 60 L900 190 L1010 150 L1200 240 V320 H0Z" fill="#152c52"/>
+    <path d="M760 60 L700 118 L728 112 L748 130 L770 108 L792 124 L812 104 Z" fill="url(#sn)"/>
+    <path d="M760 60 L812 104 L900 190 L830 150 Z" fill="#000" opacity=".18"/>
+    <path d="M420 120 L380 160 L402 156 L420 170 L440 152 L458 160 Z" fill="url(#sn)" opacity=".9"/>
+    <line x1="760" y1="60" x2="760" y2="6" stroke="#f1e6d8" stroke-width="3"/>
+    <rect x="760" y="6" width="44" height="10" fill="#fff"/><rect x="760" y="16" width="44" height="10" fill="#c8102e"/><rect x="760" y="26" width="44" height="10" fill="#1e8a3e"/><rect x="760" y="6" width="14" height="30" fill="#c8102e"/>
+    <path d="M0 320 L0 300 Q300 260 600 292 T1200 286 V320Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.facts b{display:block;color:var(--red2);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;font-size:14.5px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2><span class="ar">قائد يبني البنية الأساسية، وباحث يدرس القيادة</span><span class="en">A leader who builds infrastructure and researches leadership</span></h2>
+      <p class="ar">قائد تنفيذي بخبرة تتجاوز 18 عامًا في جهات حكومية وشبه حكومية في سلطنة عُمان، متخصص في البنية الأساسية والمرافق وتنفيذ المشاريع الرأسمالية والعمليات وإدارة الأصول والتحول المؤسسي والتخطيط الاستراتيجي.</p>
+      <p class="en">Executive leader with more than 18 years across government and semi-government organisations in Oman, specialising in infrastructure, utilities, capital project delivery, operations, asset management, organisational transformation and strategic planning.</p>
+      <p class="ar">يشغل حاليًا منصب مدير عام المشاريع وعضو فريق الإدارة التنفيذية في الشركة العُمانية للأبراج، ويرأس لجنة القيمة المحلية المضافة والمسؤولية الاجتماعية. قاد تنفيذ أكثر من 2,600 مشروع بنية أساسية خلال ثلاث سنوات، منها الانتشار الوطني لشبكة فودافون عُمان، وكان من المؤسسين للشركة العُمانية للنطاق العريض والشركة العُمانية للأبراج. ويواصل دراسة دكتوراه الفلسفة في إدارة الأعمال (القيادة والإدارة) في الكلية الحديثة للتجارة والعلوم.</p>
+      <p class="en">He is General Manager – Projects and a member of the Executive Management Team at Oman Tower Company, where he also chairs the Social and In-Country Value Committee. He led delivery of more than 2,600 infrastructure projects in three years, including the nationwide Vodafone Oman rollout, and was part of the founding teams of Oman Broadband Company and Oman Tower Company. He is pursuing a PhD in Business Administration (Leadership &amp; Management) at the Modern College of Business and Science.</p>
+      <ul class="chips" id="comp"></ul>
+    </div>
+    <ul class="facts">
+      <li><b><span class="ar">المنصب الحالي</span><span class="en">Current role</span></b><span class="ar">مدير عام المشاريع — الشركة العُمانية للأبراج</span><span class="en">GM – Projects, Oman Tower Company</span></li>
+      <li><b><span class="ar">اللجان</span><span class="en">Committees</span></b><span class="ar">رئيس لجنة القيمة المحلية المضافة والمسؤولية الاجتماعية</span><span class="en">Chairman, Social and In-Country Value Committee</span></li>
+      <li><b><span class="ar">البحث</span><span class="en">Research</span></b><span class="ar">دكتوراه إدارة الأعمال — القيادة والإدارة</span><span class="en">PhD Business Administration — Leadership &amp; Management</span></li>
+      <li><b><span class="ar">اللغات</span><span class="en">Languages</span></b><span class="ar">العربية والإنجليزية</span><span class="en">Arabic and English</span></li>
+      <li><b><span class="ar">نمط الشخصية</span><span class="en">Personality type</span></b>ENTP</li>
+      <li><b><span class="ar">الاهتمامات</span><span class="en">Interests</span></b><span class="ar">القراءة، السفر، الجري الجبلي لمسافات طويلة، المشي الجبلي</span><span class="en">Reading, travel, long trail running, hiking</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.edu li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.edu .yr{display:inline-block;font:600 13.5px "Inter",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:3px 12px;margin-bottom:10px}
+.edu li.now{border:2px solid var(--gold)}.edu li.now .yr{background:var(--gold);color:#13203a}
+.edu h3{font-size:18px;margin-bottom:6px}.edu p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.edu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="seal band alt" id="education">
+  <div class="wrap">
+    <h2><span class="ar">المؤهلات العلمية</span><span class="en">Education</span></h2>
+    <p class="lead"><span class="ar">من دبلوم الهندسة المعمارية إلى دكتوراه إدارة الأعمال.</span><span class="en">From an architectural engineering diploma to a PhD in business administration.</span></p>
+    <ol class="edu" id="edu"></ol>
+  </div>
+</section>
+
+<style>
+.th h3.t{font-size:clamp(20px,2.4vw,26px);line-height:1.4;margin:0 0 6px}
+.badge{display:inline-block;line-height:1.6;font-size:13.5px;border:1px solid var(--gold);color:var(--ink);border-radius:20px;padding:2px 12px;margin-bottom:18px}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:8px 0 28px}
+.gap div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.gap b{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.meter{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14.5px}
+.meter span{flex:none;width:6.5em}
+.meter i{display:block;height:14px;border-radius:7px;background:var(--line);flex:1;position:relative;overflow:hidden}
+.meter i u{position:absolute;inset-block:0;inset-inline-start:0;background:var(--red2);border-radius:7px}
+.meter i u.g{background:var(--gold)}
+.meter em{font:700 14.5px "Inter",sans-serif;font-style:normal;flex:none;width:3.4em}
+.model{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:6px 0 6px}
+.model .n{flex:1 1 150px;background:var(--red);color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:600;line-height:1.35}
+.model .n small{display:block;font:500 12.5px "Inter",sans-serif;opacity:.8;margin-top:4px}
+.dlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.dlist button{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;min-height:44px}.dlist button:hover{border-color:var(--red2)}.dlist b{display:block;font-size:15px;line-height:1.4}.dlist small{color:var(--mute);font-size:13px}
+.model.mini{margin:10px 0}.model.mini .n{flex:1 1 100%;padding:8px;font-size:13.5px;border-radius:10px}.model.mini .a{width:100%}html[dir] .model.mini .a::after{content:"↓";font-size:16px}
+.model .n.end{background:var(--gold);color:#13203a}
+.model .a{flex:none;align-self:center;font:700 13px "Inter",sans-serif;color:var(--red2);text-align:center;min-width:34px}
+html[dir=rtl] .model .a::after{content:"←"} html[dir=ltr] .model .a::after{content:"→"}
+.model .a::after{display:block;font-size:22px;line-height:1}
+.direct{font-size:14.5px;color:var(--mute);margin:4px 0 26px}
+.meth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.meth div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.meth h4{margin:0 0 6px;font-size:17px;color:var(--red2)}
+.meth p{margin:0;font-size:15px}
+.ph6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:26px;list-style:none;padding:0}
+.ph6 li{border-top:5px solid var(--red2);padding-top:8px;font-size:14px}
+.ph6 li b{display:block;font:700 13px "Inter",sans-serif;color:var(--red2)}
+.th .btn{margin-top:26px;border:0;cursor:pointer;font:600 16px "IBM Plex Sans Arabic","Inter",sans-serif}
+@media(max-width:900px){.meth{grid-template-columns:minmax(0,1fr)}.ph6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}}
+@media(max-width:600px){.gap{grid-template-columns:minmax(0,1fr)}.model .a{width:100%}html[dir] .model .a::after{content:"↓"}}
+</style>
+<section class="seal band th" id="thesis">
+  <div class="wrap">
+    <h2><span class="ar">مقترح أطروحة الدكتوراه</span><span class="en">Doctoral thesis proposal</span></h2>
+    <p class="inst"><img src="mcbs-logo-160.png" alt=""><span><span class="ar">مقترح مقدَّم ضمن برنامج الدكتوراه في الكلية الحديثة للتجارة والعلوم</span><span class="en">Proposal within the PhD programme at Modern College of Business & Science</span></span></p>
+    <h3 class="t"><span class="ar">أثر مواءمة استخدام البيانات الضخمة بين قطاعات التعليم والتدريب والتوظيف والتخطيط الاقتصادي لتحقيق استدامة التوظيف والحد من تزايد أعداد الباحثين عن عمل دعمًا لمستهدفات رؤية عُمان 2040</span><span class="en">The effect of aligning big-data use across education, training, employment and economic planning on employment sustainability and on curbing the growing number of jobseekers, in support of Oman Vision 2040</span></h3>
+    <span class="badge"><span class="ar">النسخة المحدَّثة 2026 · مقدَّم لمنحة البحث لطلبة الدراسات العليا (برنامج التمويل المؤسسي) بوزارة التعليم العالي والبحث العلمي والابتكار — قيد مراجعة المشرف</span><span class="en">Updated 2026 version · submitted for the Graduate Research Grant (Block Funding Program), Ministry of Higher Education, Research and Innovation — under supervisor review</span></span>
+
+    <p class="lead"><span class="ar">تملك عُمان منصات كثيرة لبيانات سوق العمل موزعة على ست جهات على الأقل، لكن لا يوجد دليل علمي على أن ربط هذه البيانات يحسّن القرار الحكومي ويُبقي الناس في وظائفهم. والمؤشرات ما زالت بعيدة عن مستهدفات الرؤية:</span><span class="en">Oman has many labour-market data platforms spread across at least six government bodies, yet no evidence that linking them improves government decisions or keeps people in work. Vision 2040 indicators remain well short of target:</span></p>
+    <div class="gap">
+      <div><b><span class="ar">حصة العُمانيين من الوظائف المستحدثة في القطاع الخاص</span><span class="en">Omanis' share of new private-sector jobs</span></b>
+        <div class="meter"><span><span class="ar">2024 فعلي</span><span class="en">2024 actual</span></span><i><u style="width:11.8%"></u></i><em>11.8%</em></div>
+        <div class="meter"><span><span class="ar">مستهدف 2030</span><span class="en">2030 target</span></span><i><u class="g" style="width:35%"></u></i><em>35%</em></div></div>
+      <div><b><span class="ar">نسبة القوى العاملة الماهرة في القطاع الخاص</span><span class="en">Skilled workforce share in the private sector</span></b>
+        <div class="meter"><span><span class="ar">2024 فعلي</span><span class="en">2024 actual</span></span><i><u style="width:56.6%"></u></i><em>56.6%</em></div>
+        <div class="meter"><span><span class="ar">مستهدف 2030</span><span class="en">2030 target</span></span><i><u class="g" style="width:81%"></u></i><em>81%</em></div></div>
+    </div>
+
+    <h3 style="font-size:20px;margin-bottom:12px"><span class="ar">النموذج: سلسلة قيمة من البيانات إلى الوظيفة</span><span class="en">The model: a value chain from data to jobs</span></h3>
+    <div class="model">
+      <div class="n"><span class="ar">نضج استخدام البيانات الضخمة</span><span class="en">Big-data maturity</span><small>BDM</small></div>
+      <div class="a"></div>
+      <div class="n"><span class="ar">تكامل البيانات وحوكمتها</span><span class="en">Data integration and governance</span><small>DI</small></div>
+      <div class="a"></div>
+      <div class="n"><span class="ar">جودة اتخاذ القرار</span><span class="en">Decision quality</span><small>DQ</small></div>
+      <div class="a"></div>
+      <div class="n"><span class="ar">كفاءة تخطيط سوق العمل</span><span class="en">Labour-market planning efficiency</span><small>LMPE</small></div>
+      <div class="a"></div>
+      <div class="n end"><span class="ar">استدامة التوظيف</span><span class="en">Employment sustainability</span><small>ES</small></div>
+    </div>
+    <p class="direct"><span class="ar">الفكرة أن امتلاك البيانات لا يكفي: النضج الداخلي لا يساوي التكامل بين الجهات، والتكامل لا يصنع أثرًا ما لم يرفع جودة القرار ويتحول إلى تخطيط أدق لسوق العمل. يستند النموذج إلى إطار التقنية–المنظمة–البيئة (TOE) ونظرية رأس المال البشري، مدعومين بالنظرية المؤسسية ونظرية أصحاب المصلحة.</span><span class="en">Owning data is not enough: internal maturity is not cross-agency integration, and integration has no effect unless it raises decision quality and becomes sharper labour-market planning. The model rests on the Technology–Organization–Environment (TOE) framework and human capital theory, supported by institutional and stakeholder theories.</span></p>
+
+    <div class="meth">
+      <div><h4><span class="ar">المرحلة 1: مراجعة منهجية</span><span class="en">Phase 1: systematic review</span></h4><p><span class="ar">مراجعة وفق PRISMA 2020 للأدبيات العربية والإنجليزية (2010–2026) وتقارير OECD والبنك الدولي ومنظمة العمل الدولية، بتحليل موضوعي يرسم خمس ثيمات تطابق حلقات النموذج. مسودة فصلها مكتوبة.</span><span class="en">A PRISMA 2020 review of Arabic and English literature (2010–2026) and OECD, World Bank and ILO reports, with a thematic analysis yielding five themes that match the model's links. The chapter is drafted.</span></p></div>
+      <div><h4><span class="ar">المرحلة 2: نوعية</span><span class="en">Phase 2: qualitative</span></h4><p><span class="ar">مقابلات شبه منظمة مع صناع القرار ومسؤولي التحول الرقمي بعينة هادفة، وتحليل للوثائق الرسمية، ثم تحليل موضوعي وفق Braun وClarke بدعم NVivo.</span><span class="en">Semi-structured interviews with decision-makers and digital-transformation leads (purposive sample) plus document analysis, coded thematically following Braun and Clarke with NVivo.</span></p></div>
+      <div><h4><span class="ar">المرحلة 3: كمية</span><span class="en">Phase 3: quantitative</span></h4><p><span class="ar">استبانة تُبنى من الأدبيات وتُكيَّف بنتائج المقابلات، تُوزَّع على القيادات في الجهات الحكومية والخاصة، وتُحلَّل بالتحليل العاملي الاستكشافي ونمذجة المعادلات الهيكلية (SPSS وAMOS).</span><span class="en">A survey built from the literature and adapted with interview findings, sent to leaders in public and private bodies, and analysed with exploratory factor analysis and structural equation modelling (SPSS, AMOS).</span></p></div>
+    </div>
+
+    <ol class="ph6">
+      <li><b><span class="ar">أبر–يون 2026</span><span class="en">Apr–Jun 2026</span></b><span class="ar">الأدبيات والإطار النظري</span><span class="en">Literature and framework</span></li>
+      <li><b><span class="ar">يول–أغس</span><span class="en">Jul–Aug</span></b><span class="ar">تصميم الأدوات وتحكيمها</span><span class="en">Instruments and validation</span></li>
+      <li><b><span class="ar">سبت–نوف</span><span class="en">Sep–Nov</span></b><span class="ar">المقابلات وتحليلها</span><span class="en">Interviews and analysis</span></li>
+      <li><b><span class="ar">ديس–فبر</span><span class="en">Dec–Feb</span></b><span class="ar">الاستبانة وSEM</span><span class="en">Survey and SEM</span></li>
+      <li><b><span class="ar">مار–أبر 2027</span><span class="en">Mar–Apr 2027</span></b><span class="ar">دمج النتائج والنموذج النهائي</span><span class="en">Integration and final model</span></li>
+      <li><b><span class="ar">ماي–سبت 2027</span><span class="en">May–Sep 2027</span></b><span class="ar">الكتابة والمراجعة النهائية</span><span class="en">Writing and final review</span></li>
+    </ol>
+    <p class="note"><span class="ar">تصميم مختلط تفسيري متتابع على 18 شهرًا تبدأ في أبريل 2026.</span><span class="en">An explanatory sequential mixed-methods design over 18 months from April 2026.</span></p>
+    <h3 style="font-size:20px;margin:34px 0 12px"><span class="ar">المنشورات العلمية</span><span class="en">Publications</span></h3>
+    <p class="cite" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0;direction:ltr;text-align:left;font-family:Inter,sans-serif;font-size:15px">Al-kalbani, S., &amp; Elgeddawy, M. (2025). The impact of key performance indicators (KPI) in the employees of (Ejada): Conceptual document. In B. Awwad (Ed.), <i>AI and IoT: Driving business success and sustainability in the digital age</i> (Vol. 2, pp. 489–500). Studies in Systems, Decision and Control, 590. Springer. <a href="https://doi.org/10.1007/978-3-031-88874-8_43">https://doi.org/10.1007/978-3-031-88874-8_43</a></p>
+    <button class="btn" id="thOpen" type="button"><span class="ar">النسخة الأولى من المقترح — 2025 (27 صفحة)</span><span class="en">First version of the proposal — 2025 (27 pages)</span></button>
+  </div>
+</section>
+
+<style>
+.sem{margin-top:8px}
+.sem>h3{font-size:18px;color:var(--mute);font-weight:600;margin:0 0 12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.course header{background:var(--red);color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.course header h4{margin:0;font-size:clamp(20px,2.4vw,24px);flex:1 1 260px}
+.course header span{font:600 14px "Inter",sans-serif;opacity:.9}
+.cbody{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);padding:22px}
+.cbody h5{margin:0 0 10px;font-size:16px;color:var(--red2)}
+.learn{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.learn li{padding-inline-start:16px;border-inline-start:3px solid var(--gold)}
+.learn b{display:block}
+.work{background:var(--alt);border-radius:14px;padding:18px}
+.work h6{margin:0 0 6px;font-size:17px;line-height:1.4}
+.work p{margin:0 0 10px;font-size:15px}
+.work .meta{font-size:13.5px;color:var(--mute)}
+.badge0{display:inline-block;font:700 13px "Inter",sans-serif;background:#1e7b3a;color:#fff;border-radius:20px;padding:2px 10px}
+.cdesc{margin:0 0 16px;color:var(--mute)}
+.side{display:grid;gap:14px;align-content:start}
+.plan{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.plan summary{cursor:pointer;font-weight:600;min-height:32px}
+.plan ol{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:4px;font-size:15px}
+.plan b{font-weight:600}
+.course .btn{border:0;cursor:pointer;font:600 15px "IBM Plex Sans Arabic","Inter",sans-serif;margin-top:6px}
+@media(max-width:820px){.cbody{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="seal band alt" id="learning">
+  <div class="wrap">
+    <h2><span class="ar">رحلة التعلم في برنامج الدكتوراه</span><span class="en">Learning journey in the doctoral programme</span></h2>
+    <p class="inst"><img src="mcbs-logo-160.png" alt=""><span><span class="ar">مقررات برنامج دكتوراه الفلسفة في إدارة الأعمال — الكلية الحديثة للتجارة والعلوم</span><span class="en">Courses of the PhD in Business Administration — Modern College of Business & Science</span></span></p>
+    <p class="lead"><span class="ar">ما تعلّمه من كل مقرر، والبحث الذي قدّمه فيه.</span><span class="en">What he took from each course, and the research he submitted for it.</span></p>
+    <div class="sem">
+      <h3><span class="ar">الفصل الدراسي الأول — خريف 2024</span><span class="en">First semester — Fall 2024</span></h3>
+      <article class="course">
+        <header><h4><span class="ar">القيادة</span><span class="en">Leadership</span></h4><span>PUBA 8302 · <span class="ar">3 ساعات معتمدة</span><span class="en">3 credit hours</span></span><span><span class="ar">د. فادي عبد الفتاح</span><span class="en">Dr. Fadi Abdelfattah</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">مقرر من 15 أسبوعًا يبني المعرفة بمفهوم القيادة ونظرياتها وأنماطها ومستجداتها، ودور القائد في التخطيط واتخاذ القرار، وعلاقة القيادة بالذكاء الاصطناعي والاستراتيجية. المرجع الأساسي: «القيادة في المنظمات» لغاري يوكل.</span><span class="en">A 15-week course on the concept, theories, styles and latest developments in leadership, the leader's role in planning and decisions, and leadership's link to AI and strategy. Core text: Gary Yukl, “Leadership in Organizations”.</span></p>
+            <h5><span class="ar">أهم ما تعلّمه من فصول المقرر</span><span class="en">Key takeaways by chapter</span></h5>
+            <ul class="learn" id="lrPoints"></ul>
+            <details class="plan"><summary><span class="ar">خطة المقرر أسبوعًا بأسبوع</span><span class="en">Week-by-week plan</span></summary><ol id="lrPlan"></ol></details>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">البحث المقدَّم</span><span class="en">Submitted research</span></h5>
+              <h6><span class="ar">الواجب البحثي حول توجيهات البحث العلمي في القيادة الاستراتيجية</span><span class="en">Research assignment on scientific-research guidance in strategic leadership</span></h6>
+              <p><span class="ar">مراجعة نقدية لدراسة «دور القيادة الاستراتيجية في تقييم آثار التحول الرقمي في صناعة الألومنيوم بمصر» (2023، عينة 274 موظفًا): موضوعها، ومنهجيتها الكمية، وأداة الاستبيان، وتحليل البيانات بـ SPSS، والتوثيق، مع مقترحات لتقوية المنهجية.</span><span class="en">A critical review of a 2023 study on strategic leadership and digital transformation in Egypt's aluminium industry (274 employees): topic, quantitative design, questionnaire, SPSS analysis and referencing, with suggestions to strengthen the method.</span></p>
+              <p class="meta"><span class="ar">نوفمبر 2024</span><span class="en">November 2024</span> · <span class="badge0"><span class="ar">نسبة التشابه 0%</span><span class="en">0% similarity</span></span></p>
+              <button class="btn" id="lrLead" type="button"><span class="ar">قراءة الواجب (6 صفحات)</span><span class="en">Read the assignment (6 pages)</span></button>
+            </div>
+            <div class="work">
+              <h6><span class="ar">مقارنة نظريات القيادة والنموذج المقترح: «القيادة التكيفية المتكاملة»</span><span class="en">Comparing leadership theories — a proposed “integrated adaptive leadership”</span></h6>
+              <p><span class="ar">يقارن ست نظريات (السمات، والسلوكية، والظرفية، والتحويلية، والتبادلية، والخادمة) من حيث الفكرة ونقاط القوة والضعف، ثم يقترح نموذجًا يجمع مرونة الظرفية، وتطوير الأفراد في التحويلية، والتوازن بين خدمة الفريق وتحقيق الأهداف، مع الذكاء العاطفي. ويختم بتطبيقات من القيادة النبوية في توجيه كل فرد بحسب شخصيته وإسناد المهام بحسب الكفاءة.</span><span class="en">Compares six theories (trait, behavioural, situational, transformational, transactional, servant) by idea, strengths and weaknesses, then proposes a model combining situational flexibility, transformational development and a balance between serving the team and meeting goals, with emotional intelligence — closing with examples from the Prophet's leadership of guiding each person by temperament and assigning tasks by ability.</span></p>
+            </div>
+            <div class="work">
+              <h5><span class="ar">قراءات وأدوات من المقرر</span><span class="en">Readings and tools</span></h5>
+              <p><span class="ar">تحليل بَعدي لنتائج 60 دراسة في القيادة (2012–2022) أظهر أن الذكاء العاطفي أكثر المتغيرات التابعة دراسةً؛ ونموذج PRISMA لتوثيق مراحل المراجعة المنهجية للأدبيات، وهو ما اعتمده لاحقًا في مقترح أطروحته؛ وعرض زميل عن القيادة التشاركية: مفهومها وأبعادها وتحدياتها.</span><span class="en">A meta-analysis of 60 leadership studies (2012–2022), where emotional intelligence was the most-studied outcome; the PRISMA flow for documenting a systematic review, later used in his thesis proposal; and a classmate's session on participatory leadership.</span></p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="course" style="margin-top:22px">
+        <header><h4><span class="ar">منهجية البحث العلمي (1)</span><span class="en">Research Methodology 1</span></h4><span>RESA 7501</span><span><span class="ar">أ.د. محمد الجداوي</span><span class="en">Prof. Mohamed Elgeddawy</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">مقرر يقدّم فهمًا ناقدًا متعمقًا لأسس البحث النوعي وتصميمه: من الأساس الفلسفي وأخذ العينات وجمع البيانات، إلى التحليل الموضوعي والمصداقية والاعتبارات الأخلاقية. التقييم: تحليل وعرض 4 دراسات نوعية (40%) ومشروع بحث نوعي شامل (60%).</span><span class="en">An in-depth, critical grounding in qualitative research design — from philosophy, sampling and data collection to thematic analysis, trustworthiness and ethics. Assessed by analysing and presenting four qualitative studies (40%) and a full qualitative research project (60%).</span></p>
+            <h5><span class="ar">أهم ما تعلّمه</span><span class="en">Key takeaways</span></h5>
+            <ul class="learn" id="rmPoints"></ul>
+            <details class="plan"><summary><span class="ar">العناصر العشرون للدراسة النوعية</span><span class="en">The 20 elements of a qualitative study</span></summary><ol id="rmEls"></ol></details>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">البحث المقدَّم</span><span class="en">Submitted research</span></h5>
+              <h6><span class="ar">أثر أداة قياس الأداء «إجادة» على أداء الموظف: ورقة مفاهيمية</span><span class="en">The Impact of KPIs on Employees: the Ejada System — a conceptual paper</span></h6>
+              <p><span class="ar">ورقة مفاهيمية بُنيت على المنهج الوصفي الاستنباطي الذي درسه في المقرر، بالاشتراك مع أستاذ المقرر، ثم قُدّمت في مؤتمر ICSPBT’2024 ونُشرت فصلًا في كتاب لدى Springer.</span><span class="en">A conceptual paper built on the descriptive-deductive approach taught in the course, co-authored with the course professor, then presented at ICSPBT’2024 and published as a Springer book chapter.</span></p>
+              <a class="btn" href="https://doi.org/10.1007/978-3-031-88874-8_43"><span class="ar">الفصل المنشور (DOI)</span><span class="en">Published chapter (DOI)</span></a>
+            </div>
+            <div class="work">
+              <h5><span class="ar">أدوات منهجية من المقرر</span><span class="en">Method toolkit</span></h5>
+              <p><span class="ar">منهج تحليل المضمون: تعريف بيرلسون وهولستي، وخصائصه (الموضوعية، والتنظيم، والقياس الكمي، والتركيز على المحتوى الظاهر)، وخطواته الخمس: تحديد موضوع الدراسة، ووحدة التحليل، وفئاته، والمجتمع والعينة، وطريقة معالجة البيانات.</span><span class="en">Content analysis: Berelson's and Holsti's definitions, its traits (objective, systematic, quantitative, focused on manifest content) and five steps — topic, unit of analysis, categories, population and sample, and data treatment.</span></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="sem" style="margin-top:30px">
+      <h3><span class="ar">الفصل الدراسي الثاني — ربيع 2025</span><span class="en">Second semester — Spring 2025</span></h3>
+      <article class="course">
+        <header><h4><span class="ar">الإدارة الاستراتيجية والتخطيط</span><span class="en">Strategic Management and Planning</span></h4><span>MANA 7301</span><span><span class="ar">د. سلام سفاف</span><span class="en">Dr. Salam Saffaf</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">دراسات متقدمة في الإدارة الاستراتيجية تربط النظرية بالتطبيق، يقدّمها خبير في التطوير الإداري وإعادة هيكلة الأجهزة الحكومية. شملت: التنظيم الإداري والاستراتيجية، وإدارة التغيير، والتحليل الاستراتيجي والفجوة الاستراتيجية، والتخطيط واتخاذ القرار الاستراتيجي، واستراتيجية المحيط الأزرق، والابتكار في الإدارة الرقمية.</span><span class="en">Advanced studies linking strategic-management theory to practice, taught by an expert in administrative development and public-sector restructuring: organisation and strategy, change management, strategic analysis and gaps, planning and strategic decisions, Blue Ocean strategy and innovation in digital management.</span></p>
+            <h5><span class="ar">أهم ما تعلّمه</span><span class="en">Key takeaways</span></h5>
+            <ul class="learn" id="smPoints"></ul>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">البحث المقدَّم</span><span class="en">Submitted research</span></h5>
+              <h6><span class="ar">تأثير التحول الرقمي على التنظيم الإداري والإدارة الاستراتيجية: دراسة حالة الشركة العُمانية للأبراج</span><span class="en">The impact of digital transformation on administrative organisation and strategic management: the case of Oman Tower Company</span></h6>
+              <p><span class="ar">بحث وصفي تحليلي بمنهج مختلط (مقابلات شبه منظمة، واستبانة، وتحليل وثائق) يستند إلى نظرية النظم والقدرات الديناميكية والابتكار المفتوح، ويحدد ثلاث فجوات بحثية أبرزها قلة الدراسات التطبيقية في العالم العربي. وفي استبانة أولية شملت 20 موظفًا، رأى 90% أن التحول الرقمي اختصر وقت العمليات الإدارية وحسّن تدفق المعلومات بين الإدارات.</span><span class="en">A descriptive-analytical, mixed-methods study (semi-structured interviews, a survey and document analysis) grounded in systems theory, dynamic capabilities and open innovation, identifying three research gaps — notably the shortage of applied studies in the Arab world. In a pilot survey of 20 employees, 90% said digital transformation shortened administrative processes and improved information flow.</span></p>
+              <p class="meta"><span class="ar">أبريل 2025</span><span class="en">April 2025</span></p>
+            </div>
+            <div class="work">
+              <h5><span class="ar">مرجع تطبيقي</span><span class="en">Applied reference</span></h5>
+              <p><span class="ar">الوثيقة الاسترشادية لإعداد الهياكل التنظيمية والوظيفية في الجهات العامة: مبادئ تصميم الهيكل (نطاق إشراف من 2 إلى 7، وتجنّب الازدواجية، والمرونة)، ومستوياته الإدارية، وخطوات تعديله، والتمييز بين الهيكل الوظيفي والملاك العددي.</span><span class="en">A public-sector guide to organisational and job structures: design principles (span of control of 2–7, no duplication, flexibility), administrative levels, steps for restructuring, and the difference between job structure and headcount.</span></p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="course" style="margin-top:22px">
+        <header><h4><span class="ar">منهجية البحث العلمي (2): مناهج البحث والتصميم المتقدم</span><span class="en">Research Methodology 2: Advanced Research Design</span></h4><span>RESA 7402</span><span><span class="ar">د. هشام ماضي</span><span class="en">Dr. Hisham Madi</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">مقرر في البحث الكمي من الفكرة إلى البيانات الجاهزة للتحليل، في ثمانية فصول.</span><span class="en">A course on quantitative research, from the idea to analysis-ready data, across eight chapters.</span></p>
+            <h5><span class="ar">أهم ما تعلّمه</span><span class="en">Key takeaways</span></h5>
+            <ul class="learn" id="r2Points"></ul>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">البحث المقدَّم</span><span class="en">Submitted research</span></h5>
+              <h6><span class="ar">أثر الحوافز والعدالة التنظيمية على الأداء الوظيفي في ظل تطبيق منظومة «إجادة»: دراسة كمية في إحدى المدارس الحكومية بسلطنة عُمان (2023/2024)</span><span class="en">The effect of incentives and organisational justice on job performance under the Ejada system: a quantitative study in an Omani government school (2023/2024)</span></h6>
+              <p><span class="ar">استبانة ليكرت خماسية على 68 معلمًا وإداريًا، مبنية على نظريتي التحفيز (هيرزبرغ، وتقرير المصير) والعدالة التنظيمية (آدمز، وكولكيت). قيّم الموظفون الحوافز المالية إيجابيًا (متوسط 4.07 من 5)، لكن علاقة الحوافز والعدالة بالأداء جاءت ضعيفة وغير دالة، ما يكشف فجوة بين الإطار الرسمي لـ«إجادة» وتطبيقه. أوصى بإعادة تصميم الحوافز المعنوية، وربط نتائج التقييم بقرارات وظيفية مؤثرة، وإشراك الموظفين في التقييم، واعتبار «إجادة» أداة تمكين لا رقابة.</span><span class="en">A five-point Likert survey of 68 teachers and administrators, built on motivation theory (Herzberg; self-determination) and organisational justice (Adams; Colquitt). Staff rated financial incentives positively (mean 4.07/5), but links between incentives, justice and performance were weak and not significant — revealing a gap between Ejada's formal design and its practice. He recommends redesigning non-financial rewards, tying appraisal results to real career decisions, involving staff in appraisal, and treating Ejada as a tool for empowerment rather than control.</span></p>
+              <p class="meta"><span class="ar">أبريل 2025</span><span class="en">April 2025</span></p>
+              <button class="btn" id="r2Deck" type="button"><span class="ar">عرض البحث (23 شريحة)</span><span class="en">Research presentation (23 slides)</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="sem" style="margin-top:30px">
+      <h3><span class="ar">الفصل الصيفي — 2025</span><span class="en">Summer term — 2025</span></h3>
+      <article class="course">
+        <header><h4><span class="ar">موضوعات في إدارة الأعمال</span><span class="en">Topics in Business Administration</span></h4><span>MAN 7307</span><span><span class="ar">د. محمود أبوريه</span><span class="en">Dr. Mahmoud Aboureia</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">مقرر يتناول قضايا معاصرة في إدارة الأعمال، وكان محوره هنا الذكاء الاصطناعي والبيانات الضخمة وأثرهما في القيادة والقرار المؤسسي.</span><span class="en">A course on contemporary business issues; here centred on AI, big data and their effect on leadership and organisational decisions.</span></p>
+            <h5><span class="ar">أهم ما تعلّمه</span><span class="en">Key takeaways</span></h5>
+            <ul class="learn" id="tpPoints"></ul>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">البحث المقدَّم</span><span class="en">Submitted research</span></h5>
+              <h6><span class="ar">أثر استخدام البيانات الضخمة على صحة واستدامة القرارات في وزارة العمل: ورقة مفاهيمية في ضوء نظرية روجرز لتبني الابتكار</span><span class="en">Big data and the soundness and sustainability of Ministry of Labour decisions: a conceptual paper based on Rogers' diffusion of innovations</span></h6>
+              <p><span class="ar">يقترح نموذجًا من ثلاثة متغيرات: استخدام البيانات الضخمة (مستقل)، ودرجة تبني الابتكار وفق مراحل روجرز الخمس من المعرفة إلى التأكيد (وسيط)، وصحة القرار واستدامته في معالجة قضية الباحثين عن عمل (تابع). وخلص إلى أن البيانات وحدها لا تكفي ما لم تتبنَّها ثقافة مؤسسية مرنة، وهي الفكرة التي تطورت لاحقًا إلى مقترح أطروحته للدكتوراه.</span><span class="en">Proposes a three-variable model: big-data use (independent), innovation adoption through Rogers' five stages from knowledge to confirmation (mediator), and the soundness and sustainability of decisions on job seekers (dependent). It concludes that data alone is not enough without a flexible culture that adopts it — the idea that later grew into his doctoral proposal.</span></p>
+              <p class="meta"><span class="ar">مايو 2025</span><span class="en">May 2025</span></p>
+              <button class="btn" id="tpDeck" type="button"><span class="ar">عرض الورقة (12 شريحة)</span><span class="en">Paper presentation (12 slides)</span></button>
+            </div>
+            <div class="work">
+              <h5><span class="ar">قراءات المقرر</span><span class="en">Course readings</span></h5>
+              <p><span class="ar">مقابلة ماكنزي مع مايكل ديل عن القيادة ومستقبل الذكاء الاصطناعي (2024)، ومراجعة مقال عن تسخير الذكاء الاصطناعي التوليدي ووكلائه لتحديث الأنظمة التقنية القديمة بسرعة أكبر وتكلفة أقل، بوصفه قرارًا استراتيجيًا تقوده الإدارة العليا.</span><span class="en">McKinsey's 2024 interview with Michael Dell on leadership and the future of AI, and a review of an article on using generative AI and AI agents to modernise legacy IT faster and more cheaply — as a strategic decision led from the top.</span></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="sem" style="margin-top:30px">
+      <h3><span class="ar">الفصل الدراسي الثالث — خريف 2025</span><span class="en">Third semester — Fall 2025</span></h3>
+      <article class="course">
+        <header><h4><span class="ar">إدارة التسويق</span><span class="en">Marketing Management</span></h4><span>MANA 8304 · <span class="ar">45 ساعة</span><span class="en">45 hours</span></span><span><span class="ar">أ.د. أحمد الصميدعي</span><span class="en">Prof. Ahmed El-Samadicy</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">مقرر في التخطيط الاستراتيجي للتسويق، من تحليل البيئة التسويقية وتجزئة السوق إلى العلامة التجارية والمزيج التسويقي وإدارة علاقات العملاء والتسويق الإلكتروني والأخضر والذكاء الاصطناعي، والمرجع الأساسي «إدارة التسويق» لكوتلر وكيلر. التقييم: دراستا حالة (30%)، ومشروع جماعي (30%)، وبحث (30%)، ومشاركة (10%).</span><span class="en">Strategic marketing planning — from environmental analysis and segmentation to branding, the marketing mix, CRM, digital and green marketing and AI — with Kotler and Keller's “Marketing Management” as the core text. Assessed by two case studies (30%), a group project (30%), a research paper (30%) and participation (10%).</span></p>
+            <h5><span class="ar">أهم ما تعلّمه</span><span class="en">Key takeaways</span></h5>
+            <ul class="learn" id="mkPoints"></ul>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">البحث المقدَّم</span><span class="en">Submitted research</span></h5>
+              <h6><span class="ar">إطار مفاهيمي لدور البيانات في صياغة الخطط التسويقية الاستراتيجية وتحقيق التنافسية المستدامة في سلطنة عُمان</span><span class="en">A conceptual framework for the role of data in strategic marketing plans and sustainable competitiveness in Oman</span></h6>
+              <p><span class="ar">ورقة مفاهيمية بالعربية والإنجليزية، تحلل محتوى 32 دراسة وتقريرًا، وتقترح نموذجًا سببيًا يبدأ من توفر البيانات وجودتها وحوكمتها، ويمر بقدرات تحليل البيانات الضخمة ونظم ذكاء السوق والابتكار المزدوج (الاستكشافي والاستثماري)، وصولًا إلى التنافسية المستدامة. وخلاصتها أن البيانات لا تولّد قيمة بذاتها، وأن غياب أي حلقة من السلسلة يُضعف الخطة التسويقية مهما كثرت البيانات.</span><span class="en">A bilingual conceptual paper analysing 32 studies and reports. It proposes a causal model running from data availability, quality and governance, through big-data analytics capabilities, market-intelligence systems and ambidextrous innovation, to sustainable competitiveness — concluding that data creates no value on its own, and a missing link weakens any marketing plan however much data exists.</span></p>
+              <p class="meta"><span class="ar">نوفمبر 2025</span><span class="en">November 2025</span></p>
+            </div>
+            <div class="work">
+              <h5><span class="ar">دراسة حالة</span><span class="en">Case study</span></h5>
+              <h6><span class="ar">ستاربكس: ريادة عالمية في صناعة القهوة</span><span class="en">Starbucks: global leadership in coffee</span></h6>
+              <p><span class="ar">تحليل بالمزيج التسويقي الموسّع (7Ps)، والتجزئة والاستهداف والتموضع، ومصفوفة أنسوف، والتسويق التجريبي، مع إخفاقات الشركة ودروسها.</span><span class="en">Analysed through the 7Ps, segmentation–targeting–positioning, the Ansoff matrix and experiential marketing, alongside the company's setbacks and lessons.</span></p>
+              <button class="btn" id="mkCase" type="button"><span class="ar">عرض الحالة (13 شريحة)</span><span class="en">Case slides (13)</span></button>
+            </div>
+            <div class="work">
+              <h5><span class="ar">المشروع الجماعي</span><span class="en">Group project</span></h5>
+              <h6><span class="ar">الخطة التسويقية لوادي غول «جراند كانيون العرب» — شركة القمم السبع</span><span class="en">Marketing plan for Wadi Ghul, the “Grand Canyon of Arabia” — Seven Summits</span></h6>
+              <p><span class="ar">خطة تجعل وادي غول الوجهة الأولى لسياحة المغامرات في عُمان: تجزئة الجمهور وشخصياته، وباقات مغامرات وتسعير متدرج، وقنوات بيع مباشرة وعبر الفنادق، وترويج رقمي وفعالية «يوم التجربة المفتوح»، ومستهدفات لأول 90 يومًا.</span><span class="en">A plan to make Wadi Ghul Oman's top adventure-tourism destination: audience segments and personas, tiered adventure packages and pricing, direct and hotel sales channels, digital promotion and an open experience day, with 90-day targets.</span></p>
+              <button class="btn" id="mkPlan" type="button"><span class="ar">عرض الخطة (27 شريحة)</span><span class="en">Plan slides (27)</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="course">
+        <header><h4><span class="ar">مواضيع في إدارة الأعمال 2</span><span class="en">Topics in Business Administration 2</span></h4><span>PUBA 7301</span><span><span class="ar">د. محمود أبوريه</span><span class="en">Dr. Mahmoud Aboureia</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">مقرر تطبيقي لبناء ورقة مفاهيمية متكاملة، من صياغة المشكلة والأسئلة إلى منهجية مراجعة الأدبيات وبناء الإطار النظري، مع الإعداد لنسخة جاهزة للنشر.</span><span class="en">A hands-on course in building a full conceptual paper — from problem and questions to a literature-review method and theoretical framework — and preparing a version ready for publication.</span></p>
+            <h5><span class="ar">أهم ما تعلّمه</span><span class="en">Key takeaways</span></h5>
+            <ul class="learn" id="t2Points"></ul>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">البحث المقدَّم</span><span class="en">Submitted research</span></h5>
+              <h6><span class="ar">القيادة الاستراتيجية واتخاذ القرار القائم على البيانات: تعزيز القدرات الديناميكية للارتقاء بالنضج الرقمي دعمًا لرؤية عُمان 2040</span><span class="en">Strategic Leadership and Data-Driven Decision-Making: Strengthening Dynamic Capabilities to Advance Digital Maturity in Support of Oman Vision 2040</span></h6>
+              <p><span class="ar">ورقة مفاهيمية بالعربية والإنجليزية تنطلق من فجوة واضحة: غياب إطار يربط القيادة بالبيانات والقدرات في المؤسسات العُمانية. وتقترح مسارًا تضع فيه القيادة الاتجاه، وتحوّله القرارات المبنية على البيانات إلى فعل مدروس، ثم تترجمه القدرات الديناميكية (الاستشعار والاغتنام وإعادة التهيئة) إلى نضج رقمي يخدم مستهدفات الرؤية. وتوصي باختبار النموذج كميًا بـ PLS-SEM وبناء مؤشر وطني للنضج الرقمي.</span><span class="en">A bilingual conceptual paper addressing a clear gap: no framework links leadership, data and capabilities in Omani institutions. It proposes a path where leadership sets direction, data-driven decisions turn it into informed action, and dynamic capabilities (sensing, seizing, reconfiguring) convert that into digital maturity serving Vision 2040. It recommends testing the model with PLS-SEM and building a national digital-maturity index.</span></p>
+              <div class="model mini"><div class="n"><span class="ar">القيادة الاستراتيجية</span><span class="en">Strategic leadership</span></div><div class="a"></div><div class="n">DDDM</div><div class="a"></div><div class="n"><span class="ar">القدرات الديناميكية</span><span class="en">Dynamic capabilities</span></div><div class="a"></div><div class="n end"><span class="ar">النضج الرقمي</span><span class="en">Digital maturity</span></div></div>
+              <p class="meta"><span class="ar">نوفمبر 2025 · نحو 3,850 كلمة · نسبة التشابه 6%</span><span class="en">November 2025 · ~3,850 words · 6% similarity</span></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="sem" style="margin-top:30px">
+      <h3><span class="ar">الفصل الدراسي الرابع — ربيع 2026</span><span class="en">Fourth semester — Spring 2026</span></h3>
+      <article class="course">
+        <header><h4><span class="ar">إدارة الموارد البشرية</span><span class="en">Human Resource Management</span></h4><span>HRMA 7302</span><span><span class="ar">د. محمد الجداوي</span><span class="en">Dr. Mohamed Elgeddawy</span></span></header>
+        <div class="cbody">
+          <div>
+            <p class="cdesc"><span class="ar">مقرر يتتبّع تحوّل إدارة الموارد البشرية من قسم خدمات إلى شريك استراتيجي في صنع القرار، في ظل الرقمنة والذكاء الاصطناعي، مع تدريب على البحث المختلط. التقييم: قراءة تحليلية وعرض لأربع مقالات (40%) ومشروع بحثي (60%).</span><span class="en">How HRM moves from a service unit to a strategic partner in decision-making under digitalisation and AI, with training in mixed-methods research. Assessed by analytical presentations of four readings (40%) and a research project (60%).</span></p>
+            <h5><span class="ar">أهم ما تعلّمه</span><span class="en">Key takeaways</span></h5>
+            <ul class="learn" id="hrPoints"></ul>
+          </div>
+          <div class="side">
+            <div class="work">
+              <h5><span class="ar">العروض التحليلية (5 عروض)</span><span class="en">Analytical presentations (5)</span></h5>
+              <p><span class="ar">قراءات تحليلية لمقالات ماكنزي قدّمها بنفسه: لكل مقال المفاهيم الرئيسية، والإطار النظري المستنبط، وربطه بالأدبيات، وتطبيقه على بيئة الأعمال في عُمان.</span><span class="en">His own analytical readings of McKinsey articles: key concepts, the theoretical framework drawn from each, links to the literature, and application to Oman's business environment.</span></p>
+              <ul class="dlist"><li><button type="button" class="hrDeck" data-d="d13"><b><span class="ar">بناء قدرات قادة الأعمال في الذكاء الاصطناعي</span><span class="en">Building business leaders' AI muscle</span></b><small><span class="ar">فبراير 2026 · 25 شريحة</span><span class="en">February 2026 · 25 slides</span></small></button></li><li><button type="button" class="hrDeck" data-d="d15"><b><span class="ar">الذكاء الاصطناعي ومنعطف القرار: هل مجالس الإدارة جاهزة؟</span><span class="en">The AI reckoning: are boards ready?</span></b><small><span class="ar">فبراير 2026 · 20 شريحة</span><span class="en">February 2026 · 20 slides</span></small></button></li><li><button type="button" class="hrDeck" data-d="d16"><b><span class="ar">إدارة الأفراد في العصر الرقمي: تجربة أكثر إنسانية</span><span class="en">People management in the digital era: more human</span></b><small><span class="ar">فبراير 2026 · 24 شريحة</span><span class="en">February 2026 · 24 slides</span></small></button></li><li><button type="button" class="hrDeck" data-d="d17"><b><span class="ar">كيف يُبنى القادة في عصر الذكاء الاصطناعي</span><span class="en">How leaders are built in the age of AI</span></b><small><span class="ar">فبراير 2026 · 21 شريحة</span><span class="en">February 2026 · 21 slides</span></small></button></li><li><button type="button" class="hrDeck" data-d="d14"><b><span class="ar">الذكاء الاصطناعي في دول الخليج: سباق نحو التوسع وتعظيم القيمة</span><span class="en">AI in the GCC: in pursuit of scale and value</span></b><small><span class="ar">مارس 2026 · 27 شريحة</span><span class="en">March 2026 · 27 slides</span></small></button></li></ul>
+            </div>
+            <div class="work">
+              <h5><span class="ar">المشروع البحثي</span><span class="en">Research project</span></h5>
+              <h6><span class="ar">القيادة والتحول التنظيمي في عصر الذكاء الاصطناعي: إطار مفاهيمي لبناء المؤسسات المدفوعة بالذكاء الاصطناعي</span><span class="en">Leadership and organisational transformation in the age of AI: a conceptual framework for building AI-driven organisations</span></h6>
+              <div class="model mini"><div class="n"><span class="ar">القيادة في عصر الذكاء الاصطناعي</span><span class="en">AI-era leadership</span></div><div class="a"></div><div class="n"><span class="ar">التحول التنظيمي</span><span class="en">Organisational transformation</span></div><div class="a"></div><div class="n"><span class="ar">تبني الذكاء الاصطناعي</span><span class="en">AI adoption</span></div><div class="a"></div><div class="n end"><span class="ar">المؤسسة المدفوعة بالذكاء الاصطناعي</span><span class="en">AI-driven organisation</span></div></div>
+              <p><span class="ar">يبني إطارًا من الأدبيات ثم يحوّله إلى استبانة تستهدف القيادات في جهات عُمانية معنية بالتحول الرقمي. وفكرته المحورية أن التحول التنظيمي هو «نقطة الاختناق»: المؤسسات تملك وعيًا قياديًا مرتفعًا بالذكاء الاصطناعي، لكن هذا الوعي لا يتحول إلى تبنٍّ ونضج ما لم تتغير الهياكل والعمليات والثقافة والمهارات.</span><span class="en">It builds a framework from the literature, then turns it into a survey of leaders in Omani organisations involved in digital transformation. Its central idea is that organisational transformation is the bottleneck: leaders are highly aware of AI, but that awareness becomes adoption and maturity only when structures, processes, culture and skills change.</span></p>
+              <p class="meta"><span class="ar">مارس 2026</span><span class="en">March 2026</span></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="note"><span class="ar">تُضاف بقية المقررات تباعًا، فصلًا بعد فصل.</span><span class="en">Further courses will be added semester by semester.</span></p>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:7px;width:2px;background:var(--line)}
+.tl li{position:relative;padding-inline-start:36px;padding-bottom:22px}
+.tl li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--red2)}
+.tl li.now::before{background:var(--gold);border-color:var(--gold)}
+.tl .yr{font:600 14px "Inter",sans-serif;color:var(--red2)}
+.tl h3{font-size:19px;margin:2px 0}
+.tl .org{color:var(--mute);margin:0 0 6px}
+.tl ul{margin:0;padding-inline-start:20px;color:var(--ink)}
+.tl ul li{padding:0;margin:2px 0}.tl ul li::before{display:none}
+.dur{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.dur i{display:block;height:8px;border-radius:4px;background:var(--red2);opacity:.75}
+.dur span{font-size:13.5px;color:var(--mute)}
+</style>
+<section class="band" id="career">
+  <div class="wrap">
+    <h2><span class="ar">المسيرة المهنية</span><span class="en">Career</span></h2>
+    <p class="lead"><span class="ar">عشر سنوات في بلدية مسقط، ثم تأسيس شركتين للبنية الأساسية للاتصالات وقيادة مشاريعهما.</span><span class="en">A decade at Muscat Municipality, then helping found two telecom infrastructure companies and leading their projects.</span></p>
+    <ol class="tl" id="jobs"></ol>
+  </div>
+</section>
+
+<style>
+.dark{background:radial-gradient(ellipse 50% 60% at 50% 30%,rgba(150,180,230,.14),transparent 70%),#142849;color:#eef2f8}
+.dark .lead,.dark .note{color:#b9c6dd}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.subh{font-size:clamp(22px,2.6vw,28px);margin:44px 0 8px;scroll-margin-top:80px}
+.deck{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.deck:hover{border-color:var(--gold)}
+.deck:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.deck img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.deck div{padding:14px 16px 16px}
+.deck h3{font-size:17px;line-height:1.35}
+.deck small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+dialog{width:min(1100px,96vw);max-height:94vh;border:0;border-radius:18px;padding:0;background:#0e1a31;color:#fff}
+dialog::backdrop{background:rgba(10,6,8,.78)}
+.dh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #2a3a58}
+.dh h3{flex:1;font-size:17px}
+.dh button,.nav2 button{min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid #3e5584;background:#1a2b4b;color:#fff;font:600 16px "Inter",sans-serif;cursor:pointer;padding:0 14px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;justify-content:center;background:#fff}
+.track img{width:100%;height:auto;max-height:72vh;object-fit:contain}
+.nav2{display:flex;justify-content:center;align-items:center;gap:16px;padding:12px}
+#cnt{font:600 15px "Inter",sans-serif;min-width:80px;text-align:center}
+</style>
+<dialog id="viewer" aria-label="Slides">
+  <div class="dh"><h3 id="vt"></h3><button id="close" type="button" aria-label="Close">✕</button></div>
+  <div class="track" id="track"></div>
+  <div class="nav2"><button id="prev" type="button" aria-label="Previous slide">‹</button><span id="cnt"></span><button id="next" type="button" aria-label="Next slide">›</button></div>
+</dialog>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.ev video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000;display:block}
+.ev .tag{display:inline-block;font-size:13px;font-weight:600;background:var(--gold);color:#13203a;border-radius:20px;padding:2px 12px;margin-bottom:8px}
+.ev time{display:block;font:600 14px "Inter",sans-serif;color:var(--red2);margin-bottom:4px}
+.ev h3{font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin-bottom:8px}
+.ev p{margin:0 0 14px}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 18px;font-size:15px}
+.ev dt{color:var(--mute)}.ev dd{margin:0}
+.ev button{border:0;cursor:pointer;font:600 16px "IBM Plex Sans Arabic","Inter",sans-serif}
+.cs{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.cs div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cs h4{margin:0 0 6px;font-size:17px;color:var(--red2)}
+.cs p{margin:0;font-size:15px}
+.evs{display:grid;gap:22px}
+.ev.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.ev.wide video{aspect-ratio:16/9}
+.ev .media{display:grid;gap:12px}
+.ev .media img{width:100%;max-height:420px;object-fit:cover;object-position:top;border-radius:14px;display:block}
+.ev .media figcaption{font-size:13.5px;color:var(--mute)}
+.ev .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.ev.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}.ev video{max-width:280px;margin-inline:auto}}
+</style>
+<section class="band" id="events">
+  <div class="wrap">
+    <h2><span class="ar">المشاركات وخدمة المجتمع والعروض التقديمية</span><span class="en">Engagements, community service and presentations</span></h2>
+    <p class="lead"><span class="ar">محاضرات ومشاركات يقدّم فيها خبرته للطلاب والمجتمع.</span><span class="en">Talks and engagements sharing his experience with students and the community.</span></p>
+    <div class="evs">
+    <article class="ev wide">
+      <div class="media"><img loading="lazy" src="slides/d8-01.jpg" alt="" style="aspect-ratio:16/9;object-fit:cover;object-position:center"><figcaption><span class="ar">من عرض الورقة في المؤتمر.</span><span class="en">From the conference presentation.</span></figcaption></div>
+      <div>
+        <span class="tag"><span class="ar">مؤتمر دولي · باحث مقدِّم</span><span class="en">International conference · Presenting author</span></span>
+        <time datetime="2024-12-11"><span class="ar">11–12 ديسمبر 2024 · مسقط</span><span class="en">11–12 Dec 2024 · Muscat</span></time>
+        <h3><span class="ar">أثر أداة قياس الأداء «إجادة» على أداء الموظف: ورقة مفاهيمية</span><span class="en">The Impact of Key Performance Indicators (KPI) in the Employees of (Ejada): Conceptual Document</span></h3>
+        <p><span class="ar">ورقة قُدّمت في المؤتمر الدولي للممارسات المستدامة في الأعمال والتقنية (ICSPBT’2024) بالكلية الحديثة للتجارة والعلوم، تدرس أثر نظام «إجادة» في رضا الموظفين عن عدالة التقييم ووضوحه والتغذية الراجعة، في ضوء نظريات العدالة التنظيمية والتوقع وتقرير المصير، ونُشرت فصلًا في كتاب لدى Springer مفهرس في Scopus.</span><span class="en">A paper presented at the International Conference on Sustainable Practices in Business and Technology (ICSPBT’2024), Modern College of Business and Science, examining how Oman's Ejada system shapes employees' views of fairness, clarity and feedback through organisational-justice, expectancy and self-determination theories; published as a Springer book chapter indexed in Scopus.</span></p>
+        <dl>
+          <dt><span class="ar">المؤلفان</span><span class="en">Authors</span></dt><dd><span class="ar">سعيد الكلباني (الباحث المراسل)، أ.د. محمد الجداوي</span><span class="en">Said Al-kalbani (corresponding), Prof. Mohamed Elgeddawy</span></dd>
+          <dt><span class="ar">النشر</span><span class="en">Published in</span></dt><dd>AI and IoT: Driving Business Success and Sustainability in the Digital Age, Vol. 2 · Studies in Systems, Decision and Control 590 · Springer, 2025 · pp. 489–500</dd>
+        </dl>
+        <div class="acts">
+          <a class="btn" href="https://doi.org/10.1007/978-3-031-88874-8_43"><span class="ar">الفصل المنشور (DOI)</span><span class="en">Published chapter (DOI)</span></a>
+          <button class="btn" id="evDeck2" type="button" style="background:var(--gold);color:#13203a"><span class="ar">شرائح العرض</span><span class="en">Slides</span></button>
+          <button class="btn" id="evCert3" type="button" style="background:transparent;color:var(--red2);border:1.5px solid var(--red2)"><span class="ar">شهادة المؤتمر</span><span class="en">Conference certificate</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="ev wide">
+      <div class="media">
+        <video controls muted playsinline preload="metadata" poster="media/utas-workshop.jpg"><source src="media/utas-workshop.mp4" type="video/mp4"></video>
+        <figure style="margin:0"><img loading="lazy" src="media/utas-cert.jpg" alt=""><figcaption><span class="ar">تسلّم شهادة الشكر والتقدير بعد الورشة.</span><span class="en">Receiving the certificate of appreciation after the workshop.</span></figcaption></figure>
+      </div>
+      <div>
+        <span class="tag"><span class="ar">مقدّم ورشة</span><span class="en">Workshop facilitator</span></span>
+        <time datetime="2024-11-04"><span class="ar">4 نوفمبر 2024</span><span class="en">4 Nov 2024</span></time>
+        <h3><span class="ar">ورشة إدارة الوقت</span><span class="en">Time management workshop</span></h3>
+        <p><span class="ar">ورشة لطلبة مركز الدراسات التحضيرية عن إدارة الوقت بفعالية، تناولت أدوات التخطيط وتحديد الأولويات ومفاهيم مثل قانون باركنسون، وكيف يحقق الطالب أهدافه ويوازن بين واجباته.</span><span class="en">A workshop for Preparatory Studies Centre students on managing time effectively — planning tools, prioritisation and ideas such as Parkinson's law — and how to reach goals while balancing commitments.</span></p>
+        <dl>
+          <dt><span class="ar">الجهة</span><span class="en">Host</span></dt><dd><span class="ar">مركز الدراسات التحضيرية — جامعة التقنية والعلوم التطبيقية، فرع مسقط</span><span class="en">Preparatory Studies Centre — University of Technology and Applied Sciences, Muscat</span></dd>
+        </dl>
+        <div class="acts">
+          <button class="btn" id="evCert2" type="button"><span class="ar">عرض شهادة الشكر</span><span class="en">View certificate</span></button>
+          <button class="btn" id="evDeck" type="button" style="background:var(--gold);color:#13203a"><span class="ar">شرائح الورشة</span><span class="en">Workshop slides</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="ev">
+      <video controls muted playsinline preload="metadata" poster="media/mec-talk.jpg"><source src="media/mec-talk.mp4" type="video/mp4"></video>
+      <div>
+        <span class="tag"><span class="ar">متحدث</span><span class="en">Speaker</span></span>
+        <time datetime="2024-10-20"><span class="ar">20 أكتوبر 2024</span><span class="en">20 Oct 2024</span></time>
+        <h3><span class="ar">فرص العمل والمهارات الحياتية في الهندسة المدنية</span><span class="en">Career opportunities and life skills in civil engineering</span></h3>
+        <p><span class="ar">محاضرة لطلاب الهندسة المدنية الجدد ضمن البرنامج التعريفي للهندسة المدنية، عرض فيها مسيرته من بلدية مسقط إلى قيادة مشاريع البنية الأساسية، وركّز على الجمع بين الأساس النظري المتين والمهارات العملية التطبيقية.</span><span class="en">A talk for new civil engineering students during the Civil Engineering Orientation Programme, tracing his path from Muscat Municipality to leading infrastructure projects and stressing strong theory combined with hands-on practical skills.</span></p>
+        <dl>
+          <dt><span class="ar">الجهة</span><span class="en">Host</span></dt><dd><span class="ar">برنامج الهندسة المدنية، قسم الهندسة المدنية والميكانيكية — كلية الشرق الأوسط</span><span class="en">Civil Engineering Programme, Dept. of Civil and Mechanical Engineering — Middle East College</span></dd>
+          <dt><span class="ar">المكان</span><span class="en">Venue</span></dt><dd><span class="ar">مبنى Student Hub، كلية الشرق الأوسط، مسقط</span><span class="en">Student Hub, Middle East College, Muscat</span></dd>
+        </dl>
+        <button class="btn" id="evCert" type="button"><span class="ar">عرض شهادة الشكر</span><span class="en">View certificate of appreciation</span></button>
+      </div>
+    </article>
+    </div>
+    <div class="cs">
+      <div><h4><span class="ar">لجنة القيمة المحلية المضافة والمسؤولية الاجتماعية</span><span class="en">Social and In-Country Value Committee</span></h4><p><span class="ar">رئيس اللجنة في الشركة العُمانية للأبراج: إشراك المؤسسات الصغيرة والمتوسطة، ورفع نسب التعمين، وتدريب الكفاءات الوطنية، ونقل المعرفة والتقنية.</span><span class="en">Chairman at Oman Tower Company: SME participation, Omanisation, training national talent, and knowledge and technology transfer.</span></p></div>
+      <div><h4><span class="ar">هاكاثون الابتكار الهندسي للجامعات</span><span class="en">University engineering innovation hackathon</span></h4><p><span class="ar">إعداد دليل تحدي «تآكل وصدأ أبراج الاتصالات» لإحاطة الفرق الطلابية بمنهجية التعلم القائم على التحدي.</span><span class="en">Prepared the “corrosion of telecom towers” challenge guide to brief student teams using challenge-based learning.</span></p></div>
+      <div><h4><span class="ar">برنامج هندسة المعرفة «فِكر»</span><span class="en">“Fikr” knowledge engineering programme</span></h4><p><span class="ar">تقديم محور «نماذج القيادة» في الدورة الثانية من البرنامج.</span><span class="en">Presented “Leadership Models” in the programme's second cohort.</span></p></div>
+    </div>
+    <h3 class="subh" id="talks"><span class="ar">العروض التقديمية والبرامج التدريبية</span><span class="en">Presentations and training programmes</span></h3>
+    <p class="lead"><span class="ar">عروض في القيادة والنضج المهني والابتكار وإدارة الوقت والذكاء الاصطناعي. اضغط على أي عرض لتصفّح شرائحه.</span><span class="en">Talks on leadership, professional maturity, innovation, time management and AI. Select any deck to browse its slides.</span></p>
+    <div class="decks" id="decks"></div>
+    <p class="note"><span class="ar">الشرائح محوّلة إلى صور للعرض على المنصة، وقد يختلف تنسيق بعض النصوص قليلًا عن الملف الأصلي.</span><span class="en">Slides are shown as images converted from the original files; some text layout may differ slightly.</span></p>
+    <p class="note"><span class="ar">تُضاف المشاركات القادمة إلى هذا القسم تباعًا.</span><span class="en">Upcoming engagements will be added here.</span></p>
+  </div>
+</section>
+
+<style>
+.courses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.courses li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.courses .y{font:700 15px "Inter",sans-serif;color:var(--red2)}
+.courses b{display:block;font-weight:600}
+.courses span.p{color:var(--mute);font-size:14.5px}
+@media(max-width:760px){.courses{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="courses">
+  <div class="wrap">
+    <h2><span class="ar">الدورات والبرامج التنفيذية</span><span class="en">Courses and executive education</span></h2>
+    <p class="lead"><span class="ar">من برنامج الاندماج والاستحواذ في إمبريال كوليدج لندن إلى إدارة المشاريع والجودة ونظم المعلومات الجغرافية.</span><span class="en">From mergers and acquisitions at Imperial College London to project, quality and GIS training.</span></p>
+    <ul class="courses" id="crs"></ul>
+  </div>
+</section>
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cg h3{font-size:18px;color:var(--red2);margin-bottom:10px}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cl button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.cl button:hover{border-color:var(--gold)}
+.cl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cl img{width:52px;height:40px;object-fit:cover;object-position:top;border-radius:4px;border:1px solid var(--line);background:#fff}
+.cl b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+.cl small{color:var(--mute);font-size:13.5px}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="certs">
+  <div class="wrap">
+    <h2><span class="ar">الشهادات والوثائق</span><span class="en">Certificates and documents</span></h2>
+    <p class="lead"><span class="ar">اضغط على أي شهادة لعرضها.</span><span class="en">Select any certificate to view it.</span></p>
+    <div class="cg" id="cg"></div>
+    <p class="note"><span class="ar">حُجبت أرقام الجواز والرقم المدني وتاريخ الميلاد في الوثائق المعروضة.</span><span class="en">Passport, civil ID and date-of-birth details are masked in the documents shown.</span></p>
+  </div>
+</section>
+
+<style>
+.peaks{display:grid;gap:14px}
+.pk{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:center}
+.pk h3{font-size:18px}
+.pk h3 small{display:block;font-weight:400;font-size:14px;color:#b9c6dd}
+.bar{height:38px;background:#0f1f3b;border-radius:8px;overflow:hidden;direction:ltr}
+.bar i{display:flex;align-items:center;justify-content:flex-end;padding-inline:12px;height:100%;background:linear-gradient(90deg,#2e5290,#4a74b8);font:700 15px "Inter",sans-serif;font-style:normal;color:#fff;border-radius:8px}
+.bar i.g{background:linear-gradient(90deg,#9a7b17,#c9a227);color:#13203a}
+.trail{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trail div{border:1px solid #33507f;border-radius:16px;padding:20px}
+.trail strong{font:700 28px/1.2 "IBM Plex Sans Arabic","Inter",sans-serif;color:var(--gold)}
+.trail p{margin:6px 0 0;color:#cdd7e8}
+@media(max-width:640px){.pk{grid-template-columns:minmax(0,1fr);gap:6px}.trail{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="summits">
+  <div class="wrap">
+    <h2><span class="ar">علم عُمان على القمم</span><span class="en">Oman's flag on the summits</span></h2>
+    <p class="lead"><span class="ar">ارتفاعات بلغها، مقارنة بارتفاع قمة إيفرست (8,849 م).</span><span class="en">Heights reached, set against Everest's 8,849 m summit.</span></p>
+    <div class="peaks" id="peaks"></div>
+    <div class="trail">
+      <div><strong>175 km</strong><p><span class="ar">تأهل للنهائي العالمي لسباق UTMB في شامونيه بفرنسا (أغسطس 2026): مسار حول مون بلان عبر ثلاث دول بارتفاعات نحو 10,000 م، بعد إكمال سباقات التأهل في 12 يومًا.</span><span class="en">Qualified for the UTMB World Final in Chamonix, France (August 2026): a loop around Mont Blanc through three countries with about 10,000 m of climbing, after completing qualifiers within 12 days.</span></p></div>
+      <div><strong><span class="ar">جنيف · أنسي · تايلاند</span><span class="en">Geneva · Annecy · Thailand</span></strong><p><span class="ar">محطات من رحلاته الأخيرة.</span><span class="en">Stops on recent journeys.</span></p></div>
+    </div>
+    <p class="note"><span class="ar">الارتفاعات المرجعية تقريبية.</span><span class="en">Reference heights are approximate.</span></p>
+  </div>
+</section>
+
+<style>
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.arts article{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.arts time{font:600 14px "Inter",sans-serif;color:var(--red2)}
+.arts h3{font-size:20px;line-height:1.4}
+.arts p{margin:0;color:var(--mute);flex:1}
+.arts .btn{align-self:flex-start}
+.arts .tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--gold);color:#13203a;border-radius:20px;padding:2px 12px}
+@media(max-width:760px){.arts{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:24px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+</style>
+<section class="band" id="media">
+  <div class="wrap">
+    <h2><span class="ar">مقالات الرأي</span><span class="en">Opinion articles</span></h2>
+    <p class="lead"><span class="ar">مقالات منشورة في زاوية «رؤى» بجريدة الرؤية العُمانية.</span><span class="en">Columns published in the opinion section of Alroya newspaper, Oman.</span></p>
+    <div class="arts" id="arts"></div>
+    <h2 style="margin-top:44px"><span class="ar">في الإعلام</span><span class="en">In the press</span></h2>
+    <p class="lead"><span class="ar">تغطيات صحفية عن إنجازاته.</span><span class="en">Press coverage of his achievements.</span></p>
+    <div class="arts" id="news"></div>
+    <h2 style="margin-top:44px" id="interviews"><span class="ar">لقاءات تلفزيونية وإذاعية وبودكاست</span><span class="en">TV, radio and podcast interviews</span></h2>
+    <p class="lead"><span class="ar">لقاءات مصوّرة ومسموعة.</span><span class="en">Recorded television and radio appearances.</span></p>
+    <div class="arts" id="tv"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--red);color:#fff}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.links a{display:block;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);border-radius:16px;padding:18px;min-height:44px}
+.links a:hover{background:rgba(255,255,255,.1)}
+.links b{display:block;font-size:18px}
+.links span{opacity:.88;font:14px "Inter",sans-serif;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:900px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.links{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2><span class="ar">لنتواصل</span><span class="en">Let's connect</span></h2>
+    <p class="lead" style="color:#dbe4f3"><span class="ar">للتعاون البحثي والاستفسارات الأكاديمية والمهنية.</span><span class="en">For research collaboration and academic or professional enquiries.</span></p>
+    <div class="links">
+      <a href="mailto:saidsaid11449@gmail.com"><b><span class="ar">البريد الإلكتروني</span><span class="en">Email</span></b><span>saidsaid11449@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/said-salim-said-alkalbani-0220a7147"><b>LinkedIn</b><span>Said Salim Said Alkalbani</span></a>
+      <a href="https://www.instagram.com/said.kalbani/"><b>Instagram</b><span>@said.kalbani</span></a>
+      <a href="https://www.threads.net/@said.kalbani"><b>Threads</b><span>@said.kalbani</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="ftlogo"><img src="mcbs-logo-160.png" alt=""><span><span class="ar">© 2026 سعيد الكلباني — المحفظة الأكاديمية الإلكترونية لطالب دكتوراه في الكلية الحديثة للتجارة والعلوم</span><span class="en">© 2026 Said Al Kalbani — academic e-portfolio of a PhD candidate at Modern College of Business &amp; Science</span></span><small><span class="ar">موقع شخصي، وليس صفحة رسمية صادرة عن الكلية.</span><span class="en">A personal site, not an official college page.</span></small></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const t=(ar,en)=>`<span class="ar">${ar}</span><span class="en">${en}</span>`;
+
+const comp=[["القيادة التنفيذية","Executive leadership"],["الاستراتيجية المؤسسية","Corporate strategy"],["تنفيذ المشاريع الرأسمالية","Capital project delivery"],["إدارة الأصول","Asset management"],["إدارة العمليات","Operations management"],["إدارة المخاطر","Risk management"],["إدارة الميزانيات","Budget management"],["إدارة المقاولين","Contractor management"],["إدارة أصحاب المصلحة","Stakeholder management"],["العلاقات الحكومية","Government relations"],["إدارة التغيير","Change management"],["الجودة والصحة والسلامة والحوكمة","Quality, HSE &amp; governance"]];
+$('comp').innerHTML=comp.map(c=>`<li>${t(c[0],c[1])}</li>`).join('');
+
+const edu=[
+ ["2024 –","دكتوراه الفلسفة في إدارة الأعمال","PhD, Business Administration","الكلية الحديثة للتجارة والعلوم، عُمان","Modern College of Business and Science, Oman",1],
+ ["2021 – 2023","ماجستير العلوم: الإدارة والمالية","MSc, Management and Finance","جامعة أبردين، المملكة المتحدة","University of Aberdeen, UK"],
+ ["2018 – 2021","بكالوريوس الهندسة المدنية مع مرتبة الشرف","BEng (Hons), Civil Engineering","جامعة كوفنتري — الدراسة في كلية الشرق الأوسط، مسقط","Coventry University — studied at Middle East College, Muscat"],
+ ["2003 – 2007","دبلوم الهندسة — الرسم المعماري","Diploma in Engineering — Architectural Drafting","الكلية التقنية بصلالة، وزارة القوى العاملة","Salalah College of Technology, Ministry of Manpower"]];
+$('edu').innerHTML=edu.map(e=>`<li${e[5]?' class="now"':''}>${e[5]?'<img class="lg" src="mcbs-logo-160.png" alt="">':''}<span class="yr">${e[0]}${e[5]?' '+t('الآن','present'):''}</span><h3>${t(e[1],e[2])}</h3><p>${t(e[3],e[4])}</p></li>`).join('');
+
+const jobs=[
+ [2022,2026.95,"يوليو 2022 – الآن","Jul 2022 – present","مدير عام المشاريع","General Manager – Projects","الشركة العُمانية للأبراج · عضو فريق الإدارة التنفيذية ورئيس لجنة القيمة المحلية المضافة","Oman Tower Company · Executive Management Team; Chairman, Social and In-Country Value Committee",
+  [["الإشراف على مشاريع الأعمال المدنية: إنشاء الأبراج وتقويتها، والأبراج على الأسطح، وحلول التغطية داخل المباني.","Oversees civil works: tower construction and reinforcement, rooftop towers and in-building solutions."],["قيادة الانتشار الوطني لشبكة فودافون عُمان وتسليم أكثر من 2,600 مشروع خلال ثلاث سنوات.","Led the nationwide Vodafone Oman rollout and delivery of 2,600+ projects in three years."],["وضع الأهداف الاستراتيجية لأعمال تأجير الأبراج، والمساهمة في التخطيط المالي والموازنات.","Sets strategic objectives for the tower rental business and contributes to financial planning and budgets."],["تعزيز القيمة المحلية: إشراك المؤسسات الصغيرة والمتوسطة، ورفع نسب التعمين، ونقل المعرفة والتقنية.","Drives in-country value: SME participation, Omanisation, and knowledge and technology transfer."]],1],
+ [2021.45,2022.5,"يونيو 2021 – يوليو 2022","Jun 2021 – Jul 2022","قائد المشاريع","Projects Lead","الشركة العُمانية للأبراج · قسم المشاريع","Oman Tower Company · Projects Division",
+  [["إدارة فريق الانتشار وضمان الجودة والالتزام بالميزانية والجداول الزمنية، وإدارة المشتريات والموردين.","Led the rollout team on quality, budget and schedule, and managed procurement and suppliers."]]],
+ [2019.9,2021.45,"نوفمبر 2019 – يونيو 2021","Nov 2019 – Jun 2021","قائد الاستحواذ على المواقع","Site Acquisition Lead","الشركة العُمانية للأبراج · قسم العمليات","Oman Tower Company · Operations Division",
+  [["تأمين الأراضي والأسطح والمواقع، والتفاوض على عقود الإيجار، والتنسيق مع المجتمعات المحلية والجهات الحكومية والتصاريح.","Secured land, rooftops and space, negotiated leases, and worked with communities, authorities and permits."]]],
+ [2017.42,2019.48,"يونيو 2017 – يونيو 2019","Jun 2017 – Jun 2019","مهندس تسليم الأصول","Asset Commissioning Engineer","الشركة العُمانية للنطاق العريض · التخطيط والتقنية / إدارة الأصول","Oman Broadband Company · Network Planning &amp; Technology / Asset Management",
+  [["بناء برنامج تسليم الأصول لجميع المشاريع بالتنسيق مع شركات الكهرباء وحيا للمياه وغيرها، وضمان جودة التسليم لقسم العمليات.","Built the asset handover programme across all projects with utilities such as Haya Water, and assured first-time handover to operations."]]],
+ [2007.47,2017.39,"يونيو 2007 – مايو 2017","Jun 2007 – May 2017","رئيس قسم عدم الممانعة","Head of NOC","بلدية مسقط · دائرة الدراسات الفنية","Muscat Municipality · Technical Studies Directorate",
+  [["تطوير سياسات وإجراءات شهادات عدم الممانعة وحماية مشاريع البنية الأساسية للبلدية.","Developed No Objection Certificate policies and procedures protecting municipal infrastructure."],["مشاريع الصرف الصحي في السيب والمعبيلة والموالح والقرم والعامرات، وشبكات الألياف البصرية، وخطوط المياه، ومخطط تطوير مطرح.","Wastewater projects in Seeb, Mabella, Mawaleh, Qurum and Amerat; fibre-optic networks; water lines; Muttrah redevelopment master plan."]]]];
+const span=2026.95-2007.47;
+const yrs=d=>{const y=Math.max(1,Math.round(d));return t('≈ '+y+(y===1?' سنة':y===2?' سنتان':' سنوات'),'≈ '+y+(y===1?' yr':' yrs'))};
+$('jobs').innerHTML=jobs.map(j=>`<li${j[9]?' class="now"':''}><span class="yr">${t(j[2],j[3])}</span><h3>${t(j[4],j[5])}</h3><p class="org">${t(j[6],j[7])}</p><div class="dur"><i style="width:${((j[1]-j[0])/span*60).toFixed(1)}%"></i><span>${yrs(j[1]-j[0])}</span></div><ul>${j[8].map(b=>`<li>${t(b[0],b[1])}</li>`).join('')}</ul></li>`).join('');
+
+const crs=[
+ ["2023–24","البرنامج التنفيذي في الاندماج والاستحواذ","Executive Education Programme in Mergers and Acquisitions","Imperial College Business School · London"],
+ ["2019","تحليل مخاطر المشاريع وإدارتها","Project Risk Analysis and Management","GEOMATICS · London"],
+ ["2018","مهارات التواصل باللغة الإنجليزية","Communication Skills in English","EF International Language Centres · Bristol"],
+ ["2018","إدارة الجودة","Quality Management","Al-Marhubi Training Services · Bristol"],
+ ["2018","إدارة المشاريع المتعددة","Managing Multiple Projects","Everest Training · Istanbul"],
+ ["2017","تخطيط المشاريع وتحليلها والرقابة عليها","Project Planning, Analysis and Control","Everest Training · London"],
+ ["2017","الاستجابة الأولية للحرائق والإسعافات الأولية (AHA Heartsaver)","Initial Fire Response; AHA Heartsaver First Aid CPR AED","Safety Technical Services · Muscat"],
+ ["2014","ArcGIS Desktop I و II","ArcGIS Desktop I and II","Esri · Muscat"],
+ ["2014","أوتوكاد 2014 (30 ساعة)","AutoCAD 2014 (30 hours)","Arabian Training Center · Muscat"],
+ ["2015","إدارة صيانة الطرق والحفريات وتقييم أضرار الجسور","Road and Excavation Maintenance; Bridge Damage Assessment","Knowledge Oasis Centre with Muscat Municipality"],
+ ["2013","إدارة عقود المشاريع (35 ساعة)","Administration of Project Contracts (35 hours)","Sultan Qaboos University · Muscat"],
+ ["2013","التوعية العامة بمخاطر التسونامي","Public Awareness and Outreach on Tsunami Hazard","IOC-UNESCO / Public Authority for Civil Aviation · Muscat"],
+ ["2011–12","فهم المخططات العامة","Understanding Masterplans","German University of Technology in Oman · Muscat"],
+ ["2009","الإبداع في صياغة الخطابات والتقارير الفنية","Creativity in Drafting Technical Letters and Reports","Efficiency for Education &amp; Training · Muscat"],
+ ["2008","تطوير المهارات الإدارية للموظفين الجدد","Management Skills Development for New Employees","Muscat Municipality Training Centre"]];
+$('crs').innerHTML=crs.map(c=>`<li><span class="y">${c[0]}</span><div><b>${t(c[1],c[2])}</b><span class="p">${c[3]}</span></div></li>`).join('');
+
+const decks=[
+ ["d7",24,"نماذج القيادة","Leadership Models","برنامج هندسة المعرفة «فِكر» — الدورة الثانية","Knowledge Engineering Programme “Fikr”, cohort 2"],
+ ["d1",10,"النضج المهني والقيادة في كل الاتجاهات","Professional Maturity: Leading Up, Down and Across","القيادة للأعلى وللأسفل وبين الأقران","Leading up, down and across"],
+ ["d5",17,"ديناميكية فرق الأداء العالي","High-Performance Team Dynamics","العقلية والعلاقات وبناء الفريق","Mindset, relationships and team building"],
+ ["d6",24,"من المنافسة إلى الريادة: ابتكار محيطنا الأزرق القادم","From Competition to Leadership: Our Next Blue Ocean","كيف وأين ولماذا — يوليو 2026","How, where and why — July 2026"],
+ ["d2",19,"تحدي الابتكار: تآكل وصدأ أبراج الاتصالات","Innovation Challenge: Corrosion of Telecom Towers","دليل هاكاثون الابتكار الهندسي للجامعات — الشركة العُمانية للأبراج","University engineering hackathon guide — Oman Tower Company"],
+ ["d4",38,"إدارة الوقت بفعالية","Effective Time Management","أدوات وأساليب لتحقيق التوازن والأهداف","Tools for reaching goals and balance"],
+ ["d8",17,"أثر أداة قياس الأداء «إجادة» على أداء الموظف","The Impact of KPIs on Employees: the Ejada System","ورقة مؤتمر ICSPBT’2024 — الكلية الحديثة للتجارة والعلوم","ICSPBT’2024 conference paper — Modern College of Business and Science"],
+ ["d9",23,"أثر الحوافز والعدالة التنظيمية على الأداء الوظيفي في ظل «إجادة»","Incentives, justice and performance under Ejada","بحث مقرر منهجية البحث العلمي (2) — 2025","Research Methodology 2 study — 2025"],
+ ["d10",12,"أثر البيانات الضخمة على صحة واستدامة قرارات وزارة العمل","Big data and Ministry of Labour decisions","ورقة مفاهيمية — مقرر موضوعات في إدارة الأعمال 2025","Conceptual paper — Topics in Business Administration 2025"],
+ ["d12",27,"الخطة التسويقية لوادي غول — جراند كانيون العرب","Wadi Ghul marketing plan — Grand Canyon of Arabia","مشروع مقرر إدارة التسويق — 2025","Marketing Management project — 2025"],
+ ["d11",13,"ستاربكس: ريادة عالمية في صناعة القهوة","Starbucks: global leadership in coffee","دراسة حالة تسويقية — 2025","Marketing case study — 2025"],
+ ["d13",25,"بناء قدرات قادة الأعمال في الذكاء الاصطناعي","Building business leaders' AI muscle","قراءة تحليلية — فبراير 2026","Analytical reading — February 2026"],
+ ["d15",20,"الذكاء الاصطناعي ومنعطف القرار: هل مجالس الإدارة جاهزة؟","The AI reckoning: are boards ready?","قراءة تحليلية — فبراير 2026","Analytical reading — February 2026"],
+ ["d16",24,"إدارة الأفراد في العصر الرقمي: تجربة أكثر إنسانية","People management in the digital era: more human","قراءة تحليلية — فبراير 2026","Analytical reading — February 2026"],
+ ["d17",21,"كيف يُبنى القادة في عصر الذكاء الاصطناعي","How leaders are built in the age of AI","قراءة تحليلية — فبراير 2026","Analytical reading — February 2026"],
+ ["d14",27,"الذكاء الاصطناعي في دول الخليج: سباق نحو التوسع وتعظيم القيمة","AI in the GCC: in pursuit of scale and value","قراءة تحليلية — مارس 2026","Analytical reading — March 2026"],
+ ["d3",1,"قانون الجذب: سعي ← استحقاق","The Law of Attraction: Effort Earns","خريطة ذهنية للتخطيط الذاتي","A mind map for self-planning"]];
+const pad=n=>String(n).padStart(2,'0');
+$('decks').innerHTML=decks.map((d,i)=>`<button class="deck" type="button" data-i="${i}"><img loading="lazy" alt="" src="slides/${d[0]}-01.jpg"><div><h3>${t(d[2],d[3])}</h3><small>${t(d[4],d[5])} · ${t(d[1]+(d[1]>10?' شريحة':d[1]>2?' شرائح':' شريحة'),d[1]+(d[1]>1?' slides':' slide'))}</small></div></button>`).join('');
+
+const certs=[
+ ["الدرجات العلمية","Degrees",[
+  ["ماجستير العلوم في الإدارة والمالية","MSc Management and Finance","جامعة أبردين · نوفمبر 2023 · صحتها مؤكدة من الجامعة","University of Aberdeen · Nov 2023 · authenticity confirmed by the university",["c11-1","c11-3","c11-2"]],
+  ["معادلة شهادة الماجستير","Master's degree equivalence","وزارة التعليم العالي · يوليو 2024","Ministry of Higher Education · Jul 2024",["c14-1"]],
+  ["بكالوريوس الهندسة المدنية مع مرتبة الشرف","BEng (Hons) Civil Engineering","جامعة كوفنتري · ديسمبر 2021","Coventry University · Dec 2021",["c05-1","c05-2","c05-3"]],
+  ["إفادة تخرج — بكالوريوس","Graduation notification — BEng","كلية الشرق الأوسط · نوفمبر 2021","Middle East College · Nov 2021",["c07-1"]],
+  ["مصادقة شهادة البكالوريوس","Bachelor's certificate attestation","وزارة التعليم العالي · يونيو 2024","Ministry of Higher Education · Jun 2024",["c09-1"]],
+  ["الدبلوم التقني — الرسم المعماري","Technical Diploma — Architectural Drafting","وزارة القوى العاملة · 2008","Ministry of Manpower · 2008",["c12-1"]],
+  ["إفادة الدبلوم — رسّام هندسي","Diploma letter — Engineering Draftsman","الكلية التقنية بصلالة · يوليو 2007","Salalah College of Technology · Jul 2007",["c13-1"]]]],
+ ["البرامج والدورات","Programmes and courses",[
+  ["الاندماج والاستحواذ — برنامج تنفيذي","Mergers and Acquisitions — Executive Programme","إمبريال كوليدج لندن · يناير 2024","Imperial College Business School · Jan 2024",["c18-1"]],
+  ["تحليل مخاطر المشاريع وإدارتها","Project Risk Analysis and Management","GLOMACS · لندن 2019","GLOMACS · London 2019",["c20-1"]],
+  ["إدارة المشاريع المتعددة","Managing Multiple Projects","Averest Training · إسطنبول 2018","Averest Training · Istanbul 2018",["c17-1"]],
+  ["إدارة الجودة","Quality Management","Al Marhubi Training Services · بريستول 2018","Al Marhubi Training Services · Bristol 2018",["c21-1"]],
+  ["تخطيط المشاريع وتحليلها والرقابة عليها","Project Planning, Analysis and Control","Averest Group · لندن 2017","Averest Group · London 2017",["c19-1"]],
+  ["الإسعافات الأولية والإنعاش القلبي AHA Heartsaver","AHA Heartsaver First Aid CPR AED","Safety Technical Services · 2017","Safety Technical Services · 2017",["c02-1"]],
+  ["إدارة صيانة الطرق والحفريات وتقييم أضرار الجسور ومعالجتها","Road and excavation maintenance; bridge damage assessment and treatment","مركز واحة المعرفة مع بلدية مسقط · 2015","Knowledge Oasis Centre with Muscat Municipality · 2015",["c22-1"]],
+  ["إدارة عقود المشاريع (35 ساعة)","Administration of Project Contracts (35 h)","جامعة السلطان قابوس · 2013","Sultan Qaboos University · 2013",["c01-1"]],
+  ["الدبلوم الدولي في مهارات تقنية المعلومات","International Diploma in IT Skills","كامبريدج / طلال أبوغزالة · 2013","Cambridge / Talal Abu-Ghazaleh · 2013",["c16-1"]],
+  ["فهم المخططات العامة","Understanding Masterplans","الجامعة الألمانية للتكنولوجيا · يناير 2012","German University of Technology in Oman · Jan 2012",["c25-1"]],
+  ["أوتوكاد ثلاثي الأبعاد — نتيجة 96٪","AutoCAD 3D — score 96%","معهد بوليغلوت / CADD Centre · 2010","Polyglot Institute / CADD Centre · 2010",["c04-1","c03-1"]],
+  ["الإبداع في صياغة الرسائل والتقارير الفنية","Creativity in Drafting Technical Letters and Reports","الكفاءة للتعليم والتدريب · يونيو 2009","Efficiency for Education &amp; Training · Jun 2009",["c26-1"]]]],
+ ["الخبرة والتقدير","Experience and recognition",[
+  ["شهادة تقدير — الإنجاز المتميز في مشروع الجبل الأخضر DWDM (المرحلتان 1 و2)","Outstanding Achievement — Al Jabal Al Akhdar DWDM project (phases 1 &amp; 2)","الشركة العُمانية للنطاق العريض","Oman Broadband Company",["c23-1"]],
+  ["شهادة تقدير — المساهمة الناجحة في مشروع هيئة تقنية المعلومات","Appreciation — successful contribution to the ITA project","الشركة العُمانية للنطاق العريض · أغسطس 2019","Oman Broadband Company · Aug 2019",["c24-1"]],
+  ["شهادة تقديم ورقة — مؤتمر ICSPBT’2024","Paper presentation — ICSPBT’2024 conference","الكلية الحديثة للتجارة والعلوم · ديسمبر 2024","Modern College of Business and Science · Dec 2024",["c29-1"]],
+  ["شهادة شكر وتقدير — تقديم ورشة إدارة الوقت","Appreciation — time management workshop","جامعة التقنية والعلوم التطبيقية بمسقط · نوفمبر 2024","University of Technology and Applied Sciences, Muscat · Nov 2024",["c28-1"]],
+  ["شهادة شكر — متحدث في البرنامج التعريفي للهندسة المدنية","Appreciation — speaker, Civil Engineering Orientation Programme","كلية الشرق الأوسط · أكتوبر 2024","Middle East College · Oct 2024",["c27-1"]],
+  ["شهادة خبرة — مهندس مدني مساعد","Experience certificate — Assistant Civil Engineer","بلدية مسقط · يوليو 2017","Muscat Municipality · Jul 2017",["c15-1"]],
+  ["خطاب شكر وتقدير — مشرف المشاريع","Appreciation letter — project supervision","جلفار للهندسة والمقاولات","Galfar Engineering &amp; Contracting",["c08-1"]]]]];
+$('cg').innerHTML=certs.map((g,gi)=>`<div><h3>${t(g[0],g[1])}</h3><ul class="cl">${g[2].map((c,ci)=>`<li><button type="button" data-g="${gi}" data-c="${ci}"><img loading="lazy" alt="" src="certs/${c[4][0]}.jpg"><span><b>${t(c[0],c[1])}</b><small>${t(c[2],c[3])}${c[4].length>1?' · '+t(c[4].length+' صفحات',c[4].length+' pages'):''}</small></span></button></li>`).join('')}</ul></div>`).join('');
+const dlg=$('viewer'),track=$('track');let cur=0,n=0;
+function openV(title,srcs){n=srcs.length;cur=0;$('vt').innerHTML=title;track.innerHTML=srcs.map((s,k)=>`<figure><img loading="lazy" alt="${k+1}" src="${s}"></figure>`).join('');$('cnt').parentElement.style.display=n>1?'':'none';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}track.scrollLeft=0;upd()}
+function upd(){$('cnt').textContent=(cur+1)+' / '+n}
+function go(k){cur=Math.max(0,Math.min(n-1,k));track.children[cur]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});upd()}
+function show(i){const d=decks[i];openV(t(d[2],d[3]),Array.from({length:d[1]},(_,k)=>`slides/${d[0]}-${pad(k+1)}.jpg`))}
+$('decks').addEventListener('click',e=>{const b=e.target.closest('.deck');if(b)show(+b.dataset.i)});
+$('thOpen').addEventListener('click',()=>openV(t('مقترح أطروحة الدكتوراه','Doctoral thesis proposal'),Array.from({length:27},(_,k)=>`thesis/pg-${pad(k+1)}.jpg`)));
+$('evCert').addEventListener('click',()=>openV(t('شهادة شكر — كلية الشرق الأوسط','Certificate of appreciation — Middle East College'),['certs/c27-1.jpg']));
+$('evCert2').addEventListener('click',()=>openV(t('شهادة شكر — جامعة التقنية والعلوم التطبيقية','Certificate — University of Technology and Applied Sciences'),['certs/c28-1.jpg']));
+$('evDeck').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d4')));
+$('evCert3').addEventListener('click',()=>openV(t('شهادة مؤتمر ICSPBT’2024','ICSPBT’2024 certificate'),['certs/c29-1.jpg']));
+$('evDeck2').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d8')));
+const lrPoints=[
+ ["لمحة عن القيادة وتطورها","Leadership and its evolution","تعريفات القيادة ومعايير فعاليتها وتطور نظرياتها، مع مبادئ القيادة في الإسلام: الشورى والعدل والقدوة الحسنة وحسن المعاملة.","Definitions, effectiveness criteria and the evolution of theory, alongside Islamic principles: consultation (shura), justice, role-modelling and good conduct."],
+ ["نماذج القيادة وسلوك القائد","Leadership models and behaviour","القيادة الموقفية تكيّف الأسلوب بين التوجيه والدعم بحسب جاهزية المرؤوسين، وسلوك القائد يتوزع بين المهام والعلاقات والتغيير.","Situational leadership shifts between directing and supporting according to follower readiness; leader behaviour spans tasks, relationships and change."],
+ ["قيادة التغيير والابتكار","Leading change and innovation","فهم أسباب مقاومة التغيير، وبناء رؤية جذابة، وتنفيذ التغيير الكبير عبر تغيير الأدوار والمواقف، وتعزيز التعلم والابتكار.","Why people resist change, crafting an attractive vision, implementing major change through roles and attitudes, and fostering learning and innovation."],
+ ["السمات والمهارات والفروق الفردية","Traits, skills and individual differences","الشخصية والقيم والقدرات تؤثر في القيادة، لكنها لا تكفي وحدها؛ والمهارات يمكن تنميتها، والتنوع في القيادة يعزز الإبداع.","Personality, values and abilities matter but are not enough on their own; skills can be developed, and diversity in leadership boosts creativity."],
+ ["قيادة الفرق ومجموعات القرار","Leading teams and decision groups","بناء فرق عالية الأداء بالتواصل والثقة والتماسك وتوزيع المهام، والتدرج من الرقابة العالية إلى التفويض الكامل، مع دراسة حالة فرق Google.","Building high-performing teams through communication, trust, cohesion and task allocation, moving from tight control to full delegation — with a Google team case study."],
+ ["القيادة الاستراتيجية","Strategic leadership","دور كبار التنفيذيين في الأداء المؤسسي، وقيود القيادة الاستراتيجية، ورصد البيئة الخارجية، والفرق بين القيادة العليا والجزئية.","How senior executives shape organisational performance, the limits on strategic leadership, scanning the external environment, and top versus middle-level leadership."]];
+$('lrPoints').innerHTML=lrPoints.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+const lrPlan=[["مقدمة في نظريات القيادة","Introduction to leadership theories"],["أنماط القيادة وتأثيرها","Leadership styles and their effects"],["القيادة في بيئات معقدة (VUCA) والأزمات","Leading in complex (VUCA) environments and crises"],["الذكاء العاطفي والقيادة","Emotional intelligence and leadership"],["القيادة الأخلاقية والمسؤولية الاجتماعية","Ethical leadership and CSR"],["القيادة والثقافة التنظيمية","Leadership and organisational culture"],["القوة والنفوذ","Power and influence"],["القيادة والتحفيز","Leadership and motivation"],["القيادة في السياق العالمي","Leadership in a global context"],["القيادة والابتكار","Leadership and innovation"],["قيادة التغيير (كوتر، لوين)","Leading change (Kotter, Lewin)"],["القيادة واتخاذ القرار","Leadership and decision-making"],["القيادة الخادمة والشاملة","Servant and inclusive leadership"],["القيادة والتكنولوجيا والذكاء الاصطناعي","Leadership, technology and AI"],["العروض النهائية","Final presentations"]];
+$('lrPlan').innerHTML=lrPlan.map(w=>`<li>${t(w[0],w[1])}</li>`).join('');
+const rmPoints=[
+ ["أنواع البحث حسب المنهجية","Research types by method","الكمي يقيس بالأرقام والاستبيانات، والنوعي يفسّر المعاني والتجارب بالمقابلات والملاحظة، والمختلط يجمع بينهما.","Quantitative measures with numbers and surveys; qualitative interprets meanings and experiences through interviews and observation; mixed methods combine both."],
+ ["أنواع البحث النوعي","Qualitative designs","دراسة الحالة، والإثنوغرافيا، والنظرية المجذّرة لبناء نظرية من البيانات، والظاهراتية لفهم التجربة كما يعيشها الأفراد.","Case study, ethnography, grounded theory to build theory from data, and phenomenology to capture lived experience."],
+ ["دراسة الحالة وتخطيطها","Planning a case study","استكشافية أو تفسيرية أو وصفية، مفردة أو متعددة؛ وتبدأ بمراجعة نقدية للأدبيات، ثم إطار مفاهيمي، فأهداف وأسئلة، فاختيار الحالة والعينة.","Exploratory, explanatory or descriptive, single or multiple; it starts with a critical literature review, then a conceptual framework, aims and questions, and case and sample selection."],
+ ["المراجعة النقدية للأدبيات","Critical literature review","تجاوز التلخيص إلى تقييم وضوح الهدف، وملاءمة المنهج والعينة وأداة جمع البيانات، وعلاقة الدراسة بالنظرية، وقابلية التعميم، والفجوة التي تسدها.","Going beyond summary to judge the aim, the fit of method, sample and instruments, the study's use of theory, generalisability and the gap it fills."],
+ ["الورقة المفاهيمية بالمنهج الوصفي الاستنباطي","The conceptual paper (descriptive-deductive)","وصف المشكلة في مكانها من الأدبيات الرمادية وآراء أصحاب المصلحة والأبحاث المنشورة، ثم استنباط الفجوة النظرية، وبناء إطار مفاهيمي جديد يربط متغيرات من نظريات مختلفة.","Describe the problem in context from grey literature, stakeholders and published research, then deduce the theoretical gap and build a new framework linking variables from several theories."]];
+$('rmPoints').innerHTML=rmPoints.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+const rmEls=[["المقدمة","Introduction"],["الفجوة البحثية","Research gap"],["بيان المشكلة","Problem statement"],["الإطار النظري","Theoretical framework"],["هدف البحث","Research aim"],["أسئلة البحث","Research questions"],["مراجعة الأدبيات","Literature review"],["الإطار المفاهيمي","Conceptual framework"],["تصميم الدراسة","Research design"],["فلسفة البحث","Research philosophy"],["المشاركون","Participants"],["جمع البيانات","Data collection"],["تحليل البيانات","Data analysis"],["الجدارة بالثقة","Trustworthiness"],["الاعتبارات الأخلاقية","Ethical considerations"],["النتائج","Results"],["المناقشة","Discussion"],["القيود","Limitations"],["الخاتمة","Conclusion"],["المراجع","References"]];
+$('rmEls').innerHTML=rmEls.map(e=>`<li>${t(e[0],e[1])}</li>`).join('');
+const smPoints=[
+ ["الاستراتيجية ومكوناتها","What strategy is","أصلها اليوناني «فن القيادة»، ونموذج مينتزبرغ للأوجه الخمسة (خطة، ومناورة، ونمط، وموقع، ومنظور)، وفكرة تشاندلر أن الهيكل يتبع الاستراتيجية.","From the Greek “art of the general”, Mintzberg's five Ps (plan, ploy, pattern, position, perspective) and Chandler's idea that structure follows strategy."],
+ ["مكونات الإدارة الاستراتيجية","The strategic management cycle","الرؤية والرسالة والأهداف، ثم التحليل الاستراتيجي، فالتخطيط، فالتنفيذ، فالتقييم؛ وهي ضرورية للقطاع العام والمنظمات غير الربحية لا للشركات وحدها.","Vision, mission and goals, then analysis, planning, execution and evaluation — essential for the public and non-profit sectors, not just companies."],
+ ["دروس من تحول IBM","Lessons from IBM's turnaround","كيف أعاد لو غيرستنر الشركة من حافة الانهيار عام 1993 برؤية واضحة والتركيز على الخدمة وإدارة مقاومة التغيير، ثم قرار بيع قطاع الحواسيب الشخصية عام 2005.","How Lou Gerstner pulled IBM back from the brink in 1993 with a clear vision, a focus on service and handling resistance to change — then sold the PC business in 2005."],
+ ["الهيكل التنظيمي في خدمة الاستراتيجية","Structure serving strategy","تصميم الهيكل والهيكل الوظيفي في الجهات العامة بحيث يخدم الأهداف، مع ضبط نطاق الإشراف وعدد المستويات ومنع تكرار المهام.","Designing public-sector organisational and job structures around goals, with sound spans of control, fewer layers and no duplicated tasks."],
+ ["التفكير الاستراتيجي المعاصر","Contemporary strategy","التخطيط الاستراتيجي واتخاذ القرار في بيئات سريعة التغير، واستراتيجية المحيط الأزرق، ودور الذكاء الاصطناعي في صياغة الاستراتيجية.","Planning and decisions in fast-changing environments, Blue Ocean strategy, and AI's role in shaping strategy."]];
+$('smPoints').innerHTML=smPoints.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+const r2Points=[
+ ["البحث العلمي وأنواعه","Research and its types","تعريف البحث العلمي وخطواته، وأنواعه، وأخطاء العينة وأخطاء القياس التي تهدد صدق النتائج.","What research is, its process and types, and the sampling and measurement errors that threaten validity."],
+ ["المدخل الاستنتاجي والاستقرائي","Deductive and inductive approaches","الاستنتاجي يبدأ من النظرية إلى الفرضيات فاختبارها بالبيانات، والاستقرائي يبدأ من الملاحظة والبيانات ليبني النظرية.","Deduction moves from theory to hypotheses tested with data; induction builds theory from observation and data."],
+ ["صياغة الفرضيات وبناء أنموذج الدراسة","Hypotheses and the research model","الفرضية تفسير مؤقت قابل للاختبار، وأنموذج الدراسة يحدد المتغيرات والعلاقات بينها انطلاقًا من مراجعة الأدبيات.","A hypothesis is a testable, provisional explanation; the research model sets out variables and their relationships from the literature."],
+ ["المفاهيم والقياس","Concepts and measurement","يجب أن يعرف الباحث ما يقيسه قبل أن يعرف كيف يقيسه: تعريف المفاهيم إجرائيًا، ومستويات القياس، والمقاييس كليكرت.","Know what you measure before how: operational definitions, levels of measurement and scales such as Likert."],
+ ["جمع البيانات والعينات","Data collection and sampling","البيانات الأولية والثانوية وأدواتها، ومجتمع البحث، وأنواع العينات الاحتمالية وغير الاحتمالية وتحديد حجمها.","Primary and secondary data and their tools, research populations, probability and non-probability samples, and sample size."],
+ ["تجهيز البيانات","Preparing data","فحص اكتمال البيانات وصحتها قبل التحليل، ومعالجة البيانات المفقودة، وترميزها وإدخالها.","Checking data for completeness and accuracy before analysis, handling missing data, coding and entry."]];
+$('r2Points').innerHTML=r2Points.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+$('r2Deck').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d9')));
+const tpPoints=[
+ ["البيانات الضخمة في القرار الحكومي","Big data in government decisions","البيانات تعزز الشفافية والتخطيط، لكن الاستفادة منها تصطدم بالخصوصية وضعف القدرات التحليلية وغياب الحوكمة الرقمية والتنسيق بين الجهات.","Data improves transparency and planning, but its use runs into privacy, weak analytical capacity, missing digital governance and poor coordination."],
+ ["نظرية روجرز لانتشار الابتكار","Rogers' diffusion of innovations","تبني التقنية يمر بخمس مراحل: المعرفة، والإقناع، والقرار، والتنفيذ، والتأكيد؛ ونجاح التقنية مرهون بمرور المؤسسة بها كلها.","Adoption passes through knowledge, persuasion, decision, implementation and confirmation; success depends on an organisation moving through all five."],
+ ["الذكاء الاصطناعي التوليدي وتحديث الأنظمة","Generative AI and IT modernisation","الأنظمة القديمة عبء يستهلك الميزانيات، ووكلاء الذكاء الاصطناعي يحللون الأكواد ويولدونها ويختبرونها ليجعلوا التحديث أسرع وأقل تكلفة.","Legacy systems drain budgets; AI agents that analyse, generate and test code make modernisation faster and cheaper."],
+ ["القيادة في عصر الذكاء الاصطناعي","Leadership in the AI era","من حديث مايكل ديل: بقاء المؤسسة مرهون بقدرتها على التغيير المستمر والتكيف مع الاضطرابات، والذكاء الاصطناعي يعيد تشكيل طريقة عمل الشركات، إذ ارتفعت نسبة الشركات المستخدمة له من 55% إلى 72% خلال عام، مع تحديات في التكلفة والخبرات.","From Michael Dell: survival depends on continual change and adapting to disruption; AI is reshaping how companies work, with adoption rising from 55% to 72% of firms in a year, alongside challenges of cost and expertise."]];
+$('tpPoints').innerHTML=tpPoints.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+$('tpDeck').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d10')));
+const mkPoints=[
+ ["التخطيط التسويقي الاستراتيجي","Strategic marketing planning","دور التسويق في الخطة الاستراتيجية للمنظمة، وتحليل العوامل الداخلية والخارجية بأداة SWOT.","Marketing's role in strategic planning, and analysing internal and external factors with SWOT."],
+ ["التجزئة والاستهداف والتموضع","Segmentation, targeting, positioning","تقسيم السوق، واختيار الشرائح المستهدفة، وبناء موقع واضح للعلامة في ذهن العميل.","Dividing the market, choosing target segments and building a clear brand position in the customer's mind."],
+ ["المزيج التسويقي ودورة حياة المنتج","The marketing mix and product life cycle","إدارة المنتج والسعر والمكان والترويج، وتعديل الاستراتيجية بحسب مرحلة المنتج، وبناء قيمة العلامة التجارية.","Managing product, price, place and promotion, adjusting strategy across the life cycle, and building brand equity."],
+ ["الاتصالات التسويقية المتكاملة","Integrated marketing communications","توحيد رسائل الترويج عبر القنوات، وإدارة علاقات العملاء، والتسويق الإلكتروني والأخضر.","Aligning messages across channels, customer relationship management, and digital and green marketing."],
+ ["الذكاء الاصطناعي والبيانات في التسويق","AI and data in marketing","الانتقال من الحدس إلى قرارات تسويقية مبنية على البيانات والتحليل المتقدم والتنبؤ بالطلب.","Moving from intuition to marketing decisions based on data, advanced analytics and demand forecasting."]];
+$('mkPoints').innerHTML=mkPoints.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+$('mkCase').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d11')));
+$('mkPlan').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d12')));
+const t2Points=[
+ ["تحليل المفاهيم بطريقة رودجرز","Rodgers' evolutionary concept analysis","تشريح كل مفهوم إلى سماته ومُمهّداته ونتائجه، وتتبّع المصطلحات القريبة منه، وصياغة حالات نموذجية وحدّية لضبط حدوده.","Breaking each concept into attributes, antecedents and consequences, tracing related terms, and writing model and borderline cases to fix its limits."],
+ ["بناء الإطار المفاهيمي بخطوات جبارين","Jabareen's framework-building steps","القراءة المكثفة، ثم التفكيك والتصنيف، ثم التركيب والدمج، وأخيرًا التحقق وإعادة التفكير حتى يتكامل النموذج.","Intensive reading, deconstruction and categorising, synthesis and integration, then validation and rethinking until the model holds together."],
+ ["مراجعة أدبيات شفافة وقابلة للتكرار","A transparent, replicable review","معادلات بحث بالعربية والإنجليزية، ومعايير اشتمال واستبعاد واضحة، وتوثيق الفرز وفق PRISMA 2020.","Search strings in Arabic and English, clear inclusion and exclusion criteria, and screening documented with PRISMA 2020."],
+ ["تقييم جودة الأدلة والتحيّز","Appraising evidence and bias","أدوات CASP وMMAT وAMSTAR-2 لتقييم الدراسات، والانتباه لتحيّز النشر واللغة وتحيّز البيانات والخوارزميات.","CASP, MMAT and AMSTAR-2 to appraise studies, with attention to publication, language, data and algorithmic bias."],
+ ["نظرية القدرات الديناميكية","Dynamic capabilities theory","قيمة التقنية لا تأتي من امتلاكها، بل من قدرة المؤسسة على الاستشعار والاغتنام وإعادة تهيئة مواردها باستمرار.","Technology creates value not by being owned but through the organisation's ability to sense, seize and keep reconfiguring its resources."]];
+$('t2Points').innerHTML=t2Points.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+const hrPoints=[
+ ["الموارد البشرية شريك استراتيجي","HR as a strategic partner","نقل قسم الموارد البشرية من التوظيف والتعويض إلى تزويد صناع القرار بمعرفة مبنية على البيانات.","Moving HR from hiring and pay to supplying decision-makers with data-based insight."],
+ ["التحول الرقمي والذكاء الاصطناعي في الموارد البشرية","Digital and AI-enabled HR","نموذج تشغيلي جديد لإدارة الأفراد: تجربة موظف مخصّصة، وتحليلات أفراد، مع الحفاظ على الخصوصية والبعد الإنساني.","A new operating model for people management: personalised employee experience and people analytics, while protecting privacy and the human side."],
+ ["بناء القادة لعصر الذكاء الاصطناعي","Building leaders for the AI era","أي كفاءات قيادية ستتقادم وأي مهارات ستظهر، ودور الموارد البشرية ومجالس الإدارة في سد الفجوة.","Which leadership competencies will fade and which will emerge, and the role of HR and boards in closing the gap."],
+ ["الذكاء الاصطناعي في الخليج","AI in the GCC","الانتقال من التجارب المتفرقة إلى التوسع وتحقيق قيمة اقتصادية فعلية.","Moving from scattered pilots to scale and real economic value."],
+ ["البحث المختلط وأدواته","Mixed-methods research","فلسفة البحث المختلط، ودراسة الحالة، والعينات، والتحليل الموضوعي، والمصداقية، وترميز البيانات النوعية في NVivo.","Its philosophy, case-study design, sampling, thematic analysis, trustworthiness, and qualitative coding in NVivo."]];
+$('hrPoints').innerHTML=hrPoints.map(p=>`<li><b>${t(p[0],p[1])}</b>${t(p[2],p[3])}</li>`).join('');
+document.querySelectorAll('.hrDeck').forEach(b=>b.addEventListener('click',()=>show(decks.findIndex(d=>d[0]===b.dataset.d))));
+$('lrLead').addEventListener('click',()=>openV(t('واجب مقرر القيادة PUBA 8302','Leadership PUBA 8302 assignment'),Array.from({length:6},(_,k)=>`learn/lead-${k+1}.jpg`)));
+$('cg').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const c=certs[+b.dataset.g][2][+b.dataset.c];openV(t(c[0],c[1]),c[4].map(p=>`certs/${p}.jpg`))});
+$('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
+$('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{cur=Math.round(track.scrollLeft/track.clientWidth);upd()},80)});
+
+const arts=[
+ ["2025-07-02","2 يوليو 2025","2 Jul 2025","نجاح مُلهِم","An inspiring success","يستعرض تجربة الشركة العُمانية للأبراج منذ تأسيسها عام 2018 شركةً وطنية للبنية الأساسية للاتصالات: حوكمتها، واتفاقيات مشاركة الأبراج مع المشغّلين، وصفقتها الاستراتيجية مع بروكفيلد عام 2025، ويقدّمها نموذجًا وطنيًا للنجاح يُحتذى به.","Reviews Oman Tower Company since its founding in 2018 as a national telecom-infrastructure firm — its governance, tower-sharing deals with operators and its 2025 strategic deal with Brookfield — as a national success others can learn from.","https://alroya.om/p/368632"],
+ ["2025-06-15","15 يونيو 2025","15 Jun 2025","ضرورة ازدواجية طريق «وادي بني غافر» الاستراتيجي","The case for dualling the strategic Wadi Bani Ghafir road","يدعو إلى توسعة الطريق الرابط بين عبري والرستاق إلى مسارين منفصلين، بعد أن صار ممرًا كثيف الحركة للشحن والسفر يفتقر إلى اشتراطات السلامة.","Argues for dualling the Ibri–Rustaq road, now a busy freight and travel route lacking basic safety features.","https://alroya.om/p/367528"],
+ ["2025-06-11","11 يونيو 2025","11 Jun 2025","العيد والامتحانات وجدول منفصل عن الواقع","Eid, exams and a timetable out of touch with reality","ينتقد تقسيم الامتحانات النهائية إلى فترتين قبل عيد الأضحى وبعده لما فيه من إرباك للأسر وللدور الاجتماعي للعيد، ويدعو إلى سياسات تعليمية تراعي المناسبات الدينية والسياق الاجتماعي للطلاب.","Criticises splitting final exams around Eid al-Adha for disrupting families and the social role of the holiday, and calls for education policy that respects religious occasions and students' social context.","https://alroya.om/p/367251"],
+ ["2025-06-03","3 يونيو 2025","3 Jun 2025","التقنية وحدها لا تكفي","Technology alone is not enough","يرى أن التحول بالذكاء الاصطناعي يحتاج إلى فهم مؤسسي واستعداد حقيقي لترك الأنظمة القديمة وتدريب مستمر، مستشهدًا بانهيار Builder.ai، ويخلص إلى أن عُمان تستطيع الريادة الرقمية إذا بنت المهارات وتجنبت التبني المتسرع.","Argues that AI-led transformation needs institutional understanding, a real move away from legacy systems and ongoing training, citing the collapse of Builder.ai; Oman can lead digitally if it builds skills and avoids hasty adoption.","https://alroya.om/p/367006"],
+ ["2025-05-05","5 مايو 2025","5 May 2025","تبعات قرار وزارة العمل على المؤسسات والشركات","Consequences of the Ministry of Labour's decision for businesses","يناقش أثر إلزام المنشآت بتعيين عُماني خلال 30 يومًا على المؤسسات الصغيرة، ويقترح التطبيق التدريجي وحزم الدعم بديلًا.","Discusses how requiring firms to hire an Omani within 30 days affects small businesses, and proposes phased enforcement with support.","https://alroya.om/p/365133"]];
+$('arts').innerHTML=arts.map(x=>`<article><time datetime="${x[0]}">${t(x[1],x[2])}</time><h3>${t(x[3],x[4])}</h3><p>${t(x[5],x[6])}</p><a class="btn" href="${x[7]}">${t('قراءة المقال','Read the article')}</a></article>`).join('');
+const news=[
+ ["2026-01-27","27 يناير 2026","27 Jan 2026","العداء سعيد الكلباني يكشف تفاصيل التأهل لنهائي سباق «شامونيه» العالمي بفرنسا","Runner Said Al Kalbani on qualifying for the UTMB World Final in Chamonix, France","خبر عن تأهله الرسمي للنهائي العالمي لسباق UTMB في شامونيه: 175 كم حول جبال مون بلان عبر فرنسا وإيطاليا وسويسرا بارتفاعات نحو 10,000 م، بعد إكمال متطلبات التأهل في 12 يومًا عبر سباقات في عُمان والسعودية وتايلاند.","Reports his official qualification for the UTMB World Final in Chamonix: 175 km around Mont Blanc through France, Italy and Switzerland with about 10,000 m of climbing, after completing qualifying races in Oman, Saudi Arabia and Thailand within 12 days.","https://alroya.om/p/380891","جريدة الرؤية · ناصر العبري","Alroya · Nasser Al Abri"]];
+$('news').innerHTML=news.map(x=>`<article><span class="tag">${t('خبر صحفي','News report')}</span><time datetime="${x[0]}">${t(x[1],x[2])} · ${t(x[8],x[9])}</time><h3>${t(x[3],x[4])}</h3><p>${t(x[5],x[6])}</p><a class="btn" href="${x[7]}">${t('قراءة الخبر','Read the report')}</a></article>`).join('');
+const tv=[
+ ["من غرفة العمليات لقمم العالم","From Surgery to World Summits","HPM Podcast · سبوتيفاي · 25 أغسطس 2026","HPM Podcast · Spotify · 25 Aug 2026","https://open.spotify.com/episode/7rM7i9erQ3a8anOzUdmEzM","بودكاست","Podcast","حلقة بنحو ساعتين يروي فيها كيف قادته إصابة في الديسك في السادسة والثلاثين إلى تطبيق ما قرأه في الكتب، فانتقل من غرفة العمليات إلى تسلق قمم العالم وسباقات التحمل لأكثر من 170 كم، وكيف تحوّل العقلية الصحيحة الألم إلى دافع.","A two-hour episode on how a slipped disc at 36 led him to apply what he had read, taking him from the operating room to world summits and ultra-endurance races over 170 km — and how the right mindset turns pain into drive.","مشاهدة الحلقة","Listen to the episode"],
+ ["مقتطف من حلقة «من غرفة العمليات لقمم العالم»","Clip from “From Surgery to World Summits”","HPM Podcast · إنستجرام","HPM Podcast · Instagram","https://www.instagram.com/reel/DcwH82NuhAR/","مقطع قصير","Short clip","مقطع قصير من حلقة البودكاست الكاملة أعلاه.","A short clip from the full podcast episode above."],
+ ["لقاء عن المغامرات","Interview on his adventures","يوتيوب","YouTube","https://www.youtube.com/watch?v=M54WOy7xMIw","لقاء مصوّر","Video interview","لقاء مصوّر يستعرض مغامراته كاملة: من تسلق القمم إلى سباقات الجري الجبلي لمسافات طويلة.","A video interview covering his adventures in full, from summit climbs to long-distance trail races."]];
+$('tv').innerHTML=tv.map(x=>`<article><span class="tag">${t(x[5],x[6])}</span><time>${t(x[2],x[3])}</time><h3>${t(x[0],x[1])}</h3>${x[7]?`<p>${t(x[7],x[8])}</p>`:''}<a class="btn" href="${x[4]}">${x[9]?t('الاستماع للحلقة',x[10]):t('مشاهدة اللقاء','Watch the interview')}</a></article>`).join('');
+const peaks=[["كليمنجارو — ستيلا بوينت","Kilimanjaro — Stella Point","تنزانيا","Tanzania",5756],["إلبروس","Elbrus","روسيا","Russia",5642],["معسكر قاعدة إيفرست","Everest Base Camp","نيبال","Nepal",5364]];
+$('peaks').innerHTML=peaks.map(p=>`<div class="pk"><h3>${t(p[0],p[1])}<small>${t(p[2],p[3])}</small></h3><div class="bar"><i style="width:${(p[4]/8849*100).toFixed(1)}%">${p[4].toLocaleString('en-US')} m</i></div></div>`).join('')+`<div class="pk"><h3>${t('للمقارنة: قمة إيفرست','For scale: Everest summit')}</h3><div class="bar"><i class="g" style="width:100%">8,849 m</i></div></div>`;
+
+const root=document.documentElement,btn=$('lang');
+function setL(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';btn.textContent=l==='ar'?'EN':'عربي';try{localStorage.setItem('lang',l)}catch(e){}}
+let saved='ar';try{saved=localStorage.getItem('lang')||'ar'}catch(e){}
+setL(saved);btn.addEventListener('click',()=>setL(root.lang==='ar'?'en':'ar'));
+}
+</script>
+</body>
+</html>
