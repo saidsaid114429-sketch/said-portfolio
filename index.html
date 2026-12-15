@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1628);--ink:light-dark(#13203a,#eef2f8);--mute:light-dark(#55607a,#a7b3c9);--red:#1f3a68;--red2:light-dark(#1f3a68,#9db8e8);--gold:#d4ae3a;--card:light-dark(#ffffff,#15223c);--line:light-dark(#dce2ec,#2a3a58);--alt:light-dark(#e9eef6,#111d34)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}@media(max-width:1100px){html{scroll-padding-top:68px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
 html[lang=en] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
 html[lang=ar] .en,html[lang=en] .ar{display:none}
@@ -30,17 +30,41 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px)}
-nav b{font-size:17px;white-space:nowrap}
-nav .scroll{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
-nav .scroll a{flex:none;text-decoration:none;padding:10px;border-radius:8px;font-size:15px;opacity:.92}
-nav .scroll a:hover{background:rgba(255,255,255,.14);opacity:1}
+#side{position:fixed;inset-block:0;inset-inline-start:0;width:258px;z-index:30;background:linear-gradient(180deg,#132849,#1f3a68);color:#fff;display:flex;flex-direction:column;border-inline-end:3px solid var(--gold)}
+.sbtop{display:flex;align-items:center;gap:12px;padding:20px 18px 16px;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.sbtop img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold);flex:none}
+.sbtop b{display:block;font-size:17px;line-height:1.3}.sbtop small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
+#side .scroll{flex:1;overflow-y:auto;padding:8px 10px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sg{margin:16px 10px 6px;font:700 11.5px "Inter","IBM Plex Sans Arabic",sans-serif;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+#side .scroll a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:8px 12px;border-radius:10px;color:#fff;text-decoration:none;font-size:15px;opacity:.86;border-inline-start:3px solid transparent;transition:background .15s,opacity .15s}
+#side .scroll a:hover{background:rgba(255,255,255,.1);opacity:1}
+#side .scroll a.on{background:rgba(255,255,255,.14);opacity:1;border-inline-start-color:var(--gold);font-weight:700}
+.pill{font:800 11px "Inter",sans-serif;font-style:normal;background:var(--gold);color:#13203a;border-radius:10px;padding:2px 7px}
+.sbfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.12)}
+.sbfoot img{width:40px;height:40px;border-radius:50%;background:#fff}
 #lang{flex:none;min-height:44px;min-width:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--gold);background:transparent;color:#fff;font:600 15px "IBM Plex Sans Arabic","Inter",sans-serif;cursor:pointer}
+body{padding-inline-start:258px}
+.mbar{display:none}
+#scrim{position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:25}
+@media(max-width:1100px){
+ body{padding-inline-start:0}
+ .mbar{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:12px;padding:6px 14px;background:var(--red);color:#fff;border-bottom:3px solid var(--gold)}
+ .mbar b{font-size:17px}
+ #menuBtn{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-content:center;gap:5px;cursor:pointer}
+ #menuBtn i{display:block;width:20px;height:2px;background:#fff;border-radius:2px}
+ #side{transform:translateX(-100%);transition:transform .25s ease;width:min(300px,85vw)}
+ html[dir=rtl] #side{transform:translateX(100%)}
+ html[dir] #side.open,#side.open{transform:none}
+}
+@media(prefers-reduced-motion:reduce){#side{transition:none}}
 @media(max-width:700px){nav b{display:none}}
 </style>
-<nav aria-label="sections">
-  <b><span class="ar">سعيد الكلباني</span><span class="en">Said Al Kalbani</span></b>
+<div class="mbar"><button id="menuBtn" type="button" aria-controls="side" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button><b><span class="ar">سعيد الكلباني</span><span class="en">Said Al Kalbani</span></b></div>
+<div id="scrim" hidden></div>
+<nav id="side" aria-label="sections">
+  <a class="sbtop" href="#home"><img src="avatar.jpg" alt=""><span><b><span class="ar">سعيد الكلباني</span><span class="en">Said Al Kalbani</span></b><small><span class="ar">باحث دكتوراه · إدارة الأعمال</span><span class="en">PhD researcher · Business</span></small></span></a>
   <div class="scroll">
+    <p class="sg"><span class="ar">المحفظة الأكاديمية</span><span class="en">Academic portfolio</span></p>
     <a href="#about"><span class="ar">نبذة</span><span class="en">About</span></a>
     <a href="#narrative"><span class="ar">السرد المركزي</span><span class="en">Narrative</span></a>
     <a href="#education"><span class="ar">المؤهلات</span><span class="en">Education</span></a>
@@ -48,19 +72,22 @@ nav .scroll a:hover{background:rgba(255,255,255,.14);opacity:1}
     <a href="#artifacts"><span class="ar">أعمال مختارة</span><span class="en">Curated works</span></a>
     <a href="#learning"><span class="ar">رحلة التعلم</span><span class="en">Learning journey</span></a>
     <a href="#plo"><span class="ar">مخرجات التعلم</span><span class="en">Outcomes</span></a>
+    <p class="sg"><span class="ar">الخبرة والمشاركات</span><span class="en">Experience & engagement</span></p>
     <a href="#career"><span class="ar">الخبرات</span><span class="en">Career</span></a>
     <a href="#events"><span class="ar">المؤتمرات والمنشورات</span><span class="en">Conferences &amp; publications</span></a>
     <a href="#community"><span class="ar">خدمة المجتمع</span><span class="en">Community</span></a>
     <a href="#talks"><span class="ar">العروض</span><span class="en">Presentations</span></a>
+    <p class="sg"><span class="ar">الإنجازات</span><span class="en">Achievements</span></p>
     <a href="#courses"><span class="ar">الدورات</span><span class="en">Courses</span></a>
     <a href="#certs"><span class="ar">الشهادات</span><span class="en">Certificates</span></a>
     <a href="#summits"><span class="ar">القمم</span><span class="en">Summits</span></a>
     <a href="#media"><span class="ar">المقالات</span><span class="en">Articles</span></a>
+    <a href="#habits"><span class="ar">العادات الذرية</span><span class="en">Atomic habits</span><i class="pill">51K</i></a>
+    <p class="sg"><span class="ar">السيرة والتواصل</span><span class="en">CV & contact</span></p>
     <a href="#cv"><span class="ar">السيرة الذاتية</span><span class="en">CV</span></a>
-    <a href="#habits"><span class="ar">العادات الذرية · +51K</span><span class="en">Atomic habits</span></a>
     <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
   </div>
-  <button id="lang" type="button" aria-label="Switch language">EN</button>
+  <div class="sbfoot"><img src="mcbs-logo-160.png" alt=""><button id="lang" type="button" aria-label="Switch language">EN</button></div>
 </nav>
 
 <style>
@@ -1153,6 +1180,14 @@ $('thV3').addEventListener('click',()=>openV(t('مقترح أطروحة الدك
 $('thDeck2').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d18')));
 document.querySelectorAll('.artBtn').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act;if(a.startsWith('deck:'))show(decks.findIndex(d=>d[0]===a.slice(5)));else document.getElementById(a.slice(5)).scrollIntoView({behavior:'smooth'})}));
 $('prOpen').addEventListener('click',()=>openV(t('الشكل 2.1: مخطط PRISMA 2020','Figure 2.1: PRISMA 2020 flow diagram'),['thesis/prisma.png']));
+{const side=$('side'),mb=$('menuBtn'),sc=$('scrim');
+const setOpen=o=>{side.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);sc.hidden=!o};
+mb.addEventListener('click',()=>setOpen(!side.classList.contains('open')));sc.addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+const as=[...side.querySelectorAll('.scroll a')];as.forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+const secs=as.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){as.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=side.querySelector('a.on'),box=side.querySelector('.scroll');if(on){const t=on.offsetTop-box.clientHeight/2;box.scrollTo({top:Math.max(0,t)})}}})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(x=>io.observe(x));}
 $('lrLead').addEventListener('click',()=>openV(t('واجب مقرر القيادة PUBA 8302','Leadership PUBA 8302 assignment'),Array.from({length:6},(_,k)=>`learn/lead-${k+1}.jpg`)));
 $('cg').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const c=certs[+b.dataset.g][2][+b.dataset.c];openV(t(c[0],c[1]),c[4].map(p=>`certs/${p}.jpg`))});
 $('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
