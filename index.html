@@ -57,6 +57,7 @@ nav .scroll a:hover{background:rgba(255,255,255,.14);opacity:1}
     <a href="#summits"><span class="ar">القمم</span><span class="en">Summits</span></a>
     <a href="#media"><span class="ar">المقالات</span><span class="en">Articles</span></a>
     <a href="#cv"><span class="ar">السيرة الذاتية</span><span class="en">CV</span></a>
+    <a href="#habits"><span class="ar">العادات الذرية</span><span class="en">Atomic habits</span></a>
     <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
   </div>
   <button id="lang" type="button" aria-label="Switch language">EN</button>
@@ -140,6 +141,32 @@ html[dir=rtl] .bt i{background:linear-gradient(270deg,var(--red),#4a74b8)}
 .paxes li b{font:700 14px "Inter",sans-serif;color:var(--red2)}
 @media(max-width:700px){.prisma{grid-template-columns:minmax(0,1fr)}.paxes li{grid-template-columns:1fr 36px}.paxes .bt{grid-column:1/-1;grid-row:2}}
 .hyp{list-style:none;padding:0;margin:4px 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.hyp li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;display:flex;gap:10px;align-items:baseline}.hyp b{color:#13203a;background:var(--gold);border-radius:8px;padding:0 8px;flex:none;font-size:13px}
+.hstory{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:10px}
+.hstory p{font-size:16px;line-height:1.9}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hstats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.hstats b{font:800 clamp(26px,3vw,34px) "Inter",sans-serif;color:var(--red2);direction:ltr;text-align:start}
+.hstats b small{font-size:.5em;margin-inline-start:3px;color:var(--mute)}
+.hstats span{font-size:13.5px;color:var(--mute);line-height:1.5}
+.hh{font-size:clamp(20px,2.3vw,24px);margin:34px 0 10px;color:var(--red2)}
+.hp{font-size:16px;line-height:1.9;max-width:80ch}
+.hlaws{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.hcard .hi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#13203a;font:800 16px "Inter",sans-serif;margin-bottom:8px}
+.hcard h4{margin:0 0 6px;font-size:17px}
+.hcard p{margin:0;font-size:14.5px;line-height:1.8;color:var(--mute)}
+.hcmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+.cmpf{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.cmp{width:100%;height:auto;display:block;direction:ltr}
+.cmp .gl{stroke:var(--line);stroke-width:1}.cmp .tk{font:12px "Inter",sans-serif;fill:var(--mute)}
+.cmp .lu{fill:none;stroke:var(--red2);stroke-width:3.5;stroke-linejoin:round}.cmp .ld{fill:none;stroke:#c0504d;stroke-width:3;stroke-dasharray:6 5}.cmp .lf{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:2 4}
+.cmp .du{fill:var(--gold)}.cmp .lb{font:700 15px "Inter",sans-serif}.cmp .lbu{fill:var(--red2)}.cmp .lbd{fill:#c0504d}
+.cmpf figcaption{font-size:13px;color:var(--mute);margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lg{display:inline-block;width:18px;height:4px;border-radius:2px}.lgu{background:var(--red2)}.lgd{background:#c0504d}
+.hpill{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hpill li{background:var(--alt);border-radius:16px;padding:18px;border-inline-start:4px solid var(--gold);font-size:14.5px;line-height:1.8}
+.hpill b{display:block;font-size:17px;margin-bottom:4px}
+@media(max-width:820px){.hstory,.hcmp{grid-template-columns:minmax(0,1fr)}}
 .hero{position:relative;background:radial-gradient(ellipse 60% 70% at 50% 35%,rgba(150,180,230,.28),transparent 70%),linear-gradient(180deg,#132849,#1f3a68 70%);color:#fff;overflow:hidden}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-bottom:clamp(150px,22vw,250px)}
 .ph{width:clamp(130px,18vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -883,6 +910,44 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
         <li><span class="ar">27 شهادة موثقة في قسم الشهادات</span><span class="en">27 documented certificates in the certificates section</span></li>
       </ul></div>
     </div>
+  </div>
+</section>
+<section class="band" id="habits">
+  <div class="wrap">
+    <h2><span class="ar">العادات الذرية والتأثير المركب: من مريض دسك إلى عدّاء مسافات طويلة</span><span class="en">Atomic habits and the compound effect: from disc patient to long-distance runner</span></h2>
+    <div class="hstory">
+      <div>
+        <p class="lead"><span class="ar">قبل سنوات كنت أعاني من الدسك، ووزني 117 كيلوجرامًا. لم يتغير ذلك بقرار كبير واحد، بل بخطوات صغيرة جدًا تكررت كل يوم: مشي قصير، ثم جري خفيف، ثم مسافات أطول، مع تعديل بسيط في الأكل والنوم. ومع الوقت تراكمت هذه الخطوات حتى صرت عدّاء مسافات جبلية طويلة، وشاركت في سباقات تصل إلى 175 كيلومترًا، ووقفت على قمم كليمنجارو وتوبقال وإلبروس ومعسكر قاعدة إيفرست.</span><span class="en">Years ago I suffered from a herniated disc and weighed 117 kg. What changed that was not one big decision but very small steps repeated daily: a short walk, then light running, then longer distances, with small changes to eating and sleep. Over time those steps compounded until I became a long-distance mountain runner, racing distances of up to 175 km and standing on Kilimanjaro, Toubkal, Elbrus and Everest Base Camp.</span></p>
+        <p><span class="ar">واليوم أدرّب الناس على الاستمرار والانضباط في أي مجال يريدون دخوله: أن يبدأوا صغارًا، وأن يستمروا رغم المشتتات وسرعة العصر والرفاهية، من أجل تعلم مستمر، وصحة مستدامة، وحرية مالية.</span><span class="en">Today I coach people on consistency and discipline in whatever they want to start: begin small and keep going despite distraction, speed and comfort — for continuous learning, sustainable health and financial freedom.</span></p>
+        <a class="btn" href="https://www.instagram.com/said.kalbani/" target="_blank" rel="noopener"><span class="ar">تابع الرحلة على إنستغرام @said.kalbani</span><span class="en">Follow the journey on Instagram @said.kalbani</span></a>
+      </div>
+      <div class="hstats">
+        <div><b>117<small>kg</small></b><span class="ar">نقطة البداية مع الدسك</span><span class="en">Starting point, with a disc injury</span></div>
+        <div><b>175<small>km</small></b><span class="ar">أطول سباق جبلي</span><span class="en">Longest mountain race</span></div>
+        <div><b>51K+</b><span class="ar">متابع يتأثرون بالمحتوى الرياضي والعلمي والمهني ويستشيرونه</span><span class="en">Followers inspired by his sport, research and career content</span></div>
+        <div><b>311K</b><span class="ar">مشاهدة في 30 يومًا (ديسمبر 2026)</span><span class="en">Views in 30 days (Dec 2026)</span></div>
+      </div>
+    </div>
+
+    <h3 class="hh"><span class="ar">ما هي العادات الذرية؟</span><span class="en">What are atomic habits?</span></h3>
+    <p class="hp"><span class="ar">المصطلح من كتاب جيمس كلير «العادات الذرية»، والفكرة أن العادة الصغيرة جدًا تشبه الذرّة: لا تكاد تُرى، لكنها وحدة البناء لكل نظام كبير. والسر ليس في تحديد هدف، فالفائز والخاسر يملكان الهدف نفسه، بل في بناء نظام يومي يقودك إليه. وأعمق تغيير هو تغيير الهوية: بدل أن تقول «أريد أن أركض ماراثونًا» تقول «أنا عدّاء»، ثم يصبح كل جري قصير صوتًا يثبت هذه الهوية.</span><span class="en">The term comes from James Clear's book “Atomic Habits”: a very small habit is like an atom — barely visible, yet the building block of every larger system. The secret is not setting goals, since winners and losers share the same goals, but building a daily system that leads there. The deepest change is identity: instead of “I want to run a marathon”, you say “I am a runner”, and every short run becomes a vote for that identity.</span></p>
+    <div class="hlaws"><div class="hcard"><span class="hi">1</span><h4><span class="ar">اجعلها واضحة</span><span class="en">Make it obvious</span></h4><p><span class="ar">حدّد متى وأين ستبدأ، واربط العادة الجديدة بعادة قائمة: «بعد صلاة الفجر ألبس حذاء الجري».</span><span class="en">Decide when and where, and stack the new habit on an existing one: “after dawn prayer, I put on my running shoes.”</span></p></div><div class="hcard"><span class="hi">2</span><h4><span class="ar">اجعلها جذابة</span><span class="en">Make it attractive</span></h4><p><span class="ar">اربطها بشيء تحبه، وانضم إلى مجموعة يكون فيها هذا السلوك هو الطبيعي.</span><span class="en">Pair it with something you enjoy, and join a group where this behaviour is the norm.</span></p></div><div class="hcard"><span class="hi">3</span><h4><span class="ar">اجعلها سهلة</span><span class="en">Make it easy</span></h4><p><span class="ar">ابدأ بنسخة لا تتجاوز دقيقتين، وجهّز بيئتك مسبقًا حتى يقلّ الجهد المطلوب للبدء.</span><span class="en">Start with a two-minute version and prepare your environment so starting takes little effort.</span></p></div><div class="hcard"><span class="hi">4</span><h4><span class="ar">اجعلها مُرضية</span><span class="en">Make it satisfying</span></h4><p><span class="ar">سجّل إنجازك اليومي، ولا تكسر السلسلة مرتين متتاليتين.</span><span class="en">Track each day and never break the chain twice in a row.</span></p></div></div>
+
+    <h3 class="hh"><span class="ar">ما هو التأثير المركب؟</span><span class="en">What is the compound effect?</span></h3>
+    <div class="hcmp">
+      <div>
+        <p class="hp"><span class="ar">صاغ دارين هاردي هذه الفكرة في كتابه «التأثير المركب»: خيارات صغيرة وذكية، مع الاستمرار، ومع الوقت، تصنع فرقًا جذريًا. والمعادلة بسيطة: لو تحسّنت 1% كل يوم لمدة سنة تصبح أفضل بنحو 37 مرة، ولو تراجعت 1% كل يوم تنتهي قريبًا من الصفر. الفرق في اليوم الواحد لا يُلاحظ، لكنه بعد سنة هو الفرق بين حياتين.</span><span class="en">Darren Hardy framed this in “The Compound Effect”: small, smart choices, repeated consistently over time, produce radical difference. The arithmetic is simple: improve 1% a day for a year and you end up about 37 times better; decline 1% a day and you end near zero. One day's difference is invisible; after a year it is the difference between two lives.</span></p>
+        <p class="hp"><span class="ar">ولهذا يستسلم كثيرون مبكرًا: في الأسابيع الأولى لا تظهر النتائج، فيظن الإنسان أنه لا يتقدم. لكن الجهد يتراكم تحت السطح مثل مكعب ثلج يحتاج إلى درجات كثيرة قبل أن يبدأ بالذوبان؛ والدرجة الأخيرة ليست أهم من التي قبلها، لكنها التي يظهر عندها الأثر.</span><span class="en">That is why many quit early: results don't show in the first weeks, so it feels like no progress. But effort accumulates beneath the surface, like an ice cube that needs many degrees before it starts to melt — the last degree is no more important than the ones before, it is simply where the change becomes visible.</span></p>
+      </div>
+      <figure class="cmpf"><svg viewBox="0 0 640 300" role="img" aria-labelledby="cmpT" class="cmp"><title id="cmpT">1% better every day for a year gives about 37.8 times; 1% worse gives about 0.03</title><line x1="46" x2="620" y1="264.0" y2="264.0" class="gl"/><text x="38" y="268.0" text-anchor="end" class="tk">0</text><line x1="46" x2="620" y1="203.0" y2="203.0" class="gl"/><text x="38" y="207.0" text-anchor="end" class="tk">10</text><line x1="46" x2="620" y1="142.0" y2="142.0" class="gl"/><text x="38" y="146.0" text-anchor="end" class="tk">20</text><line x1="46" x2="620" y1="81.0" y2="81.0" class="gl"/><text x="38" y="85.0" text-anchor="end" class="tk">30</text><line x1="46" x2="620" y1="20.0" y2="20.0" class="gl"/><text x="38" y="24.0" text-anchor="end" class="tk">40</text><text x="46.0" y="288" text-anchor="middle" class="tk">0</text><text x="187.5" y="288" text-anchor="middle" class="tk">90</text><text x="329.1" y="288" text-anchor="middle" class="tk">180</text><text x="470.6" y="288" text-anchor="middle" class="tk">270</text><text x="620.0" y="288" text-anchor="middle" class="tk">365</text>
+<polyline points="46.0,257.9 620.0,257.9" class="lf"/><polyline points="46.0,257.9 53.9,258.2 61.7,258.5 69.6,258.8 77.5,259.0 85.3,259.3 93.2,259.5 101.0,259.7 108.9,259.9 116.8,260.1 124.6,260.3 132.5,260.5 140.4,260.7 148.2,260.8 156.1,261.0 163.9,261.1 171.8,261.3 179.7,261.4 187.5,261.5 195.4,261.7 203.3,261.8 211.1,261.9 219.0,262.0 226.8,262.1 234.7,262.2 242.6,262.3 250.4,262.3 258.3,262.4 266.2,262.5 274.0,262.6 281.9,262.6 289.8,262.7 297.6,262.8 305.5,262.8 313.3,262.9 321.2,262.9 329.1,263.0 336.9,263.0 344.8,263.1 352.7,263.1 360.5,263.2 368.4,263.2 376.2,263.3 384.1,263.3 392.0,263.3 399.8,263.4 407.7,263.4 415.6,263.4 423.4,263.5 431.3,263.5 439.2,263.5 447.0,263.5 454.9,263.6 462.7,263.6 470.6,263.6 478.5,263.6 486.3,263.6 494.2,263.7 502.1,263.7 509.9,263.7 517.8,263.7 525.6,263.7 533.5,263.7 541.4,263.7 549.2,263.8 557.1,263.8 565.0,263.8 572.8,263.8 580.7,263.8 588.5,263.8 596.4,263.8 604.3,263.8 612.1,263.8 620.0,263.8" class="ld"/><polyline points="46.0,257.9 53.9,257.6 61.7,257.3 69.6,256.9 77.5,256.6 85.3,256.2 93.2,255.8 101.0,255.4 108.9,254.9 116.8,254.5 124.6,254.0 132.5,253.5 140.4,252.9 148.2,252.4 156.1,251.8 163.9,251.1 171.8,250.5 179.7,249.8 187.5,249.1 195.4,248.3 203.3,247.5 211.1,246.7 219.0,245.8 226.8,244.8 234.7,243.9 242.6,242.8 250.4,241.8 258.3,240.6 266.2,239.4 274.0,238.2 281.9,236.9 289.8,235.5 297.6,234.0 305.5,232.5 313.3,230.9 321.2,229.2 329.1,227.4 336.9,225.6 344.8,223.6 352.7,221.5 360.5,219.4 368.4,217.1 376.2,214.7 384.1,212.2 392.0,209.5 399.8,206.8 407.7,203.8 415.6,200.8 423.4,197.6 431.3,194.2 439.2,190.6 447.0,186.9 454.9,182.9 462.7,178.8 470.6,174.4 478.5,169.9 486.3,165.1 494.2,160.0 502.1,154.7 509.9,149.1 517.8,143.3 525.6,137.1 533.5,130.7 541.4,123.9 549.2,116.7 557.1,109.2 565.0,101.3 572.8,93.0 580.7,84.3 588.5,75.1 596.4,65.5 604.3,55.4 612.1,44.7 620.0,33.5" class="lu"/>
+<circle cx="620.0" cy="33.5" r="5" class="du"/><text x="612.0" y="51.5" text-anchor="end" class="lb lbu">37.8×</text>
+<text x="612.0" y="255.8" text-anchor="end" class="lb lbd">0.03×</text></svg><figcaption><span class="lg lgu"></span><span class="ar">تحسّن 1% يوميًا</span><span class="en">1% better daily</span> <span class="lg lgd"></span><span class="ar">تراجع 1% يوميًا</span><span class="en">1% worse daily</span> · <span class="ar">الأيام على المحور الأفقي</span><span class="en">days on the horizontal axis</span></figcaption></figure>
+    </div>
+
+    <h3 class="hh"><span class="ar">في الحياة اليومية</span><span class="en">In daily life</span></h3>
+    <ul class="hpill"><li><b><span class="ar">تعلّم مستمر</span><span class="en">Continuous learning</span></b><span class="ar">عشر صفحات يوميًا تعني أكثر من خمسة عشر كتابًا في السنة، ومقالة علمية في الأسبوع تصنع باحثًا خلال سنوات.</span><span class="en">Ten pages a day is over fifteen books a year; one paper a week builds a researcher over the years.</span></li><li><b><span class="ar">صحة مستدامة</span><span class="en">Sustainable health</span></b><span class="ar">مشي أو جري قصير كل يوم، وتحسين وجبة واحدة، ونوم في موعد ثابت؛ لا حمية قاسية ولا اندفاع يتوقف بعد أسبوعين.</span><span class="en">A short walk or run daily, one better meal, a fixed bedtime — not a crash diet that stops after two weeks.</span></li><li><b><span class="ar">حرية مالية</span><span class="en">Financial freedom</span></b><span class="ar">ادّخار نسبة ثابتة من كل دخل واستثمارها بانتظام، فالعائد المركب يعمل في المال كما يعمل في العادات.</span><span class="en">Save a fixed share of every income and invest it regularly — compounding works on money as it does on habits.</span></li><li><b><span class="ar">تركيز في عالم المشتتات</span><span class="en">Focus amid distraction</span></b><span class="ar">الهاتف والذكاء الاصطناعي وثقافة السرعة تجعل البدء سهلًا والاستمرار صعبًا؛ والحل وقت ثابت بلا إشعارات، واستخدام التقنية أداةً لا بديلًا عن الجهد.</span><span class="en">Phones, AI and instant culture make starting easy and continuing hard; the answer is fixed, notification-free time and using technology as a tool, not a substitute for effort.</span></li></ul>
+    <p class="note"><span class="ar">المفاهيم من كتابي «العادات الذرية» لجيمس كلير (2018) و«التأثير المركب» لدارين هاردي (2010)، بصياغة وتطبيق شخصيين.</span><span class="en">Concepts from James Clear's “Atomic Habits” (2018) and Darren Hardy's “The Compound Effect” (2010), in my own words and application.</span></p>
   </div>
 </section>
 <section class="band contact" id="contact">
