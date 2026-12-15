@@ -331,7 +331,6 @@ html[dir=rtl] .model .a::after{content:"←"} html[dir=ltr] .model .a::after{con
       <p class="note"><span class="ar">محور تكامل البيانات، وهو المتغير المستقل في النموذج، هو الأقل حظًا في الأدبيات، وهذا بحد ذاته من مبررات الأطروحة.</span><span class="en">Data integration — the model's independent variable — is the least studied construct, which is itself part of the thesis's rationale.</span></p>
       <button class="btn" id="prOpen" type="button"><span class="ar">الشكل 2.1 كما ورد في الفصل</span><span class="en">Figure 2.1 as in the chapter</span></button>
     </div>
-    <div class="acts" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><button class="btn" id="thOpen" type="button"><span class="ar">النسخة الأولى من المقترح — 2025 (27 صفحة)</span><span class="en">First version of the proposal — 2025 (27 pages)</span></button></div>
   </div>
 </section>
 
@@ -1007,7 +1006,6 @@ function upd(){$('cnt').textContent=(cur+1)+' / '+n}
 function go(k){cur=Math.max(0,Math.min(n-1,k));track.children[cur]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});upd()}
 function show(i){const d=decks[i];openV(t(d[2],d[3]),Array.from({length:d[1]},(_,k)=>`slides/${d[0]}-${pad(k+1)}.jpg`))}
 $('decks').addEventListener('click',e=>{const b=e.target.closest('.deck');if(b)show(+b.dataset.i)});
-$('thOpen').addEventListener('click',()=>openV(t('مقترح أطروحة الدكتوراه','Doctoral thesis proposal'),Array.from({length:27},(_,k)=>`thesis/pg-${pad(k+1)}.jpg`)));
 $('evCert').addEventListener('click',()=>openV(t('شهادة شكر — كلية الشرق الأوسط','Certificate of appreciation — Middle East College'),['certs/c27-1.jpg']));
 $('evCert2').addEventListener('click',()=>openV(t('شهادة شكر — جامعة التقنية والعلوم التطبيقية','Certificate — University of Technology and Applied Sciences'),['certs/c28-1.jpg']));
 $('evDeck').addEventListener('click',()=>show(decks.findIndex(d=>d[0]==='d4')));
