@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة النموذج التنبؤي التطبيقي</title>
+<meta name="claude:search" content="منصة عرض تفاعلية للنموذج التنبؤي التطبيقي في أطروحة دكتوراه عن تكامل البيانات واستدامة التوظيف في عُمان. صناديق لبيانات الجهات الحكومية الست تُرفع إليها ملفات CSV، ثم لوحة شهرية موحدة، ومقارنة خمسة نماذج تنبؤية، وتفسير SHAP، وتجربة الإزالة، وإسقاط أفواج الخريجين حتى 22 عاماً. تصميم كحلي وذهبي بطابع أكاديمي، تعمل ببيانات تجريبية مصطنعة حتى تُستبدل بالحقيقية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0e1a30);--card:light-dark(#fff,#16263f);--ink:light-dark(#14213d,#eef1f7);--mut:light-dark(#5b667a,#a9b5cc);--line:light-dark(#d9dfea,#2a3b5a);--navy:#1f3864;--gold:#a8841c;--gold2:#d7b543;--soft:light-dark(#e9edf5,#1b2d4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.3;margin:0}
+button,input,select{font:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;padding:26px 0 0}
+header h1{font-size:clamp(26px,3.6vw,40px)}
+header p{margin:6px 0 0;color:#cdd7ea;max-width:820px}
+.badge{display:inline-block;background:var(--gold2);color:#14213d;font-weight:700;font-size:14px;border-radius:999px;padding:3px 14px;margin-top:10px}
+.badge.real{background:#7fd1a4}
+.flow{display:flex;gap:8px;align-items:stretch;margin:22px 0 0;padding-bottom:22px;overflow-x:auto}
+.flow .st{flex:1 0 128px;background:#2a4a80;border-radius:12px;padding:12px 14px;color:#fff;cursor:pointer;border:0;text-align:right}
+.flow .st b{display:block;font-size:15px}.flow .st span{font-size:13px;color:#cdd7ea}
+.flow .st.on{background:var(--gold2);color:#14213d}.flow .st.on span{color:#4a3c10}
+.flow .ar{align-self:center;color:var(--gold2);font-size:22px;flex:none}
+.ents{display:flex;flex-direction:column;gap:3px;flex:1.4 0 170px}
+.ents i{font-style:normal;font-size:12px;border-radius:6px;padding:1px 8px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 14px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-bottom-color:var(--gold2)}
+main section{display:none;padding:26px 0 60px}main section.on{display:block}
+.lead{color:var(--mut);max-width:860px;margin:6px 0 20px}
+h2{font-size:clamp(22px,2.6vw,30px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}
+.btn.gold{background:var(--gold2);color:#14213d}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:700;color:var(--mut);font-size:13px}
+td.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
+input[type=number],select{font-size:16px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;width:100%}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+</style>
+<header>
+<div class="wrap">
+<h1>منصة النموذج التنبؤي التطبيقي</h1>
+<p>المسار الإداري: مؤشر وطني مركّب من سجلات الجهات الحكومية الست، وخمسة نماذج تتنافس على التنبؤ، وإسقاط الخريجين حتى 22 عاماً.</p>
+<a href="../#thesis" style="display:inline-block;color:#d7b543;font-weight:600;text-decoration:none;margin:0 0 6px">→ العودة إلى المحفظة الإلكترونية</a><br><span class="badge" id="badge">تعمل الآن ببيانات تجريبية مصطنعة</span>
+<div class="flow" id="flow"></div>
+</div>
+</header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+
+<style>
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-top:7px solid;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:19px}
+.box .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.pill{border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;background:var(--soft)}
+.pill.ok{background:#d5f0e0;color:#1d5e3a}.pill.demo{background:#f6ecc8;color:#6b5410}.pill.warn{background:#f9d6d6;color:#8a2525}
+.fl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.fl li{display:flex;justify-content:space-between;gap:8px;font-size:14px;background:var(--soft);border-radius:8px;padding:5px 10px}
+.fl code{font-size:12px;color:var(--mut);direction:ltr}
+.fl li.t{outline:2px solid var(--gold2)}
+.mini{font-size:12px}.mini td,.mini th{padding:3px 6px}
+.lagin{width:64px!important;min-height:32px!important}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.chk input{width:20px;height:20px}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+</style>
+<section id="data">
+<h2>١ · صناديق البيانات: من أين تدخل؟</h2>
+<p class="lead">لكل جهة صندوق يحدد البيانات التي يُعبأ بها، وأسماء الأعمدة المطلوبة في ملف CSV. انسخ القالب، واملأه ببيانات الجهة، ثم ارفعه في صندوقها. وتأخر النشر هو عدد الأشهر بين نهاية الشهر وصدور بياناته، ويُستخدم لمنع النموذج من رؤية بيانات لم تكن منشورة وقت التنبؤ.</p>
+<div class="card" style="margin-bottom:16px;border-inline-start:6px solid var(--gold2)">
+<h3 style="font-size:19px">البيانات الحقيقية المفتوحة</h3>
+<p style="margin:6px 0 10px">استُخرجت برمجياً من 60 نشرة إحصائية شهرية للمركز الوطني للإحصاء والمعلومات (يناير 2022 إلى ديسمبر 2026). كل شهر ورد في نشرتين متتاليتين، وتطابقت القيمتان في كل الحالات، وطابقت الأرقام المنشورة في الصحف (مثل 2.4% في يونيو 2026، و461,075 عُمانياً في القطاع الخاص في نوفمبر 2026).</p>
+<ul class="fl" style="margin-bottom:10px"><li><span>المركز الوطني: معدل الباحثين عن عمل (المتغير التابع)، والتضخم السنوي</span><code>59 شهراً</code></li><li><span>العمل (من نشرة المركز): العاملون الوافدون في القطاع الخاص؛ والعُمانيون في القطاع الخاص (من نوفمبر 2023 فقط)</span><code>59 / 34 شهراً</code></li><li><span>الاقتصاد (من نشرة المركز): متوسط سعر النفط العُماني</span><code>58 شهراً</code></li><li><span>صندوق الحماية الاجتماعية ووزارة التعليم: غير منشورة شهرياً، تحتاج طلباً رسمياً</span><code>—</code></li></ul>
+<div class="row"><button class="btn gold" id="realbtn">تحميل البيانات الحقيقية المفتوحة</button><button class="btn ghost" id="demobtn" hidden>العودة إلى البيانات التجريبية</button></div>
+<details style="margin-top:10px"><summary class="note" style="cursor:pointer">مصادر البيانات: روابط النشرات الستين</summary><ul id="srclist" class="note" style="columns:2;margin:8px 0 0"></ul></details>
+</div>
+<div class="boxes" id="boxes"></div>
+<p class="note" id="copymsg" role="status"></p>
+</section>
+
+<style>
+.cov td:first-child{font-weight:600}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+.chart{width:100%;height:320px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--c);margin-inline-end:6px;vertical-align:middle}
+</style>
+<section id="panel">
+<h2>٢ · التكامل: لوحة شهرية موحدة</h2>
+<p class="lead">تُدمج بيانات الجهات في جدول واحد بتواتر شهري. البيانات السنوية لوزارة التعليم توزَّع على أشهر التخرج (60% يوليو، 25% أغسطس، 15% سبتمبر)، والقيم الشهرية الناقصة تُملأ بآخر قيمة معروفة، وتُزاح كل جهة بمقدار تأخر نشرها.</p>
+<div class="card scroll"><table class="cov" id="cov"></table><p class="note" id="drop" style="margin:8px 0 0"></p></div>
+<div class="chartbox"><h3 style="font-size:17px">المتغير التابع: الباحثون عن عمل</h3><svg class="chart" id="ych"></svg></div>
+<div class="card scroll" style="margin-top:16px"><h3 style="font-size:17px;margin-bottom:8px">آخر 12 شهراً من اللوحة الموحدة</h3><table id="ptab"></table></div>
+</section>
+
+<style>
+.ctrl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;align-items:end;margin-bottom:16px}
+.res tr.best td{background:light-dark(#fbf3d9,#3a3214);font-weight:700}
+.kind{font-size:12px;border-radius:6px;padding:1px 8px;background:var(--soft)}
+.kind.ml{background:var(--navy);color:#fff}
+.dmline{margin-top:12px;font-size:15px}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tog label{display:flex;gap:6px;align-items:center;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+</style>
+<section id="models">
+<h2>٣ · النماذج الخمسة تتنافس</h2>
+<p class="lead">تقييم متدحرج: في كل شهر من فترة الاختبار يتنبأ كل نموذج بقيمة بعد عدد الأشهر المختار، مستخدماً فقط ما كان معروفاً قبلها. ثم تُقارن الأخطاء بمقاييس MAE وRMSE وMAPE، ويُختبر الفرق باختبار ديبولد–ماريانو.</p>
+<div class="ctrl">
+<label class="f">أفق التنبؤ<select id="h"><option value="1">شهر واحد</option><option value="3">3 أشهر</option><option value="6">6 أشهر</option><option value="12">12 شهراً</option></select></label>
+<label class="f">فترة الاختبار<select id="test"><option value="12">آخر 12 شهراً</option><option value="24" selected>آخر 24 شهراً</option><option value="36">آخر 36 شهراً</option></select></label>
+<label class="f">إعادة تدريب نماذج تعلم الآلة كل<select id="refit"><option value="3">3 أشهر</option><option value="6" selected>6 أشهر</option><option value="12">12 شهراً</option></select></label>
+<button class="btn gold" id="run">تشغيل المقارنة</button>
+</div>
+<p class="note" id="runmsg" role="status"></p>
+<div class="card scroll"><table class="res" id="res"></table><div class="dmline" id="dm"></div></div>
+<div class="chartbox"><h3 style="font-size:17px">الفعلي مقابل تنبؤات النماذج في فترة الاختبار</h3><div class="tog" id="tog"></div><svg class="chart" id="pch"></svg></div>
+<p class="note">النماذج كما تُبنى في هذه المنصة: الساذج الموسمي؛ SARIMA(2,0,0)(0,1,0)₁₂ بانجراف، يُعاد تقديره عند كل نقطة؛ ETS بصيغة هولت–وينترز الجمعية، تُختار معاملاته على بيانات التدريب فقط؛ الغابة العشوائية (80 شجرة)؛ والتعزيز المتدرج على طريقة XGBoost (220 شجرة بعمق 3، ومعدل تعلم 0.07، وتنظيم L2). نموذجا تعلم الآلة يتنبآن بالتغير عن القيمة المعروفة الأخيرة. في الأطروحة تُستخدم مكتبات statsmodels وscikit-learn وxgboost بإعداداتها الكاملة.</p>
+</section>
+
+<style>
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(120px,280px) 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:18px;border-radius:5px;background:var(--soft);position:relative;overflow:hidden}
+.bar .tr i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:5px}
+.bar .v{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;color:var(--mut)}
+.loc .tr i.neg{right:50%;left:auto}.loc .tr i.pos{left:50%;right:auto}
+.loc .tr::after{content:"";position:absolute;inset-block:0;inset-inline-start:50%;width:2px;background:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.key{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin:8px 0 14px}.key span{display:flex;gap:5px;align-items:center}.key b{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+<section id="shap">
+<h2>٤ · التفسير بأسلوب SHAP: أيّ المتغيرات تقود التنبؤ؟</h2>
+<p class="lead">يوزّع SHAP تنبؤ نموذج التعزيز المتدرج على المتغيرات حسب نصيب كل منها، فيُعرف أين يتدخل صانع القرار. تُحسب القيم بطريقة المعاينة لقيم شابلي على تنبؤات فترة الاختبار، وتُقرأ دليلاً استكشافياً لا إثباتاً سببياً.</p>
+<div class="key" id="gkey"></div>
+<div class="two">
+<div class="card"><h3 style="font-size:17px;margin-bottom:10px">الأهمية العامة: متوسط |SHAP|</h3><div class="bars" id="gimp"></div></div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:6px">تفسير شهر بعينه</h3><label class="f" style="max-width:220px;margin-bottom:10px">الشهر<select id="lm"></select></label><div class="bars loc" id="limp"></div><p class="note" id="lnote"></p></div>
+</div>
+<p class="note" id="shapmsg">شغّل المقارنة في التبويب ٣ أولاً.</p>
+</section>
+
+<section id="ablation">
+<h2>٥ · تجربة الإزالة: هل يرفع التكامل دقة التنبؤ؟</h2>
+<p class="lead">يُبنى أفضل نماذج تعلم الآلة خمس مرات، وتُضاف في كل مرة بيانات جهة جديدة. انخفاض الخطأ مع كل إضافة دليل تقني مباشر على منطق الفرضية الأولى: تكامل البيانات يرفع القدرة التنبؤية.</p>
+<div class="row" style="margin-bottom:14px"><button class="btn gold" id="runab">تشغيل تجربة الإزالة</button><span class="note" id="abmsg" role="status"></span></div>
+<div class="card"><div class="bars" id="abbars"></div><p id="abtxt" style="margin:12px 0 0"></p></div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+details.card{margin-top:12px}details summary{cursor:pointer;font-weight:700;font-family:"Noto Kufi Arabic",sans-serif;min-height:30px}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.scen button.on{background:var(--gold2);color:#14213d}
+.hzk{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:8px 0}.hzk span{border-radius:6px;padding:2px 10px;background:var(--soft)}
+td.neg{color:#b03030}td.pos{color:#2c5aa0}
+</style>
+<section id="cohort">
+<h2>٦ · الإسقاط حتى 22 عاماً: نموذج تدفق الأفواج</h2>
+<p class="lead">يتتبع كل دفعة من الصف الأول إلى سوق العمل. طالب الصف الأول اليوم ينهي المدرسة بعد 12 عاماً (عمر 18)، ويتخرج من الدبلوم بعد 13 إلى 14 عاماً (عمر 19 إلى 20)، ومن البكالوريوس داخل السلطنة أو خارجها بعد 15 إلى 16 عاماً (عمر 21 إلى 22). وما بعد ذلك حتى 22 عاماً يُستكمل من أعداد الأطفال حسب العمر ومن المواليد المتوقعة في الإسقاطات السكانية.</p>
+<div class="card">
+<b>السيناريو</b>
+<div class="scen" id="scen"><button class="btn ghost on" data-s="base">استمرار المعدلات الحالية</button><button class="btn ghost" data-s="abroad">توسع الابتعاث</button><button class="btn ghost" data-s="stem">تحوّل نحو التخصصات العلمية والتقنية</button></div>
+<div class="hzk"><span>الأفق 12 عاماً: نهاية المدرسة</span><span>13 إلى 14: الدبلوم</span><span>15 إلى 16: البكالوريوس</span><span>17 إلى 22: أطفال اليوم ومواليد الأعوام القادمة</span></div>
+<div class="chartbox" style="margin-top:6px"><svg class="chart" id="cch" style="height:340px"></svg><div class="legend" id="clg"></div></div>
+</div>
+<details class="card" open><summary>صندوق وزارة التعليم ١: الطلبة من الصف الأول إلى الثاني عشر (2026/2027)</summary><div class="cgrid" id="gin"></div></details>
+<details class="card"><summary>صندوق المركز الوطني للإحصاء: الأطفال حسب العمر والمواليد المتوقعة</summary><div class="cgrid" id="ain"></div></details>
+<details class="card"><summary>صندوق وزارة التعليم ٢: طلبة التعليم العالي الحاليون حسب سنة الدراسة</summary><div class="cgrid" id="hin"></div></details>
+<details class="card"><summary>معدلات الانتقال (تُحسب من بيانات وزارة التعليم التاريخية)</summary><div class="cgrid" id="rin"></div></details>
+<details class="card"><summary>الطلب المتوقع وتوزيع التخصصات (وزارة الاقتصاد ووزارة العمل)</summary><div class="cgrid" id="din"></div><div class="scroll" style="margin-top:10px"><table id="spt"></table></div></details>
+<div class="card scroll" style="margin-top:12px"><h3 style="font-size:17px;margin-bottom:4px">الفجوة حسب المجال: العرض مقابل الطلب</h3><p class="note" style="margin:0 0 8px">الأحمر فائض: خريجون لا تقابلهم وظائف متوقعة. الأزرق عجز: وظائف قد تحتاج إلى عمالة وافدة.</p><table id="sgap"></table></div>
+<div class="card scroll" style="margin-top:12px"><h3 style="font-size:17px;margin-bottom:8px">الداخلون إلى سوق العمل والفجوة مع الطلب، سنة بسنة</h3><table id="ctab"></table></div>
+<p class="note">كل الأرقام الافتراضية في هذا التبويب تجريبية، ما عدا إجمالي طلبة المدارس (876,117 طالباً في 2026/2027) الذي وُزّع بالتساوي على الصفوف. الإسقاط مشروط بافتراضاته ويتسع هامش عدم اليقين فيه كلما طال الأفق.</p>
+</section>
+</main>
+<script>
+/* ===== core: data, integration, models (no DOM) ===== */
+const Core = (() => {
+  const rngOf = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gauss = r => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const round = (x, d = 0) => { const k = 10 ** d; return Math.round(x * k) / k; };
+
+  /* ---------- entities: which box takes which data ---------- */
+  const ENT = [
+    { id: 'ncsi', name: 'المركز الوطني للإحصاء والمعلومات', short: 'الإحصاء', color: '#1F3864', freq: 'شهري', lag: 1,
+      note: 'يحمل المتغير التابع (الباحثون عن عمل) ومؤشرات الاقتصاد الكلي.',
+      fields: [
+        { k: 'job_seekers', l: 'الباحثون عن عمل: العدد أو المعدل (المتغير التابع)', u: 'شخص أو %', target: true },
+        { k: 'inflation', l: 'التضخم السنوي (أسعار المستهلك)', u: '%' },
+        { k: 'cpi', l: 'الرقم القياسي لأسعار المستهلك', u: 'نقطة' },
+        { k: 'fdi_inflow', l: 'تدفقات الاستثمار الأجنبي المباشر', u: 'مليون ر.ع' }] },
+    { id: 'mol', name: 'وزارة العمل', short: 'العمل', color: '#A8841C', freq: 'شهري', lag: 1,
+      note: 'جانب الطلب والتشغيل: منصة «توطين» ونسب التعمين وتصاريح العمل.',
+      fields: [
+        { k: 'vacancies', l: 'الشواغر المعلنة (توطين)', u: 'وظيفة' },
+        { k: 'hires', l: 'التعيينات الجديدة للعُمانيين', u: 'شخص' },
+        { k: 'omanisation', l: 'نسبة التعمين في القطاع الخاص', u: '%' },
+        { k: 'expat_permits', l: 'تصاريح العمل الجديدة للوافدين', u: 'تصريح' },
+        { k: 'expat_private', l: 'العاملون الوافدون في القطاع الخاص', u: 'عامل' },
+        { k: 'omani_private', l: 'العُمانيون العاملون في القطاع الخاص', u: 'عامل' }] },
+    { id: 'spf', name: 'صندوق الحماية الاجتماعية', short: 'الحماية الاجتماعية', color: '#3A5A94', freq: 'شهري', lag: 2,
+      note: 'سجلات المؤمَّن عليهم: الاستيعاب والاستبقاء والتسريح.',
+      fields: [
+        { k: 'new_insured', l: 'المؤمَّن عليهم الجدد (عُمانيون)', u: 'شخص' },
+        { k: 'terminations', l: 'حالات إنهاء الخدمة', u: 'حالة' },
+        { k: 'job_security', l: 'المستفيدون من الأمان الوظيفي', u: 'شخص' }] },
+    { id: 'moe', name: 'وزارة التعليم', short: 'التعليم', color: '#5E7F3E', freq: 'سنوي', lag: 0, annual: true,
+      note: 'سنوي: يدخل النموذج في أشهر التخرج (يوليو–سبتمبر). بيانات الأفواج في تبويب «الإسقاط حتى 22 عاماً».',
+      fields: [
+        { k: 'grad_ged', l: 'خريجو دبلوم التعليم العام', u: 'خريج' },
+        { k: 'grad_diploma', l: 'خريجو الدبلوم (التعليم العالي)', u: 'خريج' },
+        { k: 'grad_bachelor', l: 'خريجو البكالوريوس داخل السلطنة', u: 'خريج' },
+        { k: 'grad_abroad', l: 'الخريجون العائدون من الخارج (مبتعثون ونفقة خاصة)', u: 'خريج' }] },
+    { id: 'eco', name: 'وزارة الاقتصاد', short: 'الاقتصاد', color: '#8A4F7D', freq: 'شهري/ربعي', lag: 3,
+      note: 'المحركات الاقتصادية للطلب: الاستثمار والإنفاق وأسعار النفط.',
+      fields: [
+        { k: 'investment', l: 'الإنفاق الاستثماري', u: 'مليون ر.ع' },
+        { k: 'oil_price', l: 'متوسط سعر النفط العُماني', u: 'دولار/برميل' },
+        { k: 'gov_spending', l: 'الإنفاق الحكومي', u: 'مليون ر.ع' }] },
+  ];
+
+  /* ---------- demo data (synthetic, same shape as the real data) ---------- */
+  function demo() {
+    const r = rngOf(2040), months = [];
+    for (let y = 2017; y <= 2026; y++) for (let m = 1; m <= 12; m++) months.push({ y, m });
+    const n = months.length, covid = i => { const { y, m } = months[i]; return y === 2020 && m >= 4 ? 1 : (y === 2021 && m <= 3 ? 0.5 : 0); };
+    const years = [...new Set(months.map(d => d.y))];
+    const ann = {};
+    years.forEach((y, j) => ann[y] = {
+      grad_ged: round(43000 + 900 * j + 1200 * gauss(r)), grad_diploma: round(8200 + 150 * j + 400 * gauss(r)),
+      grad_bachelor: round(12800 + 350 * j + 500 * gauss(r)), grad_abroad: round(2600 + 60 * j + 200 * gauss(r)) });
+    const S = { ncsi: [], mol: [], spf: [], eco: [] };
+    let ys = 64000, oil = 58, insuredJS = 900, hPrev = [2600, 2600], tPrev = 600;
+    for (let i = 0; i < n; i++) {
+      const { y, m } = months[i], c = covid(i), sea = Math.sin(2 * Math.PI * (m - 3) / 12);
+      oil = Math.max(25, oil + 2.2 * gauss(r) + 0.08 * (65 - oil) - (c ? 2.5 : 0));
+      const investment = round(310 + 2.6 * (oil - 60) + 0.8 * i - 60 * c + 18 * gauss(r));
+      const gov = round(950 + 4 * (oil - 60) + 1.5 * i + 30 * gauss(r));
+      const vac = Math.max(800, round(3300 + 9 * (investment - 300) + 350 * sea + 6 * i - 1700 * c + 250 * gauss(r)));
+      const hires = Math.max(500, round(0.72 * vac + 150 * gauss(r)));
+      const term = Math.max(80, round(620 - 3.5 * i + 1400 * c + 50 * gauss(r)));
+      const g = ann[y], pool = 0.22 * g.grad_ged + g.grad_diploma + g.grad_bachelor + 0.8 * g.grad_abroad;
+      const gshock = m === 7 ? 0.6 * pool : m === 8 ? 0.25 * pool : m === 9 ? 0.15 * pool : 0;
+      insuredJS = Math.max(0, round(0.8 * insuredJS + 0.55 * term + 60 * gauss(r)));
+      ys = Math.max(20000, ys + 0.5 * gshock + 0.9 * tPrev + 1650 - 0.95 * hPrev[0] - 0.035 * (ys - 60000) + 300 * gauss(r));
+      hPrev = [hPrev[1], hires]; tPrev = term;
+      const d = `${y}-${String(m).padStart(2, '0')}`;
+      S.ncsi.push({ date: d, job_seekers: round(ys), cpi: round(100 + 0.17 * i + 0.4 * gauss(r), 1), fdi_inflow: round(190 + 1.8 * (oil - 60) + 25 * gauss(r)) });
+      S.mol.push({ date: d, vacancies: vac, hires, omanisation: round(15 + 0.06 * i + 0.3 * gauss(r), 1), expat_permits: round(14000 + 40 * (investment - 300) - 6000 * c + 900 * gauss(r)) });
+      S.spf.push({ date: d, new_insured: round(0.9 * hires + 120 * gauss(r)), terminations: term, job_security: insuredJS });
+      S.eco.push({ date: d, investment, oil_price: round(oil, 1), gov_spending: gov });
+    }
+    S.moe = years.map(y => ({ year: y, ...ann[y] }));
+    return S;
+  }
+
+  /* ---------- CSV ---------- */
+  function template(e) {
+    const head = [e.annual ? 'year' : 'date', ...e.fields.map(f => f.k)].join(',');
+    const ex = e.annual ? '2024,' + e.fields.map(() => '0').join(',') : '2024-01,' + e.fields.map(() => '0').join(',');
+    return head + '\n' + ex;
+  }
+  function parseCSV(txt, e) {
+    const lines = txt.replace(/\r/g, '').split('\n').filter(l => l.trim());
+    if (lines.length < 2) throw new Error('الملف فارغ أو بلا صفوف بيانات');
+    const head = lines[0].split(',').map(s => s.trim());
+    const key = e.annual ? 'year' : 'date';
+    if (!head.includes(key)) throw new Error('العمود «' + key + '» غير موجود');
+    const missing = e.fields.filter(f => !head.includes(f.k)).map(f => f.k);
+    const rows = lines.slice(1).map(l => {
+      const c = l.split(','), o = {};
+      head.forEach((h, j) => o[h] = h === key ? (e.annual ? +c[j] : (c[j] || '').trim().slice(0, 7)) : (c[j] === '' || c[j] == null ? null : +c[j]));
+      return o;
+    });
+    return { rows, missing };
+  }
+
+  /* ---------- integration: one monthly panel ---------- */
+  function integrate(store, lags) {
+    const base = store.ncsi.rows, dates = base.map(r => r.date), n = dates.length;
+    const y = base.map(r => r.job_seekers);
+    const feats = [];
+    const shift = (arr, L) => arr.map((_, i) => i - L >= 0 ? arr[i - L] : null);
+    const dropped = [];
+    for (const e of ENT) {
+      if (store[e.id].src === 'none') continue;
+      const L = lags[e.id] ?? e.lag;
+      if (e.annual) {
+        const byY = {}; store[e.id].rows.forEach(r => byY[r.year] = r);
+        for (const f of e.fields) {
+          const arr = dates.map(d => { const [yy, mm] = d.split('-').map(Number), r = byY[yy]; if (!r || r[f.k] == null) return 0; return mm === 7 ? 0.6 * r[f.k] : mm === 8 ? 0.25 * r[f.k] : mm === 9 ? 0.15 * r[f.k] : 0; });
+          feats.push({ name: f.l, key: f.k, group: e.id, arr: shift(arr, L) });
+        }
+        continue;
+      }
+      const map = {}; store[e.id].rows.forEach(r => map[r.date] = r);
+      for (const f of e.fields) {
+        if (f.target) continue;
+        let last = null;
+        const arr = dates.map(d => { const v = map[d]?.[f.k]; if (v != null && !isNaN(v)) last = v; return last; });
+        const sh = shift(arr, L), miss = sh.filter(v => v == null).length;
+        if (miss > 0.3 * n) { dropped.push(f.l); continue; }
+        feats.push({ name: f.l, key: f.k, group: e.id, arr: sh });
+      }
+    }
+    const coverage = ENT.map(e => {
+      const rows = store[e.id].rows || [];
+      return { id: e.id, rows: rows.length, from: e.annual ? rows[0]?.year : rows[0]?.date, to: e.annual ? rows.at(-1)?.year : rows.at(-1)?.date };
+    });
+    return { dates, y, feats, coverage, dropped };
+  }
+
+  /* ---------- metrics & tests ---------- */
+  const mae = (a, p) => a.reduce((s, v, i) => s + Math.abs(v - p[i]), 0) / a.length;
+  const rmse = (a, p) => Math.sqrt(a.reduce((s, v, i) => s + (v - p[i]) ** 2, 0) / a.length);
+  const mape = (a, p) => 100 * a.reduce((s, v, i) => s + Math.abs((v - p[i]) / v), 0) / a.length;
+  const ncdf = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+  function dm(a, p1, p2, h) {
+    const d = a.map((v, i) => (v - p1[i]) ** 2 - (v - p2[i]) ** 2), T = d.length, mu = d.reduce((s, v) => s + v, 0) / T;
+    let g0 = d.reduce((s, v) => s + (v - mu) ** 2, 0) / T, lr = g0;
+    for (let k = 1; k < h; k++) { let gk = 0; for (let i = k; i < T; i++) gk += (d[i] - mu) * (d[i - k] - mu); lr += 2 * gk / T; }
+    if (lr <= 0) return { stat: 0, p: 1 };
+    let stat = mu / Math.sqrt(lr / T);
+    stat *= Math.sqrt((T + 1 - 2 * h + h * (h - 1) / T) / T);
+    return { stat, p: 2 * (1 - ncdf(Math.abs(stat))) };
+  }
+
+  /* ---------- statistical models ---------- */
+  function ols(X, y) { // normal equations, small p
+    const p = X[0].length, A = Array.from({ length: p }, () => Array(p + 1).fill(0));
+    X.forEach((r, i) => { for (let a = 0; a < p; a++) { for (let b = 0; b < p; b++) A[a][b] += r[a] * r[b]; A[a][p] += r[a] * y[i]; } });
+    for (let a = 0; a < p; a++) A[a][a] += 1e-6;
+    for (let c = 0; c < p; c++) { let mx = c; for (let r = c + 1; r < p; r++) if (Math.abs(A[r][c]) > Math.abs(A[mx][c])) mx = r; [A[c], A[mx]] = [A[mx], A[c]];
+      for (let r = 0; r < p; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= p; k++) A[r][k] -= f * A[c][k]; } }
+    return A.map((r, i) => r[p] / r[i]);
+  }
+  // SARIMA(2,0,0)(0,1,0)12 with drift, re-estimated at every forecast origin
+  function sarima(y, origin, h) {
+    const z = y.map((v, i) => i >= 12 ? v - y[i - 12] : null);
+    const X = [], t = [];
+    for (let i = 14; i <= origin; i++) { X.push([1, z[i - 1], z[i - 2]]); t.push(z[i]); }
+    const [c, a1, a2] = ols(X, t);
+    const zz = z.slice(0, origin + 1), yy = y.slice(0, origin + 1);
+    for (let k = 1; k <= h; k++) { const i = origin + k; zz[i] = c + a1 * zz[i - 1] + a2 * zz[i - 2]; yy[i] = yy[i - 12] + zz[i]; }
+    return yy[origin + h];
+  }
+  // additive Holt–Winters; parameters chosen on the training part only
+  function hwFilter(y, al, be, ga, upto) {
+    const L = [], B = [], S = [], fit = [];
+    const m0 = y.slice(0, 12).reduce((a, b) => a + b, 0) / 12, m1 = y.slice(12, 24).reduce((a, b) => a + b, 0) / 12;
+    let l = m0, b = (m1 - m0) / 12; const s = y.slice(0, 12).map(v => v - m0);
+    let sse = 0;
+    for (let i = 0; i < upto; i++) {
+      const si = i < 12 ? s[i] : S[i - 12];
+      const f = l + b + si; if (i >= 12) sse += (y[i] - f) ** 2;
+      const ln = al * (y[i] - si) + (1 - al) * (l + b);
+      b = be * (ln - l) + (1 - be) * b; l = ln;
+      S[i] = ga * (y[i] - l) + (1 - ga) * si; L[i] = l; B[i] = b; fit[i] = f;
+    }
+    return { L, B, S, sse };
+  }
+  function etsFit(y, trainEnd) {
+    let best = null; const g = [0.1, 0.3, 0.5, 0.7, 0.9], gb = [0.01, 0.05, 0.15, 0.3], gg = [0.05, 0.2, 0.4];
+    for (const a of g) for (const b of gb) for (const c of gg) { const f = hwFilter(y, a, b, c, trainEnd + 1); if (!best || f.sse < best.sse) best = { a, b, c, sse: f.sse }; }
+    return best;
+  }
+
+  /* ---------- trees: random forest & gradient boosting ---------- */
+  function buildTree(X, y, idx, depth, opt, r) {
+    const mean = idx.reduce((s, i) => s + y[i], 0) / idx.length;
+    if (depth === 0 || idx.length < 2 * opt.minLeaf) return { v: opt.leaf ? opt.leaf(idx) : mean };
+    const p = X[0].length; let best = null;
+    const fs = []; for (let j = 0; j < p; j++) fs.push(j);
+    if (opt.mtry < p) for (let k = p - 1; k > 0; k--) { const q = Math.floor(r() * (k + 1)); [fs[k], fs[q]] = [fs[q], fs[k]]; }
+    const tot = idx.reduce((s, i) => s + y[i], 0), n = idx.length;
+    for (const j of fs.slice(0, opt.mtry)) {
+      const ord = idx.slice().sort((a, b) => X[a][j] - X[b][j]); let ls = 0;
+      for (let k = 0; k < n - 1; k++) {
+        ls += y[ord[k]]; const nl = k + 1;
+        if (nl < opt.minLeaf || n - nl < opt.minLeaf || X[ord[k]][j] === X[ord[k + 1]][j]) continue;
+        const gain = ls * ls / nl + (tot - ls) ** 2 / (n - nl);
+        if (!best || gain > best.g) best = { g: gain, j, t: (X[ord[k]][j] + X[ord[k + 1]][j]) / 2 };
+      }
+    }
+    if (!best) return { v: opt.leaf ? opt.leaf(idx) : mean };
+    const L = idx.filter(i => X[i][best.j] <= best.t), R = idx.filter(i => X[i][best.j] > best.t);
+    return { j: best.j, t: best.t, l: buildTree(X, y, L, depth - 1, opt, r), r: buildTree(X, y, R, depth - 1, opt, r) };
+  }
+  const predTree = (t, x) => { while (t.v === undefined) t = x[t.j] <= t.t ? t.l : t.r; return t.v; };
+  function rfFit(X, y, seed = 7) {
+    const r = rngOf(seed), n = X.length, p = X[0].length, trees = [];
+    for (let k = 0; k < 80; k++) { const idx = Array.from({ length: n }, () => Math.floor(r() * n)); trees.push(buildTree(X, y, idx, 7, { minLeaf: 3, mtry: Math.max(2, Math.round(p / 3)) }, r)); }
+    return x => trees.reduce((s, t) => s + predTree(t, x), 0) / trees.length;
+  }
+  function gbFit(X, y, seed = 11) { // XGBoost-style: shrinkage, subsampling, L2-regularised leaves
+    const r = rngOf(seed), n = X.length, p = X[0].length, lr = 0.07, lambda = 2;
+    const base = y.reduce((a, b) => a + b, 0) / n, F = Array(n).fill(base), trees = [];
+    for (let k = 0; k < 220; k++) {
+      const res = y.map((v, i) => v - F[i]);
+      const idx = []; for (let i = 0; i < n; i++) if (r() < 0.8) idx.push(i);
+      const t = buildTree(X, res, idx, 3, { minLeaf: 4, mtry: p, leaf: ii => ii.reduce((s, i) => s + res[i], 0) / (ii.length + lambda) }, r);
+      trees.push(t); for (let i = 0; i < n; i++) F[i] += lr * predTree(t, X[i]);
+    }
+    return x => base + lr * trees.reduce((s, t) => s + predTree(t, x), 0);
+  }
+
+  /* ---------- design matrix for the ML models (direct h-step) ---------- */
+  function design(P, h, groups) {
+    const { y, feats, dates } = P, use = feats.filter(f => groups.includes(f.group));
+    const names = ['قيمة المؤشر قبل ' + h + ' شهر', 'قيمة المؤشر قبل ' + (h + 1) + ' أشهر', 'قيمة المؤشر قبل 12 شهراً', 'موسمية الشهر (جيب)', 'موسمية الشهر (جيب تمام)', ...use.map(f => f.name)];
+    const grp = ['ncsi', 'ncsi', 'ncsi', 'season', 'season', ...use.map(f => f.group)];
+    const row = i => {
+      const m = +dates[i].slice(5, 7);
+      const r = [y[i - h], y[i - h - 1], y[i - Math.max(12, h)], Math.sin(2 * Math.PI * m / 12), Math.cos(2 * Math.PI * m / 12)];
+      for (const f of use) { const v = f.group === 'moe' ? f.arr[i] : f.arr[i - h]; r.push(v == null ? NaN : v); }
+      return r;
+    };
+    return { row, names, grp };
+  }
+
+  /* ---------- rolling-origin evaluation of the five models ---------- */
+  function evaluate(P, opt) {
+    const { y } = P, n = y.length, h = opt.h, test = opt.test, start = n - test;
+    const groups = opt.groups || ENT.map(e => e.id);
+    const D = design(P, h, groups), first = Math.max(14, h + 13);
+    const ok = i => D.row(i).every(v => !isNaN(v));
+    const rows = []; for (let i = first; i < n; i++) if (ok(i)) rows.push(i);
+    const actual = [], P5 = { naive: [], sarima: [], ets: [], rf: [], gb: [] }, idxs = [];
+    const hw = etsFit(y, start - h - 1), filt = hwFilter(y, hw.a, hw.b, hw.c, n);
+    let rf = null, gb = null, fitAt = -99;
+    for (let i = start; i < n; i++) {
+      const o = i - h; idxs.push(i); actual.push(y[i]);
+      P5.naive.push(y[i - 12 * Math.ceil(h / 12)]);
+      P5.sarima.push(sarima(y, o, h));
+      P5.ets.push(filt.L[o] + h * filt.B[o] + filt.S[o - 12 + ((h - 1) % 12) + 1]);
+      if (i - fitAt >= opt.refit) {
+        const tr = rows.filter(t => t <= o); const X = tr.map(D.row), yy = tr.map(t => y[t] - y[t - h]);
+        if (opt.ml !== false) { rf = rfFit(X, yy); gb = gbFit(X, yy); } fitAt = i;
+      }
+      const x = D.row(i); P5.rf.push(rf ? y[i - h] + rf(x) : NaN); P5.gb.push(gb ? y[i - h] + gb(x) : NaN);
+    }
+    const res = {};
+    for (const k in P5) res[k] = { pred: P5[k], mae: mae(actual, P5[k]), rmse: rmse(actual, P5[k]), mape: mape(actual, P5[k]) };
+    const tr = rows.filter(t => t < start - h + 1);
+    const finalGB = gbFit(tr.map(D.row), tr.map(t => y[t] - y[t - h]));
+    return { idxs, actual, res, hw, D, finalGB, testRows: idxs };
+  }
+
+  /* ---------- SHAP: Shapley sampling values (Štrumbelj & Kononenko, 2014) ---------- */
+  function shap(model, X, bg, M = 30, seed = 3) {
+    const r = rngOf(seed), p = X[0].length, out = X.map(() => Array(p).fill(0));
+    X.forEach((x, a) => {
+      for (let m = 0; m < M; m++) {
+        const perm = Array.from({ length: p }, (_, j) => j); for (let k = p - 1; k > 0; k--) { const q = Math.floor(r() * (k + 1)); [perm[k], perm[q]] = [perm[q], perm[k]]; }
+        const z = bg[Math.floor(r() * bg.length)], cur = z.slice(); let prev = model(cur);
+        for (const j of perm) { cur[j] = x[j]; const now = model(cur); out[a][j] += (now - prev) / M; prev = now; }
+      }
+    });
+    return out;
+  }
+
+  /* ---------- ablation: add one entity at a time ---------- */
+  function ablation(P, opt) {
+    const have = ['ncsi', 'mol', 'spf', 'moe', 'eco'].filter(g => g === 'ncsi' || P.feats.some(f => f.group === g));
+    const steps = have.map((_, i) => have.slice(0, i + 1));
+    return steps.map(g => { const e = evaluateML(P, { ...opt, groups: g }); return { groups: g, mae: e.mae, mape: e.mape }; });
+  }
+  function evaluateML(P, opt) {
+    const { y } = P, n = y.length, h = opt.h, start = n - opt.test, D = design(P, h, opt.groups);
+    const rows = []; for (let i = Math.max(14, h + 13); i < n; i++) if (D.row(i).every(v => !isNaN(v))) rows.push(i);
+    const a = [], p = []; let gb = null, fitAt = -99;
+    for (let i = start; i < n; i++) {
+      if (i - fitAt >= opt.refit) { const tr = rows.filter(t => t <= i - h); gb = gbFit(tr.map(D.row), tr.map(t => y[t] - y[t - h])); fitAt = i; }
+      a.push(y[i]); p.push(y[i - h] + gb(D.row(i)));
+    }
+    return { mae: mae(a, p), mape: mape(a, p) };
+  }
+
+  /* ---------- cohort-flow projection: 1 to 22 years ---------- */
+  function cohort(c) {
+    const Y0 = c.year, out = {}; const add = (yr, lvl, v) => { if (yr > Y0 + 22) return; (out[yr] ||= { school: 0, diploma: 0, bachelor: 0, abroad: 0 })[lvl] += v; };
+    const leavers = []; // [yearFinishSchool, count]
+    c.grades.forEach((N, g) => { const rem = 12 - (g + 1); leavers.push([Y0 + 1 + rem, N * c.promo ** rem]); });
+    c.ages.forEach((N, a) => { const start = Y0 + (6 - a); leavers.push([start + 12, N * c.enrol * c.promo ** 11]); });
+    for (let b = 1; b <= 4; b++) leavers.push([Y0 + b + 18, c.births * c.enrol * c.promo ** 11]); // future births (population projections)
+    for (const [Y, N] of leavers) {
+      const pass = N * c.pass, notPass = N - pass, inHE = pass * c.heIn, ab = pass * c.heAbroad, direct = pass - inHE - ab;
+      add(Y, 'school', notPass + direct);
+      const dip = inHE * c.dipShare, bac = inHE - dip;
+      add(Y + 2, 'diploma', dip * c.dipCompl); add(Y + 2, 'school', dip * (1 - c.dipCompl));
+      add(Y + 4, 'bachelor', bac * c.bacCompl); add(Y + 4, 'school', bac * (1 - c.bacCompl));
+      add(Y + 4, 'abroad', ab * c.bacCompl); add(Y + 4, 'school', ab * (1 - c.bacCompl));
+    }
+    // students already in higher education today (by year of study)
+    c.heDip.forEach((N, k) => { add(Y0 + (2 - k), 'diploma', N * c.dipCompl); add(Y0 + (2 - k), 'school', N * (1 - c.dipCompl)); });
+    c.heBac.forEach((N, k) => { add(Y0 + (4 - k), 'bachelor', N * c.bacCompl); add(Y0 + (4 - k), 'school', N * (1 - c.bacCompl)); });
+    c.heAb.forEach((N, k) => { add(Y0 + (4 - k), 'abroad', N * c.bacCompl); add(Y0 + (4 - k), 'school', N * (1 - c.bacCompl)); });
+    const years = []; for (let yr = Y0 + 1; yr <= Y0 + 22; yr++) years.push(yr);
+    return years.map(yr => ({ year: yr, k: yr - Y0, ...(out[yr] || { school: 0, diploma: 0, bachelor: 0, abroad: 0 }) }));
+  }
+
+  return { ENT, demo, template, parseCSV, integrate, evaluate, shap, ablation, cohort, dm, round };
+})();
+
+
+</script>
+<script>
+{
+const C = Core, $ = id => document.getElementById(id);
+const fmt = (v, d) => { if (v == null || isNaN(v)) return '—'; if (d == null) d = Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0; return Number(v).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d }); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const GCOL = { ncsi: '#1F3864', mol: '#A8841C', spf: '#3A5A94', moe: '#5E7F3E', eco: '#8A4F7D', season: '#8a94a6' };
+const GNAME = { ncsi: 'الإحصاء', mol: 'العمل', spf: 'الحماية الاجتماعية', moe: 'التعليم', eco: 'الاقتصاد', season: 'الموسمية' };
+const MOD = [
+  { k: 'naive', n: 'الساذج الموسمي', kind: 'خط أساس', c: '#8a94a6' },
+  { k: 'sarima', n: 'SARIMA', kind: 'إحصائي', c: '#3A5A94' },
+  { k: 'ets', n: 'ETS (تمهيد أسّي)', kind: 'إحصائي', c: '#5E7F3E' },
+  { k: 'rf', n: 'الغابة العشوائية', kind: 'تعلم الآلة', ml: 1, c: '#8A4F7D' },
+  { k: 'gb', n: 'XGBoost (تعزيز متدرج)', kind: 'تعلم الآلة', ml: 1, c: '#D7B543' }];
+
+/* ---------- state ---------- */
+const REAL = [{"date": "2022-01", "job_seekers": 2.2, "js_female": 5.6, "js_male": 1.5, "inflation": 4.35, "expat_private": 1152858.0, "omani_private": null, "oil_price": null}, {"date": "2022-02", "job_seekers": 2.1, "js_female": 5.6, "js_male": 1.4, "inflation": 4.02, "expat_private": 1175030.0, "omani_private": null, "oil_price": 73.1}, {"date": "2022-03", "job_seekers": 2.3, "js_female": 7.5, "js_male": 1.1, "inflation": 3.59, "expat_private": 1191911.0, "omani_private": null, "oil_price": 83.6}, {"date": "2022-04", "job_seekers": 2.2, "js_female": 7.2, "js_male": 1.0, "inflation": 2.67, "expat_private": 1213530.0, "omani_private": null, "oil_price": 92.0}, {"date": "2022-05", "job_seekers": 2.1, "js_female": 7.0, "js_male": 1.0, "inflation": 2.4, "expat_private": 1229270.0, "omani_private": null, "oil_price": 111.0}, {"date": "2022-06", "job_seekers": 1.8, "js_female": 6.1, "js_male": 0.9, "inflation": 2.85, "expat_private": 1250880.0, "omani_private": null, "oil_price": 102.4}, {"date": "2022-07", "job_seekers": 1.9, "js_female": 5.8, "js_male": 1.0, "inflation": 2.57, "expat_private": 1267642.0, "omani_private": null, "oil_price": 107.2}, {"date": "2022-08", "job_seekers": 2.2, "js_female": 6.9, "js_male": 1.1, "inflation": 2.41, "expat_private": 1294104.0, "omani_private": null, "oil_price": 112.9}, {"date": "2022-09", "job_seekers": 1.7, "js_female": 5.2, "js_male": 0.9, "inflation": 2.36, "expat_private": 1323987.0, "omani_private": null, "oil_price": 103.2}, {"date": "2022-10", "job_seekers": 3.0, "js_female": 9.7, "js_male": 1.4, "inflation": 2.39, "expat_private": 1346208.0, "omani_private": null, "oil_price": 97.0}, {"date": "2022-11", "job_seekers": 3.1, "js_female": 9.2, "js_male": 1.7, "inflation": 2.06, "expat_private": 1363127.0, "omani_private": null, "oil_price": 90.8}, {"date": "2022-12", "job_seekers": 3.3, "js_female": 10.6, "js_male": 1.6, "inflation": 1.98, "expat_private": 1353654.0, "omani_private": null, "oil_price": 90.8}, {"date": "2023-01", "job_seekers": 3.4, "js_female": 10.9, "js_male": 1.6, "inflation": 1.89, "expat_private": 1363341.0, "omani_private": null, "oil_price": 86.2}, {"date": "2023-02", "job_seekers": 5.0, "js_female": 16.6, "js_male": 2.1, "inflation": 1.93, "expat_private": 1377263.0, "omani_private": null, "oil_price": 77.4}, {"date": "2023-03", "job_seekers": 4.1, "js_female": 13.7, "js_male": 1.7, "inflation": 1.58, "expat_private": 1386312.0, "omani_private": null, "oil_price": 80.9}, {"date": "2023-04", "job_seekers": 3.6, "js_female": 12.1, "js_male": 1.6, "inflation": 1.14, "expat_private": 1397631.0, "omani_private": null, "oil_price": 82.2}, {"date": "2023-05", "job_seekers": 3.6, "js_female": 11.9, "js_male": 1.5, "inflation": 0.91, "expat_private": 1406925.0, "omani_private": null, "oil_price": 78.5}, {"date": "2023-06", "job_seekers": 3.7, "js_female": 12.4, "js_male": 1.6, "inflation": 0.69, "expat_private": 1416648.0, "omani_private": null, "oil_price": 83.3}, {"date": "2023-07", "job_seekers": 3.8, "js_female": 12.0, "js_male": 1.8, "inflation": 0.41, "expat_private": 1420850.0, "omani_private": null, "oil_price": 74.9}, {"date": "2023-08", "job_seekers": 4.0, "js_female": 12.1, "js_male": 2.1, "inflation": 0.82, "expat_private": 1426562.0, "omani_private": null, "oil_price": 74.8}, {"date": "2023-09", "job_seekers": 3.5, "js_female": 11.1, "js_male": 1.6, "inflation": 1.27, "expat_private": 1437477.0, "omani_private": null, "oil_price": 80.5}, {"date": "2023-10", "job_seekers": 3.7, "js_female": 11.6, "js_male": 1.8, "inflation": 0.3, "expat_private": 1446233.0, "omani_private": null, "oil_price": 86.6}, {"date": "2023-11", "job_seekers": 3.3, "js_female": 10.4, "js_male": 1.5, "inflation": 0.6, "expat_private": 1449071.0, "omani_private": 397584.0, "oil_price": 92.8}, {"date": "2023-12", "job_seekers": 3.2, "js_female": 9.3, "js_male": 1.7, "inflation": 0.62, "expat_private": 1446828.0, "omani_private": 397847.0, "oil_price": 89.8}, {"date": "2024-01", "job_seekers": 3.7, "js_female": 11.6, "js_male": 1.7, "inflation": -0.08, "expat_private": 1435062.0, "omani_private": null, "oil_price": 83.2}, {"date": "2024-02", "job_seekers": 3.3, "js_female": 10.2, "js_male": 1.6, "inflation": 0.0, "expat_private": 1431938.0, "omani_private": null, "oil_price": 77.2}, {"date": "2024-03", "job_seekers": 2.8, "js_female": 9.2, "js_male": 1.2, "inflation": 0.17, "expat_private": 1428334.0, "omani_private": null, "oil_price": 78.8}, {"date": "2024-04", "job_seekers": 2.6, "js_female": 8.3, "js_male": 1.1, "inflation": 0.39, "expat_private": 1419476.0, "omani_private": 383489.0, "oil_price": 80.9}, {"date": "2024-05", "job_seekers": 3.1, "js_female": 9.9, "js_male": 1.4, "inflation": 0.94, "expat_private": 1422142.0, "omani_private": 384746.0, "oil_price": 84.1}, {"date": "2024-06", "job_seekers": 3.6, "js_female": 10.3, "js_male": 2.0, "inflation": 0.74, "expat_private": 1404913.0, "omani_private": 397715.0, "oil_price": 89.3}, {"date": "2024-07", "job_seekers": 4.9, "js_female": 14.4, "js_male": 2.4, "inflation": 1.53, "expat_private": 1420876.0, "omani_private": 409457.0, "oil_price": 83.9}, {"date": "2024-08", "job_seekers": 4.0, "js_female": 11.4, "js_male": 2.0, "inflation": 1.13, "expat_private": 1417062.0, "omani_private": 412881.0, "oil_price": 82.5}, {"date": "2024-09", "job_seekers": 4.7, "js_female": 13.3, "js_male": 2.4, "inflation": 0.4, "expat_private": 1420587.0, "omani_private": 413946.0, "oil_price": 83.9}, {"date": "2024-10", "job_seekers": 4.3, "js_female": 12.0, "js_male": 2.3, "inflation": 0.8, "expat_private": 1422892.0, "omani_private": 419367.0, "oil_price": 82.1}, {"date": "2024-11", "job_seekers": 3.6, "js_female": 10.3, "js_male": 1.9, "inflation": 0.46, "expat_private": 1423778.0, "omani_private": 400723.0, "oil_price": 73.5}, {"date": "2024-12", "job_seekers": 3.3, "js_female": 9.7, "js_male": 1.7, "inflation": 0.66, "expat_private": 1427363.0, "omani_private": 402781.0, "oil_price": 74.8}, {"date": "2025-01", "job_seekers": 3.6, "js_female": 10.3, "js_male": 1.9, "inflation": 1.0, "expat_private": 1427079.0, "omani_private": 407810.0, "oil_price": 72.5}, {"date": "2025-02", "job_seekers": 3.1, "js_female": 9.1, "js_male": 1.6, "inflation": 0.97, "expat_private": 1421006.0, "omani_private": 408632.0, "oil_price": 73.2}, {"date": "2025-03", "job_seekers": 3.0, "js_female": 8.6, "js_male": 1.6, "inflation": 0.56, "expat_private": 1417049.0, "omani_private": 400801.0, "oil_price": 80.3}, {"date": "2025-04", "job_seekers": 4.0, "js_female": 11.1, "js_male": 2.1, "inflation": 0.91, "expat_private": 1413305.0, "omani_private": 402918.0, "oil_price": 77.6}, {"date": "2025-05", "job_seekers": 3.5, "js_female": 9.8, "js_male": 1.9, "inflation": 0.63, "expat_private": 1409215.0, "omani_private": 407025.0, "oil_price": 72.5}, {"date": "2025-06", "job_seekers": 3.5, "js_female": 9.8, "js_male": 1.9, "inflation": 0.82, "expat_private": 1405718.0, "omani_private": 406575.0, "oil_price": 67.9}, {"date": "2025-07", "job_seekers": 3.6, "js_female": 9.8, "js_male": 1.9, "inflation": 0.75, "expat_private": 1406059.0, "omani_private": 411257.0, "oil_price": 63.6}, {"date": "2025-08", "job_seekers": 3.1, "js_female": 8.5, "js_male": 1.7, "inflation": 0.46, "expat_private": 1404224.0, "omani_private": 417836.0, "oil_price": 69.4}, {"date": "2025-09", "job_seekers": 2.8, "js_female": 8.0, "js_male": 1.5, "inflation": 1.08, "expat_private": 1408943.0, "omani_private": 421036.0, "oil_price": 71.2}, {"date": "2025-10", "job_seekers": 2.9, "js_female": 7.6, "js_male": 1.6, "inflation": 1.48, "expat_private": 1408662.0, "omani_private": 424885.0, "oil_price": 69.3}, {"date": "2025-11", "job_seekers": 2.7, "js_female": 6.6, "js_male": 1.6, "inflation": 1.67, "expat_private": 1406186.0, "omani_private": 429392.0, "oil_price": 70.0}, {"date": "2025-12", "job_seekers": 3.1, "js_female": 7.8, "js_male": 1.8, "inflation": 1.55, "expat_private": 1411482.0, "omani_private": 431000.0, "oil_price": 65.1}, {"date": "2026-01", "job_seekers": 2.4, "js_female": 6.1, "js_male": 1.4, "inflation": 1.42, "expat_private": 1398327.0, "omani_private": 434783.0, "oil_price": 64.4}, {"date": "2026-02", "job_seekers": 2.5, "js_female": 6.5, "js_male": 1.3, "inflation": 1.96, "expat_private": 1387661.0, "omani_private": 436265.0, "oil_price": 62.1}, {"date": "2026-03", "job_seekers": 2.4, "js_female": 6.2, "js_male": 1.4, "inflation": 3.61, "expat_private": 1397430.0, "omani_private": 436098.0, "oil_price": 62.2}, {"date": "2026-04", "job_seekers": 2.4, "js_female": 6.3, "js_male": 1.4, "inflation": 3.24, "expat_private": 1388026.0, "omani_private": 430946.0, "oil_price": 68.2}, {"date": "2026-05", "job_seekers": 2.5, "js_female": 6.5, "js_male": 1.4, "inflation": 3.75, "expat_private": 1406862.0, "omani_private": 440213.0, "oil_price": 124.1}, {"date": "2026-06", "job_seekers": 2.4, "js_female": 6.4, "js_male": 1.3, "inflation": 2.8, "expat_private": 1405016.0, "omani_private": 441737.0, "oil_price": 104.7}, {"date": "2026-07", "job_seekers": 2.4, "js_female": 6.1, "js_male": 1.4, "inflation": 3.15, "expat_private": 1406283.0, "omani_private": 440128.0, "oil_price": 102.0}, {"date": "2026-08", "job_seekers": 2.4, "js_female": 6.0, "js_male": 1.4, "inflation": 3.41, "expat_private": 1408882.0, "omani_private": 445799.0, "oil_price": 79.1}, {"date": "2026-09", "job_seekers": 2.4, "js_female": 6.0, "js_male": 1.4, "inflation": 3.2, "expat_private": 1421478.0, "omani_private": 449631.0, "oil_price": 76.4}, {"date": "2026-10", "job_seekers": 2.3, "js_female": 5.6, "js_male": 1.3, "inflation": 2.9, "expat_private": 1430561.0, "omani_private": 453538.0, "oil_price": 87.8}, {"date": "2026-11", "job_seekers": 2.4, "js_female": 6.0, "js_male": 1.4, "inflation": 2.51, "expat_private": 1437737.0, "omani_private": 461075.0, "oil_price": 114.1}];
+const SRC = [["2022-01", "https://api.ncsi.gov.om/uploads/pdfs/4674/bar_Monthly Statistical Bulletin Jan 2022_489814fc-88d5-4159-a273-e8f2b4c30c26.pdf"], ["2022-02", "https://api.ncsi.gov.om/uploads/pdfs/4689/bar_Monthly Statistica Bulletin Feb 2022_1b94fe06-579d-48e9-845d-51fbfe876782.pdf"], ["2022-03", "https://api.ncsi.gov.om/uploads/pdfs/4708/bar_Monthly Statistical Bulletin Mar 2022_d79e33eb-4bfd-4d2d-94c3-4eef1606cab7.pdf"], ["2022-04", "https://api.ncsi.gov.om/uploads/pdfs/4728/bar_Monthly Statistical Bulletin April 2022_bf3e0f1f-edfc-4087-b1c7-2526b33baa93.pdf"], ["2022-05", "https://api.ncsi.gov.om/uploads/pdfs/4736/bar_Monthly Statistical Bulletin May 2022_f9a1d4a5-9024-4d1a-9b37-c6478dabb424.pdf"], ["2022-06", "https://api.ncsi.gov.om/uploads/pdfs/4767/bar_Monthly Statistical Bulletin Jun 2022_78cf794c-cf24-42c8-9006-a48d334fb01c.pdf"], ["2022-07", "https://api.ncsi.gov.om/uploads/pdfs/4771/bar_Monthly Statistical Bulletin July 2022_1757a72b-6f88-47da-8042-82807b4635c2.pdf"], ["2022-08", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1760421918.pdf"], ["2022-09", "https://api.ncsi.gov.om/uploads/pdfs/4845/bar_Monthly Statistical Bulletin Sep 2022_8cfee0ef-838c-4ee5-9604-84e324dd7673.pdf"], ["2022-10", "https://api.ncsi.gov.om/uploads/pdfs/4825/bar_bar_bar_Monthly Statistica Bulletin Oct 2022_d296715b-d0b6-4a6d-a523-8c4cdce4b030.pdf"], ["2022-11", "https://api.ncsi.gov.om/uploads/pdfs/4848/bar_Monthly Statistical Bulletin Nov 2022_53ccd716-2d9a-45af-9be1-772b965105db.pdf"], ["2022-12", "https://api.ncsi.gov.om/uploads/pdfs/4864/bar_Monthly Statistical Bulletin Dec 2022_d029e4d3-9f62-464e-803c-e021eee4cc16.pdf"], ["2023-01", "https://api.ncsi.gov.om/uploads/pdfs/4884/bar_Monthly Statistical Bulletin Jan 2023_473c6f77-69af-425d-9631-439fb3948ffd.pdf"], ["2023-02", "https://api.ncsi.gov.om/uploads/pdfs/4899/bar_Monthly Statistical Bulletin February 2023_d41e3d36-27db-40d7-a62d-1e6cb18d6b29.pdf"], ["2023-03", "https://api.ncsi.gov.om/uploads/pdfs/4911/bar_Monthly Statistical Bulletin March 2023_f12451e5-e498-480c-9262-dab3e8c6b64a.pdf"], ["2023-04", "https://api.ncsi.gov.om/uploads/pdfs/4918/bar_bar_Monthly Statistical Bulletin April 2023_0e1b09c7-e72b-49f7-b1ea-18af99f47a5c.pdf"], ["2023-05", "https://api.ncsi.gov.om/uploads/pdfs/4937/bar_Monthly Statistical Bulletin May 2023_86063868-0dee-4324-a7c7-867ec2b2e9a1.pdf"], ["2023-06", "https://api.ncsi.gov.om/uploads/pdfs/4952/bar_bar_Monthly Statistica Bulletin June 2023_4c81a245-cffc-4088-9a6f-46f0222e5fd6.pdf"], ["2023-07", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1760419428.pdf"], ["2023-08", "https://api.ncsi.gov.om/uploads/pdfs/4983/bar_Monthly Statistical Bulletin Aug 2023_05e8048f-7816-4507-ad25-849e7debeeb1.pdf"], ["2023-09", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1760417568.pdf"], ["2023-10", "https://api.ncsi.gov.om/uploads/pdfs/5014/bar_bar_Monthly Statistica Bulletin_Oct _2023_a4ffcb88-ad46-4ddf-bbbf-08711a012c77.pdf"], ["2023-11", "https://api.ncsi.gov.om/uploads/pdfs/5024/bar_National Statistical Bulletin November 2023_8e626cd8-b1c9-4700-996e-8642d1da1863.pdf"], ["2023-12", "https://api.ncsi.gov.om/uploads/pdfs/5035/bar_Monthly Statistical Bulletin_December 2023_44efda5b-5163-4764-a2ca-d148de5110c3.pdf"], ["2024-01", "https://api.ncsi.gov.om/uploads/pdfs/5062/bar_Monthly Statistical Bulletin January 2024_bf9e3653-b2f9-4106-9297-1f979f8b44d9.pdf"], ["2024-02", "https://api.ncsi.gov.om/uploads/pdfs/5079/bar_Monthly Statistical Bulletin_fef39be2-c183-4862-a0d3-21ff3e821734.pdf"], ["2024-03", "https://api.ncsi.gov.om/uploads/pdfs/5097/bar_Monthly Statistical Bulletin Mar20242_badf2cc0-a6ba-48f4-81fb-fc6a4f24136b.pdf"], ["2024-04", "https://api.ncsi.gov.om/uploads/pdfs/5103/bar_Monthly Statistical Bulletin April 2024_0a290427-1d22-43d4-961a-4391b1ea0c6a.pdf"], ["2024-05", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1760350361.pdf"], ["2024-06", "https://api.ncsi.gov.om/uploads/pdfs/5140/bar_Monthly Statistical Bulletin Jun 2024_c940ce78-f00e-4714-bf9c-8115a2ce615d.pdf"], ["2024-07", "https://api.ncsi.gov.om/uploads/pdfs/5175/bar_bar_Monthly Statistical Bulletin July 2024_bb6177d8-6fe9-4fcf-855d-dae05748e778.pdf"], ["2024-08", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1760348079.pdf"], ["2024-09", "https://api.ncsi.gov.om/uploads/pdfs/5204/bar_Monthly Statistical Bulletin Sep 2024_c0a6e344-c430-4ec2-bb0d-317150ce3d40.pdf"], ["2024-10", "https://api.ncsi.gov.om/uploads/pdfs/5230/bar_bar_Monthly Statistical Bulletin Oct 2024_5f349c50-8f86-4174-9ca0-2fdad56bfdb2.pdf"], ["2024-11", "https://api.ncsi.gov.om/uploads/pdfs/5245/bar_Monthly Statistical Bulletin_Nov_20242_cf70aee1-8a37-4888-acc7-14d621b7cbdb.pdf"], ["2024-12", "https://api.ncsi.gov.om/uploads/pdfs/5282/bar_24-11-2024 indd-Final_cdbd40be-dccc-446f-8d09-45df7f667403.pdf"], ["2025-01", "https://api.ncsi.gov.om/uploads/pdfs/5287/bar_20-1-2025 indd-Final_afdf97ec-1849-4b7c-8731-36680c9f8160.pdf"], ["2025-02", "https://api.ncsi.gov.om/uploads/pdfs/5305/bar_MSB_FEP2025_3abab594-8747-4cd7-9cf5-7c1693c47dde.pdf"], ["2025-03", "https://api.ncsi.gov.om/uploads/pdfs/5325/bar_27-3-2025 indd-Final_a31e78d6-40cf-4a4c-8ee3-b6273694c293.pdf"], ["2025-04", "https://api.ncsi.gov.om/uploads/pdfs/5341/bar_4 2025_375e4467-9c99-4380-8546-55d0e61dd3ba.pdf"], ["2025-05", "https://api.ncsi.gov.om/uploads/pdfs/5351/bar_20-5-2025 May_351916a1-6d99-4a83-8800-199f61664c63.pdf"], ["2025-06", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1759644658.pdf"], ["2025-07", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1759646289.pdf"], ["2025-08", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1759648966.pdf"], ["2025-09", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdf1758533607.pdf"], ["2025-10", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdfar1761108337.pdf"], ["2025-11", "https://api.ncsi.gov.om/uploads/pdfs/publicationpdfar1764140164.pdf"], ["2025-12", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin___december_2025_ar_1766561896.pdf"], ["2026-01", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin___january_2026_ar_1779371510.pdf"], ["2026-02", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin___february_2026_ar_1772422822.pdf"], ["2026-03", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__march_2026_ar_1774945167.pdf"], ["2026-04", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__april_2026_ar_1777279015.pdf"], ["2026-05", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__may_2026_ar_1780476675.pdf"], ["2026-06", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin___june2026_ar_1782978021.pdf"], ["2026-07", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin___july_2026_ar_1784544520.pdf"], ["2026-08", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin___august_2026_ar_1787557374.pdf"], ["2026-09", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__september_2026_ar_1790489778.pdf"], ["2026-10", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__october_2026_ar_1792489912.pdf"], ["2026-11", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_ar_1796027222.pdf"], ["2026-12", "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__december_2026_ar_1798352720.pdf"]];
+const DEMO = C.demo(), store = {}, lags = {};
+C.ENT.forEach(e => { store[e.id] = { rows: DEMO[e.id], src: 'demo', missing: [] }; lags[e.id] = e.lag; });
+let P = null, EV = null, SH = null;
+
+/* ---------- tabs & flow ---------- */
+const TABS = [['data', '١ البيانات'], ['panel', '٢ التكامل'], ['models', '٣ النماذج الخمسة'], ['shap', '٤ التفسير SHAP'], ['ablation', '٥ تجربة الإزالة'], ['cohort', '٦ الإسقاط حتى 22 عاماً']];
+$('tabs').innerHTML = TABS.map(([id, n]) => `<a href="#${id}" data-t="${id}">${n}</a>`).join('');
+$('flow').innerHTML = `<div class="ents">${C.ENT.map(e => `<i style="background:${e.color}">${e.short}</i>`).join('')}</div>
+<span class="ar">←</span><button class="st" data-go="data"><b>قناة التكامل</b><span>المنصة الوطنية للتكامل (النقل والاتصالات)</span></button>
+<span class="ar">←</span><button class="st" data-go="panel"><b>اللوحة الموحدة</b><span>شهرية، بلا تسرّب للمستقبل</span></button>
+<span class="ar">←</span><button class="st" data-go="models"><b>خمسة نماذج</b><span>من شهر إلى 12 شهراً</span></button>
+<span class="ar">←</span><button class="st" data-go="shap"><b>SHAP والإزالة</b><span>لماذا؟ وهل يفيد التكامل؟</span></button>
+<span class="ar">←</span><button class="st" data-go="cohort"><b>تدفق الأفواج</b><span>حتى 22 عاماً</span></button>`;
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => location.hash = b.dataset.go));
+function route() {
+  const id = TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'data';
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.t === id));
+  document.querySelectorAll('.flow .st').forEach(b => b.classList.toggle('on', b.dataset.go === id || (id === 'ablation' && b.dataset.go === 'shap')));
+  if (id === 'panel') renderPanel();
+  if (id === 'cohort') runCohort();
+  if (id === 'models' || id === 'shap') requestAnimationFrame(() => { if (EV) { drawPred(); } });
+}
+addEventListener('hashchange', route);
+
+/* ---------- 1. boxes ---------- */
+const HARM = ['تعريف موحد لـ«الباحث عن عمل» بين الجهات', 'رموز محافظات وولايات موحدة', 'تصنيف المهن الدولي ISCO-08', 'تصنيف التعليم الدولي ISCED 2011', 'صيغة تاريخ موحدة (YYYY-MM)', 'مفتاح ربط مشفّر للأفراد (للمسار الفردي فقط)'];
+function renderBoxes() {
+  $('boxes').innerHTML = C.ENT.map(e => {
+    const s = store[e.id], last = s.rows.slice(-3), cols = [e.annual ? 'year' : 'date', ...e.fields.map(f => f.k)].slice(0, 4);
+    const pill = s.src === 'none' ? '<span class="pill warn">غير منشورة: تحتاج طلباً رسمياً</span>' : s.missing.length && s.src === 'upload' ? `<span class="pill warn">ينقصه: ${esc(s.missing.join('، '))}</span>` : s.src === 'demo' ? '<span class="pill demo">بيانات تجريبية</span>' : s.src === 'real' ? '<span class="pill ok">بيانات حقيقية مفتوحة</span>' : '<span class="pill ok">بيانات مرفوعة</span>';
+    return `<div class="box" style="border-top-color:${e.color}">
+<h3>${e.name}</h3>
+<div class="meta"><span>الدورية: ${e.freq}</span>·<label>تأخر النشر <input type="number" min="0" max="12" class="lagin" id="lag_${e.id}" value="${lags[e.id]}"> شهر</label>${pill}</div>
+<p class="note" style="margin:0">${e.note}</p>
+<ul class="fl">${e.fields.map(f => `<li class="${f.target ? 't' : ''}" style="${s.src !== 'demo' && s.rows.length && !(f.k in (s.rows.at(-1) || {})) ? 'opacity:.45' : ''}"><span>${f.l} <span class="note">(${f.u})</span></span><code>${f.k}</code></li>`).join('')}</ul>
+<div class="row"><label class="btn file">رفع ملف CSV<input type="file" accept=".csv,text/csv" data-up="${e.id}"></label><button class="btn ghost" data-tpl="${e.id}">نسخ القالب</button>${s.src !== 'demo' ? `<button class="btn ghost" data-demo="${e.id}">استعادة التجريبية</button>` : ''}</div>
+<div class="scroll"><table class="mini"><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${last.map(r => `<tr>${cols.map(c => `<td class="num">${esc(r[c] ?? '')}</td>`).join('')}</tr>`).join('')}</table></div>
+<p class="note" style="margin:0">${fmt(s.rows.length)} صفاً</p></div>`;
+  }).join('') + `<div class="box" style="border-top-color:#6B7580">
+<h3>وزارة النقل والاتصالات وتقنية المعلومات</h3>
+<div class="meta"><span class="pill">قناة التكامل، لا مصدر متغيرات</span></div>
+<p class="note" style="margin:0">لا تضيف متغيراً إلى النموذج: عبر المنصة الوطنية للتكامل الإلكتروني تمر بيانات الجهات الخمس. وقبل الدمج يجب التحقق من التكامل الدلالي، أي أن الجهات تفهم البيانات بالمعنى نفسه:</p>
+<div>${HARM.map((h, i) => `<label class="chk"><input type="checkbox" id="harm${i}"> ${h}</label>`).join('')}</div>
+<p style="margin:0"><b id="harmn"></b></p></div>`;
+  harmCount();
+}
+function harmCount() { const n = HARM.filter((_, i) => $('harm' + i)?.checked).length; $('harmn').textContent = `جاهزية التكامل الدلالي: ${n} من ${HARM.length}`; }
+$('boxes').addEventListener('change', async ev => {
+  const t = ev.target;
+  if (t.id?.startsWith('harm')) return harmCount();
+  if (t.classList.contains('lagin')) { lags[t.id.slice(4)] = Math.max(0, +t.value || 0); P = null; return; }
+  if (t.dataset.up) {
+    const e = C.ENT.find(x => x.id === t.dataset.up), f = t.files[0]; if (!f) return;
+    try { const { rows, missing } = C.parseCSV(await f.text(), e); store[e.id] = { rows, src: 'upload', missing }; P = null; EV = null; msg(`رُفع ملف «${f.name}» إلى صندوق ${e.short}: ${rows.length} صفاً.`); }
+    catch (err) { msg('تعذّر قراءة الملف: ' + err.message); }
+    renderBoxes(); badge();
+  }
+});
+$('boxes').addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.tpl) { const e = C.ENT.find(x => x.id === b.dataset.tpl), txt = C.template(e);
+    try { await navigator.clipboard.writeText(txt); msg(`نُسخ قالب ${e.short}: الصف الأول أسماء الأعمدة، والصفوف التالية لكل ${e.annual ? 'سنة' : 'شهر'}.`); }
+    catch { msg('لم يسمح المتصفح بالنسخ. القالب: ' + txt.replace('\n', ' ⏎ ')); } }
+  if (b.dataset.demo) { store[b.dataset.demo] = { rows: DEMO[b.dataset.demo], src: 'demo', missing: [] }; P = null; EV = null; renderBoxes(); badge(); }
+});
+const msg = t => $('copymsg').textContent = t;
+function loadReal() {
+  store.ncsi = { rows: REAL.map(r => ({ date: r.date, job_seekers: r.job_seekers, inflation: r.inflation })), src: 'real', missing: [] };
+  store.mol = { rows: REAL.map(r => ({ date: r.date, expat_private: r.expat_private, omani_private: r.omani_private })), src: 'real', missing: [] };
+  store.eco = { rows: REAL.map(r => ({ date: r.date, oil_price: r.oil_price })), src: 'real', missing: [] };
+  store.spf = { rows: [], src: 'none', missing: [] }; store.moe = { rows: [], src: 'none', missing: [] };
+  Object.assign(lags, { ncsi: 1, mol: 1, eco: 1 }); $('test').value = '12'; $('refit').value = '3';
+  P = null; EV = null; SH = null; renderBoxes(); badge(); $('realbtn').hidden = true; $('demobtn').hidden = false;
+  msg('حُمّلت البيانات الحقيقية: معدل الباحثين عن عمل والتضخم والعاملون الوافدون والعُمانيون في القطاع الخاص وسعر النفط، من يناير 2022 إلى نوفمبر 2026.');
+}
+function loadDemo() { C.ENT.forEach(e => { store[e.id] = { rows: DEMO[e.id], src: 'demo', missing: [] }; lags[e.id] = e.lag; }); $('test').value = '24'; $('refit').value = '6'; P = null; EV = null; SH = null; renderBoxes(); badge(); $('realbtn').hidden = false; $('demobtn').hidden = true; msg('عادت المنصة إلى البيانات التجريبية.'); }
+$('realbtn').addEventListener('click', loadReal); $('demobtn').addEventListener('click', loadDemo);
+$('srclist').innerHTML = SRC.map(([m, u]) => `<li><a href="${esc(u.replace(/ /g, '%20'))}" target="_blank" rel="noopener">النشرة الإحصائية الشهرية ${m}</a></li>`).join('');
+function badge() { const up = C.ENT.filter(e => store[e.id].src === 'upload').length, b = $('badge');
+  const rl = C.ENT.filter(e => store[e.id].src === 'real').length;
+  b.textContent = rl ? 'تعمل ببيانات حقيقية مفتوحة من المركز الوطني للإحصاء والمعلومات (59 شهراً)' : up === 0 ? 'تعمل الآن ببيانات تجريبية مصطنعة' : up === C.ENT.length ? 'تعمل ببيانات مرفوعة من الجهات الخمس' : `بيانات مرفوعة من ${up} جهات، والباقي تجريبي`; b.classList.toggle('real', rl > 0 || up === C.ENT.length); }
+
+/* ---------- charts ---------- */
+function lineChart(svg, labels, series, opt = {}) {
+  const W = svg.clientWidth || 800, H = svg.clientHeight || 320, m = { l: 64, r: 14, t: 12, b: 34 };
+  const all = series.flatMap(s => s.data.filter(v => v != null && !isNaN(v)));
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const X = i => m.l + (W - m.l - m.r) * (labels.length === 1 ? 0.5 : i / (labels.length - 1)), Yp = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Yp(v); g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${m.l - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${fmt(v)}</text>`; }
+  const step = Math.ceil(labels.length / Math.max(2, Math.floor((W - 80) / 70)));
+  labels.forEach((l, i) => { if (i % step === 0 || i === labels.length - 1) g += `<text x="${X(i)}" y="${H - 10}" text-anchor="${i === labels.length - 1 ? 'end' : i === 0 ? 'start' : 'middle'}" font-size="11" fill="currentColor" opacity=".7">${esc(l)}</text>`; });
+  for (const s of series) { let d = '', on = false; s.data.forEach((v, i) => { if (v == null || isNaN(v)) { on = false; return; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yp(v).toFixed(1); on = true; });
+    g += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w || 2}" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`; }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.direction = 'ltr'; svg.innerHTML = g;
+}
+const redraws = new Map(), ro = new ResizeObserver(es => es.forEach(e => redraws.get(e.target)?.()));
+const bind = (svg, fn) => { if (!redraws.has(svg)) ro.observe(svg); redraws.set(svg, fn); fn(); };
+
+/* ---------- 2. panel ---------- */
+function ensureP() { if (!P) P = C.integrate(store, lags); return P; }
+function renderPanel() {
+  ensureP();
+  $('cov').innerHTML = '<tr><th>الجهة</th><th>الدورية</th><th>الصفوف</th><th>من</th><th>إلى</th><th>تأخر النشر</th><th>المصدر</th></tr>' + P.coverage.map(c => { const e = C.ENT.find(x => x.id === c.id);
+    return `<tr><td><span style="color:${e.color}">■</span> ${e.short}</td><td>${e.freq}</td><td class="num">${fmt(c.rows)}</td><td class="num">${esc(c.from ?? '')}</td><td class="num">${esc(c.to ?? '')}</td><td class="num">${lags[e.id]}</td><td>${store[e.id].src === 'demo' ? 'تجريبي' : 'مرفوع'}</td></tr>`; }).join('');
+  bind($('ych'), () => lineChart($('ych'), P.dates, [{ data: P.y, c: '#1F3864', w: 2.5 }]));
+  $('drop').textContent = C.ENT.some(e => store[e.id].src !== 'demo') && P.dropped.length ? 'متغيرات غير متاحة أو قصيرة السلسلة واستُبعدت من النموذج: ' + P.dropped.join('، ') + '.' : '';
+  const cols = P.feats.slice(0, 8), rows = P.dates.map((d, i) => i).slice(-12);
+  $('ptab').innerHTML = `<tr><th>الشهر</th><th>الباحثون عن عمل</th>${cols.map(f => `<th style="color:${GCOL[f.group]}">${esc(f.name)}</th>`).join('')}</tr>` +
+    rows.map(i => `<tr><td class="num">${P.dates[i]}</td><td class="num">${fmt(P.y[i])}</td>${cols.map(f => `<td class="num">${fmt(f.arr[i], 1)}</td>`).join('')}</tr>`).join('');
+}
+
+/* ---------- 3. models ---------- */
+const opts = () => ({ h: +$('h').value, test: +$('test').value, refit: +$('refit').value });
+$('run').addEventListener('click', () => {
+  $('runmsg').textContent = 'جارٍ تدريب النماذج الخمسة وتقييمها…'; $('run').disabled = true;
+  setTimeout(() => {
+    try { ensureP(); EV = C.evaluate(P, opts()); SH = null; renderRes(); drawPred(); computeShap(); $('runmsg').textContent = `اكتمل التقييم على ${EV.actual.length} شهراً.`; }
+    catch (err) { $('runmsg').textContent = 'تعذّر التشغيل: ' + err.message; }
+    $('run').disabled = false;
+  }, 30);
+});
+function renderRes() {
+  const r = EV.res, best = MOD.slice().sort((a, b) => r[a.k].mae - r[b.k].mae);
+  $('res').innerHTML = '<tr><th>الترتيب</th><th>النموذج</th><th>النوع</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr>' +
+    best.map((m, i) => `<tr class="${i === 0 ? 'best' : ''}"><td class="num">${i + 1}</td><td>${m.n}</td><td><span class="kind ${m.ml ? 'ml' : ''}">${m.kind}</span></td><td class="num">${fmt(r[m.k].mae)}</td><td class="num">${fmt(r[m.k].rmse)}</td><td class="num">${fmt(r[m.k].mape, 2)}%</td></tr>`).join('');
+  const b = best[0], pv = p => p < 0.001 ? '&lt; 0.001' : fmt(p, 3);
+  const bs = best.find(m => !m.ml && m.k !== 'naive'), bm = best.find(m => m.ml);
+  const t1 = b.k !== 'naive' ? C.dm(EV.actual, r[b.k].pred, r.naive.pred, opts().h) : null, t2 = C.dm(EV.actual, r[bm.k].pred, r[bs.k].pred, opts().h);
+  const sig = t => t.p < 0.05 ? '<b>دال إحصائياً</b>' : 'غير دال إحصائياً';
+  $('dm').innerHTML = `اختبار ديبولد–ماريانو: ${t1 ? `تفوّق «${b.n}» على خط الأساس ${sig(t1)} (p = ${pv(t1.p)})؛ ` : ''}والفرق بين أفضل نموذج تعلم آلة («${bm.n}») وأفضل نموذج إحصائي («${bs.n}») ${sig(t2)} (p = ${pv(t2.p)}).`;
+  $('tog').innerHTML = MOD.map(m => `<label><input type="checkbox" id="tg_${m.k}" ${['naive', b.k, bs.k].includes(m.k) ? 'checked' : ''}><span style="color:${m.c}">■</span> ${m.n}</label>`).join('');
+  $('tog').onchange = drawPred;
+}
+function drawPred() {
+  if (!EV || !$('pch').clientWidth) return;
+  bind($('pch'), () => lineChart($('pch'), EV.idxs.map(i => P.dates[i]), [{ data: EV.actual, c: 'currentColor', w: 3 }, ...MOD.filter(m => $('tg_' + m.k)?.checked).map(m => ({ data: EV.res[m.k].pred, c: m.c, dash: !m.ml && m.k !== 'gb' }))]));
+}
+
+/* ---------- 4. SHAP ---------- */
+function computeShap() {
+  const D = EV.D, X = EV.idxs.map(D.row), r = C.ENT; const tr = []; for (let i = 20; i < EV.idxs[0] - opts().h; i += 4) { const x = D.row(i); if (x.every(v => !isNaN(v))) tr.push(x); }
+  SH = { X, vals: C.shap(EV.finalGB, X, tr.slice(-12), 30), D };
+  const p = D.names.length, imp = D.names.map((n, j) => ({ n, g: D.grp[j], v: SH.vals.reduce((s, r) => s + Math.abs(r[j]), 0) / SH.vals.length })).sort((a, b) => b.v - a.v).slice(0, 12);
+  const mx = imp[0].v || 1;
+  $('gkey').innerHTML = Object.keys(GCOL).map(g => `<span><b style="background:${GCOL[g]}"></b>${GNAME[g]}</span>`).join('');
+  $('gimp').innerHTML = imp.map(x => `<div class="bar"><span>${esc(x.n)}</span><span class="tr"><i style="width:${100 * x.v / mx}%;background:${GCOL[x.g]}"></i></span><span class="v">${fmt(x.v)}</span></div>`).join('');
+  $('lm').innerHTML = EV.idxs.map((i, a) => `<option value="${a}">${P.dates[i]}</option>`).join('');
+  const jul = EV.idxs.findIndex(i => P.dates[i].endsWith('-07')); $('lm').value = jul >= 0 ? jul : 0; local();
+  $('shapmsg').textContent = `محسوبة على ${SH.X.length} شهراً من فترة الاختبار، لأفق ${opts().h} شهر. يتنبأ النموذج بالتغيّر في المؤشر، فالقيم بوحدة المؤشر نفسه (شخص في البيانات التجريبية، ونقطة مئوية في البيانات الحقيقية).`;
+}
+function local() {
+  if (!SH) return; const a = +$('lm').value, v = SH.vals[a], D = SH.D;
+  const top = D.names.map((n, j) => ({ n, g: D.grp[j], v: v[j] })).sort((x, y) => Math.abs(y.v) - Math.abs(x.v)).slice(0, 8), mx = Math.abs(top[0].v) || 1;
+  $('limp').innerHTML = top.map(x => `<div class="bar"><span>${esc(x.n)}</span><span class="tr"><i class="${x.v < 0 ? 'neg' : 'pos'}" style="width:${50 * Math.abs(x.v) / mx}%;background:${GCOL[x.g]}"></i></span><span class="v">${x.v > 0 ? '+' : ''}${fmt(x.v)}</span></div>`).join('');
+  const i = EV.idxs[a]; $('lnote').textContent = `في ${P.dates[i]}: العمود المتجه إلى اليمين من الخط الأوسط يرفع التنبؤ، والمتجه إلى اليسار يخفضه. الفعلي ${fmt(EV.actual[a])}، وتنبؤ XGBoost ${fmt(EV.res.gb.pred[a])}.`;
+}
+$('lm').addEventListener('change', local);
+
+/* ---------- 5. ablation ---------- */
+$('runab').addEventListener('click', () => {
+  $('abmsg').textContent = 'جارٍ بناء النموذج خمس مرات…'; $('runab').disabled = true;
+  setTimeout(() => {
+    ensureP(); const A = C.ablation(P, opts()), mx = Math.max(...A.map(a => a.mae)), base = A[0].mae;
+    $('abbars').innerHTML = A.map((a, i) => { const g = a.groups.at(-1); const lab = i === 0 ? 'الإحصاء وحده (مصدر واحد)' : '+ ' + GNAME[g];
+      return `<div class="bar"><span>${lab}</span><span class="tr"><i style="width:${100 * a.mae / mx}%;background:${GCOL[g]}"></i></span><span class="v">${fmt(a.mae)}</span></div>`; }).join('');
+    const last = A.at(-1).mae, imp = 100 * (base - last) / base;
+    const realNote = store.ncsi.src === 'real' ? ' في البيانات الحقيقية المفتوحة لا تتوفر إلا مؤشرات عامة؛ أما السجلات الإدارية التفصيلية (الشواغر والتعيينات وإنهاء الخدمة والخريجون) فغير منشورة، وهي ما تحتاج الدراسة إلى الحصول عليه لاختبار الفرضية اختباراً كاملاً.' : '';
+    $('abtxt').innerHTML = (imp > 0 ? `انخفض متوسط الخطأ المطلق من <b>${fmt(base)}</b> بمصدر واحد إلى <b>${fmt(last)}</b> بالبيانات المتكاملة، أي تحسن بنسبة <b>${fmt(imp, 1)}%</b>. هذه هي الإشارة التقنية التي تختبر منطق الفرضية الأولى.` : `لم تتحسن الدقة بإضافة الجهات، بل ارتفع الخطأ بنسبة ${fmt(-imp, 1)}%، وهي نتيجة تضع منطق الفرضية الأولى موضع المساءلة بالبيانات المتاحة.`) + realNote;
+    $('abmsg').textContent = `أفق ${opts().h} شهر، نموذج XGBoost.`; $('runab').disabled = false;
+  }, 30);
+});
+
+/* ---------- 6. cohort ---------- */
+const GR = Math.round(876117 / 12);
+const CIN = {
+  gin: Array.from({ length: 12 }, (_, i) => [`g${i + 1}`, `الصف ${i + 1}`, GR]),
+  ain: [...Array.from({ length: 6 }, (_, i) => [`a${i}`, `عمر ${i} ${i === 1 ? 'سنة' : 'سنوات'}`, 74000]), ['births', 'المواليد السنوية المتوقعة (2027 فصاعداً)', 74000]],
+  hin: [['d1', 'دبلوم: السنة 1', 11000], ['d2', 'دبلوم: السنة 2', 10500], ['b1', 'بكالوريوس داخلي: 1', 25000], ['b2', 'بكالوريوس داخلي: 2', 24500], ['b3', 'بكالوريوس داخلي: 3', 24000], ['b4', 'بكالوريوس داخلي: 4', 23500], ['x1', 'مبتعثون/خارج: 1', 5200], ['x2', 'مبتعثون/خارج: 2', 5100], ['x3', 'مبتعثون/خارج: 3', 5000], ['x4', 'مبتعثون/خارج: 4', 4900]],
+  rin: [['promo', 'الترفيع بين الصفوف %', 99], ['enrol', 'الالتحاق بالصف الأول %', 98], ['pass', 'النجاح في الدبلوم العام %', 92], ['heIn', 'الالتحاق بالتعليم العالي داخلياً %', 55], ['heAbroad', 'الدراسة في الخارج %', 8], ['dipShare', 'حصة الدبلوم من الداخلي %', 30], ['dipCompl', 'إكمال الدبلوم %', 80], ['bacCompl', 'إكمال البكالوريوس %', 82]],
+  din: [['jobs', 'الوظائف المتاحة للعُمانيين سنوياً', 60000], ['growth', 'نمو الطلب السنوي %', 1]],
+};
+const SPEC = [['بدون مؤهل جامعي', null, 40], ['الهندسة والتقنية', 22, 16], ['الأعمال والإدارة', 28, 14], ['التعليم', 12, 6], ['الصحة', 10, 9], ['العلوم الإنسانية والاجتماعية', 18, 7], ['العلوم الطبيعية والزراعة', 10, 8]];
+for (const [box, list] of Object.entries(CIN)) $(box).innerHTML = list.map(([id, l, v]) => `<label class="f">${l}<input type="number" id="c_${id}" value="${v}" min="0"></label>`).join('');
+$('spt').innerHTML = '<tr><th>المجال</th><th>حصة من الخريجين %</th><th>حصة من الطلب %</th></tr>' + SPEC.map(([n, s, d], i) => `<tr><td>${n}</td><td>${s == null ? '—' : `<input type="number" id="ss${i}" value="${s}">`}</td><td><input type="number" id="sd${i}" value="${d}"></td></tr>`).join('');
+const cv = id => +$('c_' + id).value || 0;
+const SCEN = { base: { heIn: 55, heAbroad: 8, ss: [22, 28, 12, 10, 18, 10] }, abroad: { heIn: 50, heAbroad: 15, ss: [22, 28, 12, 10, 18, 10] }, stem: { heIn: 55, heAbroad: 8, ss: [32, 22, 9, 14, 12, 11] } };
+$('scen').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const s = SCEN[b.dataset.s];
+  $('c_heIn').value = s.heIn; $('c_heAbroad').value = s.heAbroad; s.ss.forEach((v, i) => $('ss' + (i + 1)).value = v);
+  document.querySelectorAll('#scen button').forEach(x => x.classList.toggle('on', x === b)); runCohort(); });
+document.querySelector('#cohort').addEventListener('input', ev => { if (ev.target.matches('input[type=number]')) runCohort(); });
+function runCohort() {
+  const pr = k => cv(k) / 100;
+  const R = C.cohort({ year: 2026, grades: CIN.gin.map(x => cv(x[0])), ages: CIN.ain.slice(0, 6).map(x => cv(x[0])), births: cv('births'), heDip: [cv('d1'), cv('d2')], heBac: [cv('b1'), cv('b2'), cv('b3'), cv('b4')], heAb: [cv('x1'), cv('x2'), cv('x3'), cv('x4')],
+    promo: pr('promo'), enrol: pr('enrol'), pass: pr('pass'), heIn: pr('heIn'), heAbroad: pr('heAbroad'), dipShare: pr('dipShare'), dipCompl: pr('dipCompl'), bacCompl: pr('bacCompl') });
+  R.forEach(r => { r.total = r.school + r.diploma + r.bachelor + r.abroad; r.demand = cv('jobs') * (1 + cv('growth') / 100) ** (r.k - 1); r.gap = r.total - r.demand; });
+  bind($('cch'), () => stack($('cch'), R));
+  $('clg').innerHTML = [['بعد المدرسة (عمر 18)', '#8a94a6'], ['دبلوم (19 إلى 20)', '#3A5A94'], ['بكالوريوس داخلي (21 إلى 22)', '#1F3864'], ['خارج السلطنة', '#D7B543'], ['الطلب المتوقع', '#b03030']].map(([n, c]) => `<span style="--c:${c}">${n}</span>`).join('');
+  $('ctab').innerHTML = '<tr><th>السنة</th><th>بعد كم عاماً</th><th>بعد المدرسة</th><th>دبلوم</th><th>بكالوريوس داخلي</th><th>خارج السلطنة</th><th>الإجمالي</th><th>الطلب</th><th>الفائض (+) / العجز (−)</th></tr>' +
+    R.map(r => `<tr><td class="num">${r.year}</td><td class="num">${r.k}</td><td class="num">${fmt(r.school)}</td><td class="num">${fmt(r.diploma)}</td><td class="num">${fmt(r.bachelor)}</td><td class="num">${fmt(r.abroad)}</td><td class="num"><b>${fmt(r.total)}</b></td><td class="num">${fmt(r.demand)}</td><td class="num ${r.gap > 0 ? 'neg' : 'pos'}">${r.gap > 0 ? '+' : ''}${fmt(r.gap)}</td></tr>`).join('');
+  const PER = [[1, 5, 'خلال 1 إلى 5 أعوام'], [6, 12, 'خلال 6 إلى 12 عاماً'], [13, 22, 'خلال 13 إلى 22 عاماً']];
+  const ssum = SPEC.slice(1).reduce((s, _, i) => s + (+$('ss' + (i + 1)).value || 0), 0) || 1, dsum = SPEC.reduce((s, _, i) => s + (+$('sd' + i).value || 0), 0) || 1;
+  $('sgap').innerHTML = '<tr><th>المجال</th>' + PER.map(p => `<th>${p[2]}: العرض</th><th>الطلب</th><th>الفجوة</th>`).join('') + '</tr>' + SPEC.map(([nm], i) => '<tr><td>' + nm + '</td>' + PER.map(([a, b]) => {
+    const rs = R.filter(r => r.k >= a && r.k <= b), he = rs.reduce((s, r) => s + r.diploma + r.bachelor + r.abroad, 0), sc = rs.reduce((s, r) => s + r.school, 0), dem = rs.reduce((s, r) => s + r.demand, 0);
+    const sup = i === 0 ? sc : he * (+$('ss' + i).value || 0) / ssum, d = dem * (+$('sd' + i).value || 0) / dsum, g = sup - d;
+    return `<td class="num">${fmt(sup)}</td><td class="num">${fmt(d)}</td><td class="num ${g > 0 ? 'neg' : 'pos'}">${g > 0 ? '+' : ''}${fmt(g)}</td>`; }).join('') + '</tr>').join('');
+}
+function stack(svg, R) {
+  const W = svg.clientWidth || 800, H = svg.clientHeight || 340, m = { l: 64, r: 10, t: 26, b: 40 }, n = R.length;
+  const hi = Math.max(...R.map(r => Math.max(r.total, r.demand))) * 1.1, bw = (W - m.l - m.r) / n;
+  const X = i => m.l + bw * i, Yp = v => m.t + (H - m.t - m.b) * (1 - v / hi);
+  let g = '';
+  [[12, 12, 'نهاية المدرسة'], [13, 14, 'الدبلوم'], [15, 16, 'البكالوريوس'], [17, 22, 'أطفال اليوم ومواليد قادمون']].forEach(([a, b, l], j) => { const i0 = R.findIndex(r => r.k === a), i1 = R.findIndex(r => r.k === b);
+    g += `<rect x="${X(i0)}" y="${m.t - 20}" width="${bw * (i1 - i0 + 1)}" height="${H - m.b - m.t + 20}" fill="#D7B543" opacity="${j % 2 ? .07 : .14}"/><text x="${X(i0) + bw * (i1 - i0 + 1) / 2}" y="${m.t - 7}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75">${l}</text>`; });
+  for (let k = 0; k <= 4; k++) { const v = hi * k / 4, y = Yp(v); g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${m.l - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${fmt(v)}</text>`; }
+  R.forEach((r, i) => { let y0 = 0; [['school', '#8a94a6'], ['diploma', '#3A5A94'], ['bachelor', '#1F3864'], ['abroad', '#D7B543']].forEach(([k, c]) => { const y1 = y0 + r[k]; g += `<rect x="${X(i) + bw * .15}" y="${Yp(y1)}" width="${bw * .7}" height="${Math.max(0, Yp(y0) - Yp(y1))}" fill="${c}"/>`; y0 = y1; });
+    if (i % Math.ceil(n / Math.max(1, Math.floor((W - 80) / 46))) === 0) g += `<text x="${X(i) + bw / 2}" y="${H - 22}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75">${r.year}</text><text x="${X(i) + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">+${r.k}</text>`; });
+  g += `<path d="${R.map((r, i) => (i ? 'L' : 'M') + (X(i) + bw / 2) + ' ' + Yp(r.demand)).join('')}" fill="none" stroke="#b03030" stroke-width="2.5"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.direction = 'ltr'; svg.innerHTML = g;
+}
+
+renderBoxes(); badge(); route();
+}
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
