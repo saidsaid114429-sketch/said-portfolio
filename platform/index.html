@@ -57,7 +57,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu
 <div class="wrap">
 <h1>منصة النموذج التنبؤي التطبيقي</h1>
 <p>المسار الإداري: مؤشر وطني مركّب من سجلات الجهات الحكومية الست، وخمسة نماذج تتنافس على التنبؤ، وإسقاط الخريجين حتى 22 عاماً.</p>
-<a href="../#thesis" style="display:inline-block;color:#d7b543;font-weight:600;text-decoration:none;margin:0 0 6px">→ العودة إلى المحفظة الإلكترونية</a><br><span class="badge" id="badge">تعمل الآن ببيانات تجريبية مصطنعة</span>
+<a href="../#platform" style="display:inline-block;color:#d7b543;font-weight:600;text-decoration:none;margin:0 0 6px">→ العودة إلى المحفظة الإلكترونية</a><br><span class="badge" id="badge">تعمل الآن ببيانات تجريبية مصطنعة</span>
 <div class="flow" id="flow"></div>
 </div>
 </header>
@@ -188,6 +188,84 @@ td.neg{color:#b03030}td.pos{color:#2c5aa0}
 <div class="card scroll" style="margin-top:12px"><h3 style="font-size:17px;margin-bottom:4px">الفجوة حسب المجال: العرض مقابل الطلب</h3><p class="note" style="margin:0 0 8px">الأحمر فائض: خريجون لا تقابلهم وظائف متوقعة. الأزرق عجز: وظائف قد تحتاج إلى عمالة وافدة.</p><table id="sgap"></table></div>
 <div class="card scroll" style="margin-top:12px"><h3 style="font-size:17px;margin-bottom:8px">الداخلون إلى سوق العمل والفجوة مع الطلب، سنة بسنة</h3><table id="ctab"></table></div>
 <p class="note">كل الأرقام الافتراضية في هذا التبويب تجريبية، ما عدا إجمالي طلبة المدارس (876,117 طالباً في 2026/2027) الذي وُزّع بالتساوي على الصفوف. الإسقاط مشروط بافتراضاته ويتسع هامش عدم اليقين فيه كلما طال الأفق.</p>
+</section>
+
+<style>
+.lp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:14px 0}
+.lp-kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c,var(--gold2));border-radius:12px;padding:12px 14px}
+.lp-kpi b{display:block;font:700 26px/1.2 "Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.lp-kpi span{font-size:13px;color:var(--mut)}
+.lp-kpi small{display:block;font-size:12px;margin-top:4px;color:var(--mut)}
+.lp-loopwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:860px){.lp-loopwrap{grid-template-columns:minmax(0,1fr)}}
+.lp-loop{width:100%;height:auto;display:block;max-width:560px;margin:auto}
+.lp-loop .nd{cursor:pointer}.lp-loop .nd:focus-visible circle{stroke:var(--gold2);stroke-width:5}
+.lp-loop text{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+.lp-sub{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.lp-sub button{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:600;cursor:pointer}
+.lp-sub button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lp-sub button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;background:var(--c)}
+.lp-dash{border-top:6px solid var(--c);}
+.lp-dash h3{font-size:22px}
+.lp-msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:8px}
+.lp-msg{border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--soft);font-size:15px}
+.lp-msg .to{font-size:12px;font-weight:700;color:var(--mut);display:block;margin-bottom:2px}
+.lp-msg.warn{border-inline-start-color:#b03030}
+.lp-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px}
+.lp-tag.s{background:#f9d6d6;color:#8a2525}.lp-tag.d{background:#d6e4f9;color:#1f3f7a}.lp-tag.b{background:var(--soft);color:var(--mut)}
+.lp-h4{font-size:17px;margin:16px 0 8px;font-family:"Noto Kufi Arabic",sans-serif}
+.lp-sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:end}
+.lp-sim output{font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.lp-edit input{width:88px!important;min-height:32px!important}
+.lp-demo{display:inline-block;background:#f6ecc8;color:#6b5410;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-inline-start:6px}
+.lp-real{display:inline-block;background:#d5f0e0;color:#1d5e3a;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-inline-start:6px}
+#loop th,#loop td{white-space:normal}#loop td.num{white-space:nowrap}
+.lp-src{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+</style>
+<section id="loop">
+<h2>٧ · حلقة القرار: لوحة لكل جهة</h2>
+<p class="lead">كل جهة تُدخل بياناتها، والمنصة تقيس الفجوة حبة حبة، ثم ترجع لكل جهة «رسائل» فيها ما يخصها من الأرقام والاستشراف وما تحتاجه من الجهات الأخرى. اضغط على أي جهة في الدائرة لفتح لوحتها. وفي الأسفل محاكي «ماذا لو» يغيّر نتائج اللوحات الست معًا.</p>
+<div class="card" style="border-inline-start:6px solid var(--gold2);margin-bottom:14px">
+<b>حالة البيانات:</b> مؤشرات المركز الوطني للإحصاء في لوحته حقيقية من نشراته الشهرية<span class="lp-real">حقيقي</span>. أما بيانات التخصصات والقطاعات والمحافظات والاستيعاب فتجريبية مصطنعة بقيم معقولة<span class="lp-demo">تجريبي</span>، تُستبدل بالأرقام الرسمية من جدول «بيانات اللوحات» في آخر الصفحة، فتتحدث كل النتائج تلقائيًا.
+</div>
+<div class="lp-loopwrap">
+<svg class="lp-loop" id="lpLoop" viewBox="0 0 560 520" role="group" aria-label="دائرة الجهات الست وتبادل البيانات بينها"></svg>
+<div>
+<div class="lp-kpis" id="lpTop"></div>
+<p class="note" id="lpTopNote"></p>
+</div>
+</div>
+<div class="lp-sub" id="lpSub" role="tablist"></div>
+<div id="lpDash"></div>
+
+<div class="card" style="margin-top:18px">
+<h3 style="font-size:20px">محاكي «ماذا لو»: قرار في جهة، وأثره على الجميع</h3>
+<p class="note" style="margin:4px 0 12px">حرّك القرارات وشاهد أثرها على عدد الباحثين عن عمل خلال خمس سنوات. تحويل المقاعد يظهر أثره بعد أربع سنوات، وهي مدة الدراسة.</p>
+<div class="lp-sim">
+<label class="f">استثمار إضافي سنوي (مليون ر.ع): <output id="o_inv">0</output><input type="range" id="s_inv" min="0" max="2000" step="50" value="0"></label>
+<label class="f">في قطاع<select id="s_sec"></select></label>
+<label class="f">تحويل مقاعد جامعية: <output id="o_shift">0</output>%<input type="range" id="s_shift" min="0" max="40" step="5" value="0"></label>
+<label class="f">من تخصص<select id="s_from"></select></label>
+<label class="f">إلى تخصص<select id="s_to"></select></label>
+<label class="f">وتيرة الإحلال السنوية: <output id="o_oman">8</output>% من الوظائف القابلة للإحلال<input type="range" id="s_oman" min="0" max="30" step="1" value="8"></label>
+<label class="f">استيعاب الأجهزة الأمنية والعسكرية (سيناريو)<select id="s_secint"><option value="low">منخفض</option><option value="mid" selected>متوسط</option><option value="high">مرتفع</option></select></label>
+<div class="row"><button class="btn ghost" id="s_reset" type="button">إعادة الضبط</button></div>
+</div>
+<div class="lp-kpis" id="simK"></div>
+<div class="chartbox" style="margin-top:6px"><svg class="chart" id="simCh" style="height:280px"></svg><div class="legend"><span style="--c:#8a94a6">الوضع الحالي (دون قرار جديد)</span><span style="--c:#D7B543">مع القرارات المختارة</span></div></div>
+</div>
+
+<details class="card lp-edit" style="margin-top:14px"><summary>بيانات اللوحات: التخصصات<span class="lp-demo">تجريبي</span></summary>
+<p class="note">الخريجون سنويًا، والملتحقون حاليًا بكل السنوات، والباحثون عن عمل بهذا المؤهل، والوظائف السنوية المتاحة للعُمانيين، والوافدون في مهن تناسب التخصص، ونسبة القابل منها للإحلال، ودرجة التعرض للذكاء الاصطناعي (0 إلى 1)، ونسبة التوظف بعد سنة وثلاث سنوات (تتبّع الخريجين)، ومتوسط الراتب، ونمو الطلب السنوي.</p>
+<div class="scroll"><table id="edF"></table></div></details>
+<details class="card lp-edit"><summary>بيانات اللوحات: القطاعات الاقتصادية<span class="lp-demo">تجريبي</span></summary>
+<p class="note">الاستثمار السنوي المخطط، والوظائف للعُمانيين لكل مليون ريال، ونسبة من بقوا في وظائفهم بعد 12 شهرًا (صندوق الحماية الاجتماعية)، ومعدل إنهاء الخدمة السنوي، وحصة الوافدين من العاملين.</p>
+<div class="scroll"><table id="edS"></table></div></details>
+<details class="card lp-edit"><summary>بيانات اللوحات: المحافظات والاستيعاب<span class="lp-demo">تجريبي</span></summary>
+<div class="scroll"><table id="edG"></table></div>
+<div class="cgrid" id="edX" style="margin-top:10px"></div></details>
+<p class="lp-src">المنهجيات المستلهمة: ربط سجلات التعليم بسجلات العمل لتتبع الخريجين (بيانات LEO في بريطانيا)؛ قائمة المهن الناقصة بتعلم الآلة وتصنيف أسباب النقص (هيئة الوظائف والمهارات الأسترالية)؛ مؤشر الاختلال المركّب من عدة إشارات (قاعدة Skills for Jobs لمنظمة التعاون الاقتصادي والتنمية)؛ التعرض للذكاء الاصطناعي التوليدي (منظمة العمل الدولية 2025)؛ مؤشرات توظيف الخريجين واستقرار العاملين (المرصد الوطني للعمل في السعودية). الأرقام التجريبية هنا للعرض فقط وليست نتائج.</p>
 </section>
 </main>
 <script>
@@ -543,14 +621,15 @@ C.ENT.forEach(e => { store[e.id] = { rows: DEMO[e.id], src: 'demo', missing: [] 
 let P = null, EV = null, SH = null;
 
 /* ---------- tabs & flow ---------- */
-const TABS = [['data', '١ البيانات'], ['panel', '٢ التكامل'], ['models', '٣ النماذج الخمسة'], ['shap', '٤ التفسير SHAP'], ['ablation', '٥ تجربة الإزالة'], ['cohort', '٦ الإسقاط حتى 22 عاماً']];
+const TABS = [['data', '١ البيانات'], ['panel', '٢ التكامل'], ['models', '٣ النماذج الخمسة'], ['shap', '٤ التفسير SHAP'], ['ablation', '٥ تجربة الإزالة'], ['cohort', '٦ الإسقاط حتى 22 عاماً'], ['loop', '٧ لوحات الجهات']];
 $('tabs').innerHTML = TABS.map(([id, n]) => `<a href="#${id}" data-t="${id}">${n}</a>`).join('');
 $('flow').innerHTML = `<div class="ents">${C.ENT.map(e => `<i style="background:${e.color}">${e.short}</i>`).join('')}</div>
 <span class="ar">←</span><button class="st" data-go="data"><b>قناة التكامل</b><span>المنصة الوطنية للتكامل (النقل والاتصالات)</span></button>
 <span class="ar">←</span><button class="st" data-go="panel"><b>اللوحة الموحدة</b><span>شهرية، بلا تسرّب للمستقبل</span></button>
 <span class="ar">←</span><button class="st" data-go="models"><b>خمسة نماذج</b><span>من شهر إلى 12 شهراً</span></button>
 <span class="ar">←</span><button class="st" data-go="shap"><b>SHAP والإزالة</b><span>لماذا؟ وهل يفيد التكامل؟</span></button>
-<span class="ar">←</span><button class="st" data-go="cohort"><b>تدفق الأفواج</b><span>حتى 22 عاماً</span></button>`;
+<span class="ar">←</span><button class="st" data-go="cohort"><b>تدفق الأفواج</b><span>حتى 22 عاماً</span></button>
+<span class="ar">←</span><button class="st" data-go="loop"><b>حلقة القرار</b><span>لوحة لكل جهة</span></button>`;
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => location.hash = b.dataset.go));
 function route() {
   const id = TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'data';
@@ -559,6 +638,7 @@ function route() {
   document.querySelectorAll('.flow .st').forEach(b => b.classList.toggle('on', b.dataset.go === id || (id === 'ablation' && b.dataset.go === 'shap')));
   if (id === 'panel') renderPanel();
   if (id === 'cohort') runCohort();
+  if (id === 'loop') renderLoop();
   if (id === 'models' || id === 'shap') requestAnimationFrame(() => { if (EV) { drawPred(); } });
 }
 addEventListener('hashchange', route);
@@ -759,6 +839,245 @@ function stack(svg, R) {
   g += `<path d="${R.map((r, i) => (i ? 'L' : 'M') + (X(i) + bw / 2) + ' ' + Yp(r.demand)).join('')}" fill="none" stroke="#b03030" stroke-width="2.5"/>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.direction = 'ltr'; svg.innerHTML = g;
 }
+
+
+/* ---------- 7. decision loop: six entity dashboards ---------- */
+const LE = [
+  { id: 'mol', n: 'وزارة العمل', s: 'العمل', c: '#A8841C' },
+  { id: 'mohe', n: 'وزارة التعليم العالي والبحث العلمي والابتكار', s: 'التعليم العالي', c: '#5E7F3E' },
+  { id: 'eco', n: 'وزارة الاقتصاد وترويج الاستثمار', s: 'الاقتصاد والاستثمار', c: '#8A4F7D' },
+  { id: 'spf', n: 'صندوق الحماية الاجتماعية', s: 'الحماية الاجتماعية', c: '#3A5A94' },
+  { id: 'ncsi', n: 'المركز الوطني للإحصاء والمعلومات', s: 'الإحصاء', c: '#1F3864' },
+  { id: 'sec', n: 'الأجهزة الأمنية والعسكرية', s: 'الأجهزة الأمنية', c: '#6b6f78' }];
+const LEC = Object.fromEntries(LE.map(e => [e.id, e]));
+/* demo field data — replace with official figures */
+const LF = [
+  // k, name, grads, pipeline, seekers, openings, expat, omz, ai, emp1, emp3, wage, gap, growth
+  ['ged', 'دبلوم التعليم العام (بلا مؤهل جامعي)', 24000, 0, 26000, 16000, 160000, 0.08, 0.40, 35, 55, 380, 'short', 0.5],
+  ['biz', 'إدارة الأعمال والمحاسبة', 9000, 34000, 21000, 4200, 38000, 0.25, 0.62, 38, 61, 620, 'short', 1.0],
+  ['it', 'تقنية المعلومات', 4200, 18000, 5200, 5000, 26000, 0.35, 0.45, 58, 80, 780, 'short', 5.5],
+  ['eng', 'الهندسة', 5200, 21000, 8400, 3600, 41000, 0.30, 0.28, 47, 72, 850, 'long', 2.5],
+  ['hlth', 'الصحة والتمريض', 3000, 13500, 1900, 3900, 24000, 0.40, 0.18, 74, 91, 820, 'long', 3.5],
+  ['edu', 'التربية والتعليم', 2600, 9000, 9800, 1500, 6000, 0.50, 0.30, 29, 52, 700, 'long', 0.5],
+  ['hum', 'الآداب والعلوم الإنسانية', 3800, 14000, 12500, 1200, 3000, 0.30, 0.55, 22, 44, 540, 'short', 0],
+  ['sci', 'العلوم الطبيعية', 1500, 6500, 3600, 900, 4000, 0.30, 0.35, 33, 58, 650, 'long', 1.0],
+  ['law', 'القانون', 1400, 5800, 3100, 800, 1800, 0.35, 0.50, 35, 60, 700, 'short', 0.5],
+  ['log', 'اللوجستيات والنقل', 900, 4200, 900, 2600, 30000, 0.20, 0.30, 61, 79, 600, 'short', 6.0],
+  ['tour', 'السياحة والضيافة', 700, 3100, 800, 2300, 52000, 0.12, 0.25, 55, 70, 450, 'short', 6.5],
+  ['oil', 'النفط والغاز والطاقة', 1100, 4600, 1500, 1700, 22000, 0.30, 0.22, 66, 85, 1050, 'long', 2.0]
+].map(r => ({ k: r[0], n: r[1], grads: r[2], pipe: r[3], seek: r[4], open: r[5], expat: r[6], omz: r[7], ai: r[8], emp1: r[9], emp3: r[10], wage: r[11], gap: r[12], g: r[13] }));
+const LS = [
+  // name, invest, jobsPerM, retention, termination, expatShare, absorb
+  ['النفط والغاز', 1800, 2.1, 91, 4, 62, { eng: .35, oil: .35, biz: .1, it: .08, sci: .07, log: .05 }],
+  ['الصناعة التحويلية', 900, 9.5, 78, 9, 80, { eng: .3, biz: .2, log: .15, sci: .1, it: .1, ged: .15 }],
+  ['اللوجستيات والموانئ', 600, 14, 74, 11, 78, { log: .4, biz: .2, it: .1, eng: .1, ged: .2 }],
+  ['السياحة والضيافة', 450, 22, 61, 18, 84, { tour: .45, biz: .2, hum: .15, ged: .2 }],
+  ['تقنية المعلومات والاقتصاد الرقمي', 300, 18, 82, 7, 55, { it: .6, biz: .2, eng: .1, law: .05, hum: .05 }],
+  ['الطاقة المتجددة والهيدروجين', 1200, 3.2, 88, 5, 70, { eng: .45, oil: .2, sci: .2, biz: .1, it: .05 }],
+  ['التعدين', 400, 5, 80, 8, 76, { eng: .35, sci: .3, oil: .1, log: .1, ged: .15 }],
+  ['الزراعة والثروة السمكية', 250, 12, 66, 14, 85, { sci: .35, biz: .15, log: .15, ged: .35 }],
+  ['الصحة الخاصة', 200, 16, 85, 6, 70, { hlth: .75, biz: .15, it: .1 }],
+  ['العقار والإنشاءات', 700, 6, 58, 20, 90, { eng: .35, biz: .25, law: .1, log: .1, ged: .2 }]
+].map(r => ({ n: r[0], inv: r[1], jpm: r[2], ret: r[3], term: r[4], exs: r[5], ab: r[6] }));
+const LG = [['مسقط', 24, 41], ['ظفار', 11, 13], ['شمال الباطنة', 17, 11], ['جنوب الباطنة', 11, 8], ['الداخلية', 12, 8], ['شمال الشرقية', 7, 5], ['جنوب الشرقية', 6, 5], ['الظاهرة', 5, 3], ['البريمي', 3, 2], ['الوسطى', 2, 3], ['مسندم', 2, 1]].map(r => ({ n: r[0], seek: r[1], open: r[2] }));
+const LX = { low: 4000, mid: 8000, high: 12000 };
+const lsum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const pct = v => fmt(v, 0) + '%';
+const sgn = v => (v > 0 ? '+' : '') + fmt(v, 0);
+let lpSel = 'mol';
+
+function lpParams() { return { inv: +$('s_inv').value, sec: +$('s_sec').value, shift: +$('s_shift').value / 100, from: $('s_from').value, to: $('s_to').value, oman: +$('s_oman').value / 100, secint: $('s_secint').value }; }
+const BASE = { inv: 0, sec: 0, shift: 0, from: 'biz', to: 'it', oman: 0.08, secint: 'mid' };
+
+/* demand for one field in year t (1-based) */
+function lpDemand(f, t, p) {
+  let d = f.open * (1 + f.g / 100) ** (t - 1) + f.expat * f.omz * p.oman;
+  if (p.inv && t >= 2) { const s = LS[p.sec]; d += p.inv * s.jpm * (s.ab[f.k] || 0); }
+  if (f.k === 'ged') d += LX[p.secint];
+  return d;
+}
+function lpSupply(f, t, p) {
+  let s = f.grads;
+  if (t >= 4 && p.shift) { const src = LF.find(x => x.k === p.from); if (f.k === p.from) s -= src.grads * p.shift; if (f.k === p.to) s += src.grads * p.shift; }
+  return s;
+}
+function lpSim(p, Y = 5) {
+  const back = Object.fromEntries(LF.map(f => [f.k, f.seek])), tot = [lsum(LF, f => f.seek)], byF = [];
+  for (let t = 1; t <= Y; t++) {
+    const row = {};
+    LF.forEach(f => { const av = back[f.k] + lpSupply(f, t, p), hired = Math.min(av, lpDemand(f, t, p)); back[f.k] = av - hired; row[f.k] = back[f.k]; });
+    byF.push(row); tot.push(lsum(LF, f => back[f.k]));
+  }
+  return { tot, byF };
+}
+function lpModel() {
+  const p = lpParams();
+  const F = LF.map(f => {
+    const d1 = lpDemand(f, 1, p), s1 = f.grads, ratio = (s1 - d1) / d1;
+    const d4 = lpDemand(f, 4, p), s4 = f.pipe ? f.pipe / 4 : f.grads, r4 = (s4 - d4) / d4;
+    const repl = Math.min(f.expat * f.omz, f.seek + f.grads);
+    const st = ratio > 0.15 ? 's' : ratio < -0.15 ? 'd' : 'b';
+    return { ...f, d1, s1, ratio, d4, s4, r4, repl, st, spo: f.seek / Math.max(1, f.open) };
+  });
+  /* OECD-style composite imbalance: z-scores of signals (positive = shortage) */
+  const z = k => { const v = F.map(k), m = lsum(v, x => x) / v.length, sd = Math.sqrt(lsum(v, x => (x - m) ** 2) / v.length) || 1; return v.map(x => (x - m) / sd); };
+  const zE = z(f => f.emp1), zG = z(f => f.g), zW = z(f => f.wage), zS = z(f => -Math.log(f.spo));
+  F.forEach((f, i) => f.ci = (zE[i] + zG[i] + zW[i] + zS[i]) / 4);
+  const surplus = F.filter(f => f.st === 's').sort((a, b) => b.ratio - a.ratio), short = F.filter(f => f.st === 'd').sort((a, b) => a.ratio - b.ratio);
+  const S = LS.map((s, i) => {
+    const jobs = s.inv * s.jpm, sus = s.jpm * s.ret / 100;
+    const absorbSur = lsum(surplus, f => (s.ab[f.k] || 0) * Math.min(f.s1 - f.d1, f.seek + f.s1));
+    const score = s.jpm * lsum(surplus, f => (s.ab[f.k] || 0) * Math.max(0, f.ratio));
+    return { ...s, i, jobs, sus, absorbSur, score, claims: jobs * s.term / 100 };
+  });
+  const medJ = [...S].sort((a, b) => a.jpm - b.jpm)[Math.floor(S.length / 2)].jpm, medI = [...S].sort((a, b) => a.inv - b.inv)[Math.floor(S.length / 2)].inv;
+  S.forEach(s => s.lowJob = s.jpm < medJ * 0.5 && s.inv >= medI);
+  const G = LG.map(g => ({ ...g, gap: g.seek - g.open }));
+  const base = lpSim(BASE), sim = lpSim(p);
+  return { p, F, S, G, surplus, short, base, sim, gedPool: LF[0].grads + LF[0].seek };
+}
+
+/* ---------- messages between entities ---------- */
+function lpMessages(M) {
+  const out = [], add = (from, to, t, warn) => out.push({ from, to, t, warn });
+  const sur = M.surplus, sho = M.short, top = [...M.S].sort((a, b) => b.score - a.score).slice(0, 3);
+  if (sur.length) add('mohe', 'eco', `فائض في ${sur.slice(0, 3).map(f => f.n).join('، ')} بنحو ${fmt(lsum(sur, f => f.s1 - f.d1))} خريج سنويًا. القطاعات الأقدر على استيعابهم: ${top.map(s => s.n).join('، ')}.`, true);
+  M.S.filter(s => s.lowJob).forEach(s => add('eco', 'mol', `استثمار «${s.n}» كبير (${fmt(s.inv)} مليون ر.ع) لكنه يولّد ${fmt(s.jpm, 1)} وظيفة فقط لكل مليون. يُقترح ربط حوافزه بنسب توظيف وتدريب للعُمانيين.`, true));
+  if (sho.length) add('mol', 'mohe', `عجز في ${sho.slice(0, 3).map(f => f.n).join('، ')}: الطلب يفوق الخريجين بنحو ${fmt(lsum(sho, f => f.d1 - f.s1))} سنويًا. يُقترح رفع المقاعد فيها.`);
+  if (sur[0] && sho[0]) { const sh = Math.min(30, Math.round(sur[0].ratio * 100 / 3 / 5) * 5 || 10); add('ncsi', 'mohe', `تحويل قرابة ${sh}% من مقاعد «${sur[0].n}» إلى «${sho[0].n}» يقلّص الفجوتين بعد أربع سنوات. جرّبه في المحاكي.`); }
+  const hiAI = M.F.filter(f => f.ai >= 0.5 && f.k !== 'ged');
+  if (hiAI.length) add('ncsi', 'mohe', `تخصصات خريجوها في وظائف عالية التعرض للذكاء الاصطناعي: ${hiAI.map(f => f.n).join('، ')}. يُقترح إدخال مهارات رقمية وتحليلية في مناهجها قبل أن تتقادم.`, true);
+  const R = [...M.F].sort((a, b) => b.repl - a.repl).slice(0, 3);
+  add('mol', 'eco', `${fmt(lsum(M.F, f => f.repl))} وظيفة يشغلها وافدون قابلة للإحلال بعُمانيين مؤهلين، أكثرها في ${R.map(f => f.n).join('، ')}. الاستثمارات الجديدة في هذه القطاعات تُشترط فيها خطط إحلال.`);
+  const hiT = [...M.S].sort((a, b) => b.term - a.term).slice(0, 2);
+  add('spf', 'mol', `أعلى معدلات إنهاء الخدمة في ${hiT.map(s => `${s.n} (${s.term}%)`).join(' و')}. التوظيف فيها لا يدوم، فيُقترح ربط دعم الأجور ببقاء الموظف 12 شهرًا.`, true);
+  add('spf', 'eco', `أعلى القطاعات في «الوظيفة المستدامة» (وظائف × استبقاء): ${[...M.S].sort((a, b) => b.sus - a.sus).slice(0, 3).map(s => s.n).join('، ')}.`);
+  const gg = [...M.G].sort((a, b) => b.gap - a.gap).slice(0, 3);
+  add('ncsi', 'eco', `المحافظات التي تزيد حصتها من الباحثين عن حصتها من الوظائف: ${gg.map(g => `${g.n} (${sgn(g.gap)} نقطة)`).join('، ')}. وجّهوا الاستثمار الإقليمي إليها.`, true);
+  const ged = M.F[0], gedGap = ged.s1 - ged.d1;
+  add('sec', 'mol', `استيعاب سيناريو «${{ low: 'منخفض', mid: 'متوسط', high: 'مرتفع' }[M.p.secint]}» (${fmt(LX[M.p.secint])}) يغطي ${pct(LX[M.p.secint] / ged.grads * 100)} من خريجي الدبلوم العام الداخلين لسوق العمل سنويًا.`);
+  add('mol', 'sec', gedGap > 0 ? (gedGap > 1000 ? `يبقى فائض سنوي قدره ${fmt(gedGap)} من حملة الدبلوم العام. كل ألف مقعد إضافي في الاستيعاب يخفف هذا الضغط بنحو ${pct(1000 / gedGap * 100)}.` : `يبقى فائض سنوي صغير قدره ${fmt(gedGap)} من حملة الدبلوم العام، تكفي زيادة محدودة في الاستيعاب لتغطيته.`) : 'الطلب على حملة الدبلوم العام يغطي المعروض في السيناريو الحالي.');
+  const miss = C.ENT.filter(e => store[e.id].src !== 'real' && store[e.id].src !== 'upload').map(e => e.short);
+  if (miss.length) add('ncsi', 'mol', `اللوحات تعمل ببيانات تجريبية لجهات: ${miss.join('، ')}. الربط الفعلي يحتاج اتفاقية تبادل بيانات وتصنيفًا موحدًا للمهن والتخصصات (ISCO وISCED).`, true);
+  add('mohe', 'mol', `تتبّع الخريجين: أدنى توظف بعد سنة في ${[...M.F].filter(f => f.k !== 'ged').sort((a, b) => a.emp1 - b.emp1).slice(0, 2).map(f => `${f.n} (${f.emp1}%)`).join(' و')}.`);
+  add('eco', 'mohe', `القطاعات التي سيزيد فيها الطلب أسرع: ${[...M.F].filter(f => f.k !== 'ged').sort((a, b) => b.g - a.g).slice(0, 3).map(f => `${f.n} (${fmt(f.g, 1)}% سنويًا)`).join('، ')}.`);
+  add('eco', 'spf', `الاستثمار المخطط يولّد قرابة ${fmt(lsum(M.S, s => s.jobs))} وظيفة للعُمانيين، يُتوقع أن يُنهى منها نحو ${fmt(lsum(M.S, s => s.claims))} خلال عام. جهّزوا تقديرات الأمان الوظيفي.`);
+  add('mol', 'ncsi', 'نحتاج تصنيف الباحثين عن عمل حسب التخصص والمهنة (ISCO وISCED) شهريًا، لتتحدث قائمة المهن الناقصة تلقائيًا.');
+  add('mohe', 'ncsi', 'نحتاج أعداد الأطفال حسب العمر والمواليد المتوقعة، لتمديد الإنذار المبكر بالتخصصات من 4 سنوات إلى 22 عامًا.');
+  add('spf', 'ncsi', `نرسل لكم شهريًا المؤمَّن عليهم الجدد وحالات إنهاء الخدمة حسب القطاع، ومنها يُحسب الاستبقاء لـ ${LS.length} قطاعات.`);
+  add('ncsi', 'sec', 'بيانات الاستيعاب لا تُنشر، فتدخل اللوحة كسيناريوهات فقط. يكفي رقم إجمالي سنوي لتحسين دقة الإسقاط دون أي تفاصيل.');
+  add('ncsi', 'spf', `مؤشر الاختلال المركّب يضع ${[...M.F].sort((a, b) => a.ci - b.ci)[0].n} في أعلى الفائض و${[...M.F].sort((a, b) => b.ci - a.ci)[0].n} في أعلى النقص.`);
+  return out;
+}
+
+/* ---------- drawing helpers ---------- */
+function lpBars(items, max, signed) {
+  max = max || Math.max(...items.map(x => Math.abs(x.v))) || 1;
+  return `<div class="bars${signed ? ' loc' : ''}">` + items.map(x => {
+    const w = Math.min(100, Math.abs(x.v) / max * (signed ? 50 : 100));
+    return `<div class="bar"><span>${x.n}</span><span class="tr"><i class="${signed ? (x.v < 0 ? 'neg' : 'pos') : ''}" style="width:${w}%;background:${x.c || 'var(--navy)'}"></i></span><span class="v">${x.l ?? fmt(x.v)}</span></div>`;
+  }).join('') + '</div>';
+}
+const lpK = (v, l, s, c) => `<div class="lp-kpi" style="--c:${c || 'var(--gold2)'}"><span>${l}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+const lpTag = st => `<span class="lp-tag ${st}">${{ s: 'فائض', d: 'عجز', b: 'متوازن' }[st]}</span>`;
+function lpMsgBox(msgs, id) {
+  const inn = msgs.filter(m => m.to === id), outm = msgs.filter(m => m.from === id);
+  const card = (m, dir) => `<div class="lp-msg${m.warn ? ' warn' : ''}" style="--c:${LEC[dir === 'in' ? m.from : m.to].c}"><span class="to">${dir === 'in' ? 'من: ' + LEC[m.from].s : 'إلى: ' + LEC[m.to].s}</span>${m.t}</div>`;
+  return `<h4 class="lp-h4">رسائل واردة إليكم من الحلقة (${inn.length})</h4><div class="lp-msgs">${inn.map(m => card(m, 'in')).join('') || '<p class="note">لا رسائل حاليًا.</p>'}</div>
+  <h4 class="lp-h4">ما ترسلونه للجهات الأخرى (${outm.length})</h4><div class="lp-msgs">${outm.map(m => card(m, 'out')).join('') || '<p class="note">—</p>'}</div>`;
+}
+
+function lpLoop(M, msgs) {
+  const cx = 280, cy = 255, R = 190, N = LE.length;
+  const P = LE.map((e, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return { ...e, x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) }; });
+  let g = '<defs><marker id="lpA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D7B543"/></marker></defs>';
+  g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" opacity=".12" stroke-width="2"/>`;
+  P.forEach((a, i) => { const b = P[(i + 1) % N], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, k = 1.12;
+    const qx = cx + (mx - cx) * k, qy = cy + (my - cy) * k, n = msgs.filter(m => (m.from === a.id && m.to === b.id) || (m.from === b.id && m.to === a.id)).length;
+    g += `<path d="M${a.x + (b.x - a.x) * .2} ${a.y + (b.y - a.y) * .2} Q${qx} ${qy} ${a.x + (b.x - a.x) * .8} ${a.y + (b.y - a.y) * .8}" fill="none" stroke="#D7B543" stroke-width="2.5" marker-end="url(#lpA)"/>`; });
+  P.forEach(a => { g += `<line x1="${cx}" y1="${cy}" x2="${a.x}" y2="${a.y}" stroke="currentColor" opacity=".18" stroke-dasharray="4 5"/>`; });
+  g += `<circle cx="${cx}" cy="${cy}" r="70" fill="#1f3864"/><text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">المنصة الوطنية</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#d7b543" font-size="14" font-weight="700">للتكامل</text><text x="${cx}" y="${cy + 34}" text-anchor="middle" fill="#cdd7ea" font-size="12">${msgs.length} رسالة</text>`;
+  P.forEach(a => { const nIn = msgs.filter(m => m.to === a.id).length, on = a.id === lpSel;
+    g += `<g class="nd" tabindex="0" role="button" data-e="${a.id}" aria-label="${a.n}، ${nIn} رسائل واردة"><circle cx="${a.x}" cy="${a.y}" r="${on ? 48 : 42}" fill="${a.c}" stroke="${on ? '#D7B543' : '#fff'}" stroke-width="${on ? 5 : 3}"/>`;
+    const w = a.s.split(' '); w.forEach((t, j) => g += `<text x="${a.x}" y="${a.y + (j - (w.length - 1) / 2) * 16 + 5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${t}</text>`);
+    g += `<circle cx="${a.x + 32}" cy="${a.y - 32}" r="13" fill="#D7B543"/><text x="${a.x + 32}" y="${a.y - 27}" text-anchor="middle" font-size="13" font-weight="700" fill="#14213d">${nIn}</text></g>`; });
+  $('lpLoop').innerHTML = g;
+}
+
+/* ---------- the six dashboards ---------- */
+function lpDash(M, msgs) {
+  const e = LEC[lpSel], F = M.F.filter(f => f.k !== 'ged'), S = M.S; let h = '';
+  if (e.id === 'mol') {
+    const repl = lsum(M.F, f => f.repl), sl = [...M.F].sort((a, b) => a.ratio - b.ratio);
+    h += `<div class="lp-kpis">${lpK(fmt(lsum(M.F, f => f.seek)), 'الباحثون عن عمل (حسب المؤهل)', 'مجموع التخصصات', e.c)}${lpK(fmt(repl), 'وظائف وافدين قابلة للإحلال', 'مطابقة للمؤهلات المتوفرة', e.c)}${lpK(fmt(M.short.length, 0), 'مهن ومجالات في عجز', 'قائمة المهن الناقصة', e.c)}${lpK(sgn(M.sim.tot[5] - M.sim.tot[0]), 'تغير الباحثين بعد 5 سنوات', 'حسب قرارات المحاكي', e.c)}</div>`;
+    h += `<div class="two"><div class="card"><h4 class="lp-h4" style="margin-top:0">قائمة المهن الناقصة والفائضة (تعلم آلة + سبب النقص)</h4><div class="scroll"><table><tr><th>المجال</th><th>الحالة</th><th>الفجوة السنوية</th><th>سبب النقص</th><th>العلاج</th></tr>${sl.map(f => `<tr><td>${f.n}</td><td>${lpTag(f.st)}</td><td class="num ${f.s1 - f.d1 > 0 ? 'neg' : 'pos'}">${sgn(f.s1 - f.d1)}</td><td>${f.st === 'd' ? (f.gap === 'long' ? 'فجوة تدريب طويل' : 'فجوة تدريب قصير') : f.st === 's' ? 'معروض يفوق الطلب' : '—'}</td><td>${f.st === 'd' ? (f.gap === 'long' ? 'مقاعد جامعية أكثر' : 'دورات قصيرة وتأهيل') : f.st === 's' ? 'إعادة تأهيل واستثمار موجّه' : '—'}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><h4 class="lp-h4" style="margin-top:0">مؤشر الإحلال: وظائف الوافدين القابلة للإحلال</h4>${lpBars([...M.F].sort((a, b) => b.repl - a.repl).slice(0, 8).map(f => ({ n: f.n, v: f.repl, c: e.c })))}<p class="note">الأقل بين: وظائف الوافدين القابلة للإحلال في مهن التخصص، وعدد العُمانيين المؤهلين المتاحين.</p>
+    <h4 class="lp-h4">فجوة المحافظات: حصة الباحثين ناقص حصة الوظائف</h4>${lpBars(M.G.map(g => ({ n: g.n, v: g.gap, l: sgn(g.gap) + ' نقطة', c: g.gap > 0 ? '#b03030' : '#2c5aa0' })), null, true)}</div></div>`;
+  } else if (e.id === 'mohe') {
+    h += `<div class="lp-kpis">${lpK(fmt(lsum(F, f => f.grads)), 'الخريجون سنويًا', 'كل التخصصات', e.c)}${lpK(fmt(lsum(F, f => f.pipe)), 'الملتحقون حاليًا', 'خريجو السنوات الأربع القادمة', e.c)}${lpK(pct(lsum(F, f => f.emp1 * f.grads) / lsum(F, f => f.grads)), 'التوظف بعد سنة', 'تتبّع الخريجين (متوسط مرجّح)', e.c)}${lpK(pct(lsum(F, f => f.ai * f.grads) / lsum(F, f => f.grads) * 100), 'تعرض الخريجين للذكاء الاصطناعي', 'متوسط مرجّح', e.c)}</div>`;
+    h += `<div class="two"><div class="card"><h4 class="lp-h4" style="margin-top:0">فجوة التخصصات اليوم، والإنذار المبكر بعد أربع سنوات</h4><div class="scroll"><table><tr><th>التخصص</th><th>اليوم</th><th>الفجوة اليوم</th><th>بعد 4 سنوات</th><th>الإنذار</th></tr>${[...F].sort((a, b) => b.r4 - a.r4).map(f => `<tr><td>${f.n}</td><td>${lpTag(f.st)}</td><td class="num">${sgn(f.ratio * 100)}%</td><td class="num ${f.r4 > 0 ? 'neg' : 'pos'}">${sgn(f.r4 * 100)}%</td><td>${f.r4 > 0.3 ? '⚠ تكدّس قادم' : f.r4 < -0.3 ? '⚠ نقص قادم' : '—'}</td></tr>`).join('')}</table></div><p class="note">بعد 4 سنوات = الملتحقون حاليًا ÷ 4 مقارنة بالطلب المتوقع في السنة الرابعة.</p></div>
+    <div class="card"><h4 class="lp-h4" style="margin-top:0">تتبّع الخريجين: التوظف بعد سنة وثلاث سنوات</h4><div class="scroll"><table><tr><th>التخصص</th><th>بعد سنة</th><th>بعد 3 سنوات</th><th>الراتب</th></tr>${[...F].sort((a, b) => b.emp1 - a.emp1).map(f => `<tr><td>${f.n}</td><td class="num">${f.emp1}%</td><td class="num">${f.emp3}%</td><td class="num">${fmt(f.wage)}</td></tr>`).join('')}</table></div>
+    <h4 class="lp-h4">التعرض للذكاء الاصطناعي التوليدي</h4>${lpBars([...F].sort((a, b) => b.ai - a.ai).map(f => ({ n: f.n, v: f.ai * 100, l: fmt(f.ai, 2), c: f.ai >= .5 ? '#b03030' : f.ai >= .3 ? '#D7B543' : '#5E7F3E' })), 100)}<p class="note">أحمر: تعرض عالٍ يحتاج تحديث المناهج. يقاس بمتوسط مهام المهن التي يتجه لها خريجو التخصص.</p></div></div>`;
+  } else if (e.id === 'eco') {
+    const rec = [...S].sort((a, b) => b.score - a.score);
+    h += `<div class="lp-kpis">${lpK(fmt(lsum(S, s => s.inv)), 'الاستثمار المخطط (مليون ر.ع)', 'سنويًا', e.c)}${lpK(fmt(lsum(S, s => s.jobs)), 'وظائف للعُمانيين منه', 'حسب كثافة التوظيف', e.c)}${lpK(fmt(lsum(S, s => s.jobs) / lsum(S, s => s.inv), 1), 'وظيفة لكل مليون ريال', 'متوسط الاستثمار الحالي', e.c)}${lpK(fmt(S.filter(s => s.lowJob).length, 0), 'استثمارات ضعيفة التوظيف', 'كبيرة الحجم وقليلة الوظائف', e.c)}</div>`;
+    h += `<div class="two"><div class="card"><h4 class="lp-h4" style="margin-top:0">كثافة التوظيف: وظائف للعُمانيين لكل مليون ريال</h4>${lpBars([...S].sort((a, b) => b.jpm - a.jpm).map(s => ({ n: s.n + (s.lowJob ? ' ⚠' : ''), v: s.jpm, l: fmt(s.jpm, 1), c: s.lowJob ? '#b03030' : e.c })))}<p class="note">⚠ استثمار كبير بكثافة توظيف أقل من نصف الوسيط.</p></div>
+    <div class="card"><h4 class="lp-h4" style="margin-top:0">أين نجلب الاستثمار؟ القطاعات الأقدر على استيعاب التخصصات الفائضة</h4><div class="scroll"><table><tr><th>الترتيب</th><th>القطاع</th><th>درجة الاستيعاب</th><th>وظائف لكل 100 مليون</th></tr>${rec.map((s, i) => `<tr><td class="num">${i + 1}</td><td>${s.n}</td><td class="num">${fmt(s.score, 2)}</td><td class="num">${fmt(s.jpm * 100)}</td></tr>`).join('')}</table></div><p class="note">الدرجة = كثافة التوظيف × حصة القطاع من خريجي كل تخصص فائض × حجم فائضه. التخصصات الفائضة: ${M.surplus.map(f => f.n).join('، ') || '—'}.</p></div></div>`;
+  } else if (e.id === 'spf') {
+    h += `<div class="lp-kpis">${lpK(pct(lsum(S, s => s.ret * s.jobs) / lsum(S, s => s.jobs)), 'الاستبقاء بعد 12 شهرًا', 'مرجّح بوظائف الاستثمار', e.c)}${lpK(fmt(lsum(S, s => s.claims)), 'إنهاءات خدمة متوقعة خلال عام', 'من وظائف الاستثمار الجديد', e.c)}${lpK([...S].sort((a, b) => b.term - a.term)[0].n, 'أعلى قطاع في إنهاء الخدمة', [...S].sort((a, b) => b.term - a.term)[0].term + '% سنويًا', e.c)}${lpK([...S].sort((a, b) => b.sus - a.sus)[0].n, 'أفضل «وظيفة مستدامة»', 'وظائف × استبقاء', e.c)}</div>`;
+    h += `<div class="two"><div class="card"><h4 class="lp-h4" style="margin-top:0">الاستبقاء وإنهاء الخدمة حسب القطاع</h4><div class="scroll"><table><tr><th>القطاع</th><th>بقوا بعد 12 شهرًا</th><th>إنهاء الخدمة سنويًا</th><th>حصة الوافدين</th></tr>${[...S].sort((a, b) => a.ret - b.ret).map(s => `<tr><td>${s.n}</td><td class="num">${s.ret}%</td><td class="num ${s.term >= 14 ? 'neg' : ''}">${s.term}%</td><td class="num">${s.exs}%</td></tr>`).join('')}</table></div></div>
+    <div class="card"><h4 class="lp-h4" style="margin-top:0">مؤشر الوظيفة المستدامة (بُعد البقاء في العمل)</h4>${lpBars([...S].sort((a, b) => b.sus - a.sus).map(s => ({ n: s.n, v: s.sus, l: fmt(s.sus, 1), c: e.c })))}<p class="note">وظائف لكل مليون ريال × نسبة من بقوا بعد عام. يفرّق بين قطاع يوظف ثم يسرّح، وقطاع يوظف ويحتفظ.</p></div></div>`;
+  } else if (e.id === 'ncsi') {
+    const last = REAL.at(-1), prev = REAL.at(-13);
+    h += `<div class="lp-kpis">${lpK(fmt(last.job_seekers, 1) + '%', 'معدل الباحثين عن عمل<span class="lp-real">حقيقي</span>', last.date + ' · قبل عام ' + fmt(prev.job_seekers, 1) + '%', e.c)}${lpK(fmt(last.js_female, 1) + '%', 'الإناث<span class="lp-real">حقيقي</span>', 'الذكور ' + fmt(last.js_male, 1) + '%', e.c)}${lpK(fmt(last.omani_private), 'عُمانيون في القطاع الخاص<span class="lp-real">حقيقي</span>', 'قبل عام ' + fmt(prev.omani_private), e.c)}${lpK(fmt(last.expat_private), 'وافدون في القطاع الخاص<span class="lp-real">حقيقي</span>', 'قبل عام ' + fmt(prev.expat_private), e.c)}</div>`;
+    const ready = C.ENT.map(x => ({ n: x.name, src: store[x.id].src }));
+    h += `<div class="two"><div class="card"><h4 class="lp-h4" style="margin-top:0">معدل الباحثين عن عمل: إناث وذكور<span class="lp-real">حقيقي</span></h4><svg class="chart" id="lpNc" style="height:230px"></svg><div class="legend"><span style="--c:#1F3864">الإجمالي</span><span style="--c:#b03030">الإناث</span><span style="--c:#8a94a6">الذكور</span></div>
+    <h4 class="lp-h4">جاهزية بيانات الجهات للربط</h4><div class="scroll"><table><tr><th>الجهة</th><th>الحالة</th></tr>${ready.map(r => `<tr><td>${r.n}</td><td>${r.src === 'real' ? '<span class="lp-real">حقيقي مفتوح</span>' : r.src === 'upload' ? '<span class="lp-real">مرفوع</span>' : '<span class="lp-demo">تجريبي</span>'}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><h4 class="lp-h4" style="margin-top:0">مؤشر الاختلال المركّب (على طريقة OECD)</h4>${lpBars([...M.F].sort((a, b) => b.ci - a.ci).map(f => ({ n: f.n, v: f.ci, l: fmt(f.ci, 2), c: f.ci > 0 ? '#2c5aa0' : '#b03030' })), null, true)}<p class="note">متوسط أربع إشارات معيارية: التوظف بعد سنة، ونمو الطلب، والراتب، وندرة الباحثين لكل وظيفة. الأزرق نقص، والأحمر فائض.</p></div></div>`;
+  } else if (e.id === 'sec') {
+    const ged = M.F[0];
+    h += `<div class="lp-kpis">${lpK(fmt(ged.grads), 'داخلون سنويًا بالدبلوم العام', 'دون التحاق جامعي', e.c)}${lpK(fmt(LX[M.p.secint]), 'الاستيعاب في السيناريو المختار', { low: 'منخفض', mid: 'متوسط', high: 'مرتفع' }[M.p.secint], e.c)}${lpK(pct(LX[M.p.secint] / ged.grads * 100), 'نسبة التغطية', 'من الداخلين الجدد', e.c)}${lpK(sgn(ged.s1 - ged.d1), 'الفائض (+) أو العجز (−) السنوي', 'الخريجون الجدد ناقص كل مصادر الطلب', e.c)}</div>`;
+    const rows = Object.entries(LX).map(([k, v]) => { const s = lpSim({ ...M.p, secint: k }); return { k, v, y5: s.tot[5] }; });
+    h += `<div class="two"><div class="card"><h4 class="lp-h4" style="margin-top:0">أثر سيناريوهات الاستيعاب على الباحثين بعد 5 سنوات</h4><div class="scroll"><table><tr><th>السيناريو</th><th>الاستيعاب السنوي</th><th>الباحثون بعد 5 سنوات</th></tr>${rows.map(r => `<tr><td>${{ low: 'منخفض', mid: 'متوسط', high: 'مرتفع' }[r.k]}</td><td class="num">${fmt(r.v)}</td><td class="num">${fmt(r.y5)}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><h4 class="lp-h4" style="margin-top:0">ملاحظة منهجية</h4><p>أرقام الاستيعاب لا تُنشر، ولا تحتاجها المنصة تفصيليًا. تدخل هنا كسيناريوهات يحرّكها المستخدم، ويكفي للتطبيق الفعلي رقم إجمالي سنوي يُشارك بشكل آمن، دون أي بيانات عن الأفراد أو الوحدات.</p></div></div>`;
+  }
+  h += lpMsgBox(msgs, e.id);
+  $('lpDash').innerHTML = `<div class="card lp-dash" style="--c:${e.c}"><h3>${e.n}</h3>${h}</div>`;
+  if (e.id === 'ncsi') { const R2 = REAL.filter(r => r.job_seekers != null), el = $('lpNc'); bind(el, () => el.isConnected && lineChart(el, R2.map(r => r.date), [{ data: R2.map(r => r.job_seekers), c: '#1F3864', w: 3 }, { data: R2.map(r => r.js_female), c: '#b03030' }, { data: R2.map(r => r.js_male), c: '#8a94a6' }])); }
+}
+
+function renderLoop() {
+  const M = lpModel(), msgs = lpMessages(M);
+  lpLoop(M, msgs);
+  $('lpTop').innerHTML = lpK(fmt(M.surplus.length, 0), 'تخصصات في فائض', M.surplus.slice(0, 2).map(f => f.n).join('، '), '#b03030') + lpK(fmt(M.short.length, 0), 'تخصصات في عجز', M.short.slice(0, 2).map(f => f.n).join('، '), '#2c5aa0') + lpK(fmt(lsum(M.F, f => f.repl)), 'وظائف وافدين قابلة للإحلال', '', '#A8841C') + lpK(fmt(msgs.length, 0), 'رسالة بين الجهات', msgs.filter(m => m.warn).length + ' منها تنبيهات', '#D7B543');
+  $('lpTopNote').textContent = 'الأرقام تجريبية ما عدا مؤشرات المركز الوطني للإحصاء. كل رقم يتغير مع بيانات الجداول وقرارات المحاكي.';
+  $('lpSub').innerHTML = LE.map(x => `<button type="button" role="tab" aria-selected="${x.id === lpSel}" class="${x.id === lpSel ? 'on' : ''}" data-e="${x.id}" style="--c:${x.c}"><i></i>${x.s}</button>`).join('');
+  lpDash(M, msgs);
+  /* simulator outputs */
+  const b = M.base.tot, s = M.sim.tot;
+  $('simK').innerHTML = [1, 3, 5].map(y => lpK(fmt(s[y]), `الباحثون بعد ${y === 1 ? 'سنة' : y + ' سنوات'}`, `الفرق عن الوضع الحالي: ${sgn(s[y] - b[y])}`, s[y] - b[y] <= 0 ? '#2c5aa0' : '#b03030')).join('');
+  bind($('simCh'), () => lineChart($('simCh'), ['اليوم', '+1', '+2', '+3', '+4', '+5'], [{ data: b, c: '#8a94a6', w: 2, dash: 1 }, { data: s, c: '#D7B543', w: 3 }]));
+}
+
+/* ---------- controls & data editors ---------- */
+$('s_sec').innerHTML = LS.map((s, i) => `<option value="${i}">${s.n}</option>`).join('');
+$('s_from').innerHTML = LF.filter(f => f.k !== 'ged').map(f => `<option value="${f.k}">${f.n}</option>`).join('');
+$('s_to').innerHTML = $('s_from').innerHTML; $('s_from').value = 'biz'; $('s_to').value = 'it';
+const lpOut = () => { $('o_inv').textContent = fmt(+$('s_inv').value); $('o_shift').textContent = $('s_shift').value; $('o_oman').textContent = $('s_oman').value; };
+['s_inv', 's_sec', 's_shift', 's_from', 's_to', 's_oman', 's_secint'].forEach(id => $(id).addEventListener('input', () => { lpOut(); renderLoop(); }));
+$('s_reset').addEventListener('click', () => { $('s_inv').value = 0; $('s_sec').value = 0; $('s_shift').value = 0; $('s_from').value = 'biz'; $('s_to').value = 'it'; $('s_oman').value = 8; $('s_secint').value = 'mid'; lpOut(); renderLoop(); });
+$('lpSub').addEventListener('click', ev => { const b = ev.target.closest('[data-e]'); if (b) { lpSel = b.dataset.e; renderLoop(); } });
+const lpPick = ev => { const n = ev.target.closest('.nd'); if (n && (ev.type === 'click' || ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); lpSel = n.dataset.e; renderLoop(); $('lpDash').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+$('lpLoop').addEventListener('click', lpPick); $('lpLoop').addEventListener('keydown', lpPick);
+const FCOL = [['grads', 'الخريجون'], ['pipe', 'الملتحقون'], ['seek', 'الباحثون'], ['open', 'الوظائف/سنة'], ['expat', 'الوافدون'], ['omz', 'قابل للإحلال (0–1)'], ['ai', 'تعرض AI'], ['emp1', 'توظف سنة %'], ['emp3', 'توظف 3 سنوات %'], ['wage', 'الراتب'], ['g', 'نمو الطلب %']];
+$('edF').innerHTML = '<tr><th>التخصص</th>' + FCOL.map(c => `<th>${c[1]}</th>`).join('') + '</tr>' + LF.map((f, i) => `<tr><td>${f.n}</td>${FCOL.map(([k]) => `<td><input type="number" step="any" data-t="F" data-i="${i}" data-k="${k}" value="${f[k]}"></td>`).join('')}</tr>`).join('');
+const SCOL = [['inv', 'الاستثمار (مليون ر.ع)'], ['jpm', 'وظائف/مليون'], ['ret', 'استبقاء 12 شهرًا %'], ['term', 'إنهاء خدمة %'], ['exs', 'حصة الوافدين %']];
+$('edS').innerHTML = '<tr><th>القطاع</th>' + SCOL.map(c => `<th>${c[1]}</th>`).join('') + '</tr>' + LS.map((s, i) => `<tr><td>${s.n}</td>${SCOL.map(([k]) => `<td><input type="number" step="any" data-t="S" data-i="${i}" data-k="${k}" value="${s[k]}"></td>`).join('')}</tr>`).join('');
+$('edG').innerHTML = '<tr><th>المحافظة</th><th>حصة الباحثين %</th><th>حصة الوظائف %</th></tr>' + LG.map((g, i) => `<tr><td>${g.n}</td><td><input type="number" step="any" data-t="G" data-i="${i}" data-k="seek" value="${g.seek}"></td><td><input type="number" step="any" data-t="G" data-i="${i}" data-k="open" value="${g.open}"></td></tr>`).join('');
+$('edX').innerHTML = Object.entries(LX).map(([k, v]) => `<label class="f">استيعاب ${{ low: 'منخفض', mid: 'متوسط', high: 'مرتفع' }[k]}<input type="number" data-t="X" data-k="${k}" value="${v}"></label>`).join('');
+document.querySelector('#loop').addEventListener('change', ev => { const t = ev.target; if (!t.dataset || !t.dataset.t) return; const v = +t.value; if (isNaN(v)) return;
+  if (t.dataset.t === 'F') LF[t.dataset.i][t.dataset.k] = v; else if (t.dataset.t === 'S') LS[t.dataset.i][t.dataset.k] = v; else if (t.dataset.t === 'G') LG[t.dataset.i][t.dataset.k] = v; else if (t.dataset.t === 'X') LX[t.dataset.k] = v;
+  renderLoop(); });
 
 renderBoxes(); badge(); route();
 }
